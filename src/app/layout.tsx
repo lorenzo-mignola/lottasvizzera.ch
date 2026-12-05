@@ -1,19 +1,79 @@
-import type { Metadata } from "next";
-import { Footer } from "@components/Footer/footer";
-import { Nav } from "@components/NavBar/nav";
-import { Inter } from "next/font/google";
-import { Suspense } from "react";
-import { CookieConsent } from "../components/cookie/cookie-consent";
+import type { Metadata, Viewport } from "next";
+import { Newsreader, Schibsted_Grotesk } from "next/font/google";
+import { SITE_URL } from "@/lib/routes";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  fallback: ["Verdana", "sans-serif"],
+const newsreader = Newsreader({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-newsreader",
+});
+
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-schibsted",
 });
 
 export const metadata: Metadata = {
-  title: "Associazione ticinese di lotta svizzera",
-  description: "Sito ufficiale dell'associazione ticinese di lotta svizzera",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "ATLS · La lotta svizzera in Ticino",
+    template: "%s",
+  },
+  description:
+    "Associazione Ticinese di Lotta Svizzera: scopri la lotta svizzera, gli allenamenti gratuiti a Sigirino, gli eventi sul territorio e la nostra associazione.",
+  openGraph: {
+    type: "website",
+    siteName: "ATLS · Associazione Ticinese di Lotta Svizzera",
+    images: [
+      {
+        url: "/images/site/og-share.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Lotta svizzera — Associazione Ticinese di Lotta Svizzera",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f6f1e6",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": "Associazione Ticinese di Lotta Svizzera (ATLS)",
+  "alternateName": "Tessiner Kantonaler Schwingerverband (TKSV)",
+  "url": SITE_URL,
+  "logo": `${SITE_URL}/images/brand/logo.png`,
+  "sport": "Swiss Wrestling (Schwingen)",
+  "email": "info@lottasvizzera.ch",
+  "foundingDate": "2012-08-13",
+  "sameAs": ["https://www.instagram.com/lottasvizzeraticino/"],
+  "location": {
+    "@type": "SportsActivityLocation",
+    "name": "CMFG Arena — Palestra ATLS",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Via Ciossa 5",
+      "postalCode": "6806",
+      "addressLocality": "Sigirino",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+    },
+  },
 };
 
 export default function RootLayout({
@@ -22,31 +82,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html data-theme="autumn" lang="it">
-      <head>
-        <link href="/favicon.ico" rel="icon" sizes="any" />
-        <link
-          href="/icon?<generated>"
-          rel="icon"
-          sizes="<generated>"
-          type="image/<generated>"
+    <html
+      lang="it"
+      suppressHydrationWarning
+      className={`${newsreader.variable} ${schibsted.variable}`}
+    >
+      <body className="flex min-h-screen flex-col bg-background text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
         />
-        <link
-          href="/apple-icon?<generated>"
-          rel="apple-touch-icon"
-          sizes="<generated>"
-          type="image/<generated>"
-        />
-      </head>
-      <body
-        className={`${inter.className} md:flex md:min-h-screen md:flex-col`}
-      >
-        <Nav />
         {children}
-        <Footer />
-        <Suspense fallback={<div></div>}>
-          <CookieConsent />
-        </Suspense>
       </body>
     </html>
   );

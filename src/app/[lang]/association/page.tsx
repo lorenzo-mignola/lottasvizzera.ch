@@ -1,0 +1,156 @@
+import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  CommitteeMemberCard,
+  HonourMemberCard,
+} from "@/components/editorial/committee-member-card";
+import { InnerHero } from "@/components/editorial/page-hero";
+import { PhotoFrame } from "@/components/editorial/photo-composition";
+import { SectionHeader } from "@/components/layout/section-header";
+import { SectionShell } from "@/components/layout/section-shell";
+import { Button } from "@/components/ui/button";
+import { committeeMembers, honourMembers } from "@/content/committee";
+import { getDictionary } from "@/content/ui";
+import { buildAlternates, routePath } from "@/lib/routes";
+import { isLocale } from "@/types/locale";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) {
+    return {};
+  }
+  const dict = getDictionary(lang);
+  return {
+    title: dict.meta.associationTitle,
+    description: dict.meta.associationDescription,
+    alternates: buildAlternates(
+      lang,
+      routePath("it", "association"),
+      routePath("de", "association"),
+    ),
+    openGraph: {
+      locale: lang === "it"
+        ? "it_CH"
+        : "de_CH",
+      title: dict.meta.associationTitle,
+      description: dict.meta.associationDescription,
+    },
+  };
+}
+
+export default async function AssociationPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!isLocale(lang)) {
+    notFound();
+  }
+
+  const dict = getDictionary(lang);
+  const { association } = dict;
+
+  return (
+    <>
+      <InnerHero
+        label={association.label}
+        title={association.title}
+        lead={association.lead}
+        actions={(
+          <Button
+            variant="outline"
+            nativeButton={false}
+            render={<Link href={routePath(lang, "history")} />}
+          >
+            <span>{association.historyCta}</span>
+            <ArrowRight data-icon="inline-end" />
+          </Button>
+        )}
+      />
+
+      <SectionShell surface="paper">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-5 lg:col-span-6">
+            {association.bodyParagraphs.map(paragraph => (
+              <p key={paragraph} className="type-body text-foreground/90">
+                {paragraph}
+              </p>
+            ))}
+
+            <div className="border-t border-border pt-6">
+              <h2 className="type-h3 text-foreground">
+                {association.teamHeading}
+              </h2>
+              <p className="mt-2 type-body text-muted-foreground">
+                {association.teamBody}
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-5 lg:col-span-6">
+            <PhotoFrame
+              src="/images/site/bandiera-atls.webp"
+              alt={
+                lang === "it"
+                  ? "Bandiera dell’Associazione Ticinese di Lotta Svizzera"
+                  : "Fahne des Tessiner Kantonal-Schwingerverbands"
+              }
+              ratio="3/2"
+              priority
+              sizes="(min-width: 1024px) 48vw, 100vw"
+            />
+            <PhotoFrame
+              src="/images/site/squadra.webp"
+              alt={
+                lang === "it"
+                  ? "Il gruppo di giovani e attivi dell’ATLS"
+                  : "Jung- und Aktivschwinger des TKSV"
+              }
+              ratio="16/9"
+              sizes="(min-width: 1024px) 48vw, 100vw"
+            />
+          </div>
+        </div>
+      </SectionShell>
+
+      <SectionShell surface="sand">
+        <div className="space-y-10">
+          <SectionHeader
+            label={association.committeeLabel}
+            title={association.committeeHeading}
+            lead={association.committeeLead}
+          />
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {committeeMembers.map(member => (
+              <CommitteeMemberCard
+                key={member.id}
+                member={member}
+                locale={lang}
+                writeViaClubLabel={association.writeViaClub}
+              />
+            ))}
+          </div>
+        </div>
+      </SectionShell>
+
+      <SectionShell surface="paper">
+        <div className="space-y-8">
+          <SectionHeader title={association.honourHeading} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            {honourMembers.map(member => (
+              <HonourMemberCard key={member.id} member={member} locale={lang} />
+            ))}
+          </div>
+        </div>
+      </SectionShell>
+    </>
+  );
+}

@@ -1,47 +1,354 @@
 @import "tailwindcss";
-@plugin "daisyui" {
-  themes:
-    light --default,
-    dark --prefersdark,
-    autumn;
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+:root {
+  /* ATLS / TKSV Editorial Palette (DESIGN.md) */
+  --background: #f6f1e6;
+  --foreground: #302b25;
+
+  --card: #fffaf2;
+  --card-foreground: #302b25;
+
+  --popover: #fffaf2;
+  --popover-foreground: #302b25;
+
+  --primary: #92382f;
+  --primary-hover: #7a2c24;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e9dfcd;
+  --secondary-foreground: #302b25;
+
+  --muted: #e9dfcd;
+  --muted-foreground: #655e53;
+
+  --accent: #e9dfcd;
+  --accent-foreground: #302b25;
+
+  --destructive: #9b1c1c;
+  --destructive-foreground: #ffffff;
+
+  --border: #d7cbbb;
+  --input: #c9bdac;
+  --ring: #92382f;
+
+  --surface-paper: #f6f1e6;
+  --surface-sand: #e9dfcd;
+  --surface-brand: #92382f;
+  --surface-brand-foreground: #ffffff;
+
+  --radius: 2px;
+
+  /* Motion tokens (design-taste-frontend) */
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-image: 600ms;
+  --m-image-out: 400ms;
+  --m-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --m-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+@theme {
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+@theme inline {
+  --font-sans: var(--font-schibsted), "Schibsted Grotesk", system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-heading: var(--font-newsreader), "Newsreader", Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface-paper: var(--surface-paper);
+  --color-surface-sand: var(--surface-sand);
+  --color-surface-brand: var(--surface-brand);
+  --color-surface-brand-foreground: var(--surface-brand-foreground);
+
+  /* Strict radius scale: 0px for cards/photos, 2px for controls */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 9999px;
+}
+
+/* Typography utilities (@utility type-* avoids tailwind-merge collision with text-* colors) */
+@utility type-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+@utility type-display-moment {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 6.5vw, 96px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+@utility type-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+@utility type-h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@utility type-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 1.4vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.62;
+}
+
+@utility type-small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  * {
+    @apply border-border;
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.62;
+    overflow-x: clip;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
   }
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+/* Instant, high-contrast keyboard focus ring (no transition per design-taste-frontend) */
+:is(
+  a[href],
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="checkbox"],
+  [role="radio"],
+  summary
+):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  transition: none !important;
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+/* Shared container (.wrap) enforcing equal left & right edges */
+.wrap {
+  width: min(100% - 48px, 1280px);
+  margin-inline: auto;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    width: min(100% - 96px, 1280px);
   }
 }
 
-html {
-  scroll-behavior: smooth;
+@media (min-width: 1024px) {
+  .wrap {
+    width: min(100% - 160px, 1280px);
+  }
+}
+
+/* Motion layer 1: Hero entrance (runs once on load, never on scroll) */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+[data-enter] [data-enter-item] {
+  animation: hero-rise 680ms var(--m-ease-enter) both;
+}
+
+[data-enter] [data-enter-item="1"] {
+  animation-delay: 0ms;
+}
+
+[data-enter] [data-enter-item="2"] {
+  animation-delay: 120ms;
+}
+
+[data-enter] [data-enter-item="3"] {
+  animation-delay: 220ms;
+}
+
+[data-enter] [data-enter-media] {
+  animation: hero-settle 1100ms var(--m-ease-enter) both;
+}
+
+/* Motion layer 2: Hover & press micro-interactions (fine pointer only) */
+.m-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  padding-bottom: 2px;
+  transition:
+    color var(--m-in) var(--m-ease),
+    background-size var(--m-in) var(--m-ease);
+}
+
+.m-link-underlined {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+}
+
+.m-card-link {
+  transition:
+    transform 180ms var(--m-ease),
+    border-color 180ms var(--m-ease),
+    background-color 180ms var(--m-ease);
+}
+
+.m-zoom {
+  overflow: hidden;
+}
+
+.m-zoom img {
+  transition: transform var(--m-image-out) var(--m-ease);
+}
+
+.m-arrow {
+  transition: transform var(--m-out) var(--m-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-link:hover,
+  .m-link:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .m-card-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--foreground);
+  }
+
+  .m-card-link:hover .m-zoom img,
+  .m-zoom:hover img {
+    transform: scale(1.025);
+    transition-duration: var(--m-image);
+  }
+
+  .m-card-link:hover .m-arrow,
+  .m-link:hover .m-arrow,
+  button:hover .m-arrow,
+  a:hover .m-arrow {
+    transform: translateX(3px);
+    transition-duration: var(--m-in);
+  }
+
+  [data-slot="button"]:not([data-variant="link"]):hover {
+    transform: translateY(-1px);
+  }
+}
+
+[data-slot="button"]:not([data-variant="link"]):active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--m-press);
+}
+
+/* Reduced motion: everything rests immediately and remains readable */
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] [data-enter-item],
+  [data-enter] [data-enter-media] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .m-link,
+  .m-card-link,
+  .m-zoom img,
+  .m-arrow,
+  [data-slot="button"] {
+    transition:
+      color 120ms linear,
+      background-color 120ms linear,
+      border-color 120ms linear !important;
+    transform: none !important;
+  }
 }

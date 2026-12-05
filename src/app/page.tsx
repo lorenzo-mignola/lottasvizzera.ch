@@ -1,11 +1,5 @@
-import { Hero } from "@components/Hero/hero";
-import { Sections } from "../components/Sections/sections";
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  return (
-    <div>
-      <Hero />
-      <Sections />
-    </div>
-  );
+export default function RootPage() {
+  redirect("/it");
 }

@@ -1,65 +1,154 @@
 import type { NextRequest } from "next/server";
-import acceptLanguage from "accept-language";
+import type { Locale } from "@/types/locale";
 import { NextResponse } from "next/server";
+import { LANG_COOKIE_NAME } from "@/lib/consent";
 import {
-  cookieName,
-  fallbackLng,
-  headerName,
-  languages,
-} from "./app/i18n/settings";
+  documentYearPath,
+  resolveInternalRewrite,
+  routePath,
+} from "@/lib/routes";
+import { defaultLocale, isLocale } from "@/types/locale";
 
-acceptLanguage.languages(languages);
+function matchAcceptLanguage(header: string | null): Locale | null {
+  if (!header) {
+    return null;
+  }
+
+  const candidates = header
+    .split(",")
+    .map((part) => {
+      const [rawTag, ...params] = part.trim().split(";");
+      const primary = rawTag.trim().toLowerCase().split("-")[0];
+      const qParam = params.find(p => p.trim().startsWith("q="));
+      const q = qParam
+        ? Number.parseFloat(qParam.trim().slice(2))
+        : 1;
+      return {
+        primary,
+        q: Number.isFinite(q)
+          ? q
+          : 0,
+      };
+    })
+    .filter(item => item.q > 0)
+    .sort((a, b) => b.q - a.q);
+
+  for (const item of candidates) {
+    if (isLocale(item.primary)) {
+      return item.primary;
+    }
+  }
+
+  return null;
+}
 
 export const config = {
-  // Avoid matching for static files, API routes, etc.
   matcher: [
-    "/((?!api|_next/static|_next/image|assets|favicon.ico|sw.js|site.webmanifest).*)",
+    "/((?!api|_next/static|_next/image|images|documents|favicon.ico|icon.png|apple-icon.png|sitemap.xml|robots.txt|design-system).*)",
   ],
 };
 
+function detectLocale(req: NextRequest): Locale {
+  const queryLang = req.nextUrl.searchParams.get("lang");
+  if (queryLang && isLocale(queryLang)) {
+    return queryLang;
+  }
+
+  const cookieVal = req.cookies.get(LANG_COOKIE_NAME)?.value;
+  if (cookieVal && isLocale(cookieVal)) {
+    return cookieVal;
+  }
+
+  const headerLang = matchAcceptLanguage(req.headers.get("Accept-Language"));
+  if (headerLang) {
+    return headerLang;
+  }
+
+  return defaultLocale;
+}
+
+function redirectLegacyPages(req: NextRequest): NextResponse | null {
+  const { pathname } = req.nextUrl;
+  if (!pathname.startsWith("/pages")) {
+    return null;
+  }
+
+  const locale = detectLocale(req);
+  const parts = pathname.split("/").filter(Boolean); // ["pages", ...]
+  const section = parts[1];
+
+  let target: string | null = null;
+  if (section === "history") {
+    target = routePath(locale, "history");
+  }
+  else if (section === "training") {
+    target = routePath(locale, "training");
+  }
+  else if (section === "mat") {
+    target = routePath(locale, "events");
+  }
+  else if (section === "contacts") {
+    target = routePath(locale, "contacts");
+  }
+  else if (section === "about") {
+    target = routePath(locale, "association");
+  }
+  else if (section === "join") {
+    target = routePath(locale, "membership");
+  }
+  else if (section === "partners") {
+    target = routePath(locale, "partners");
+  }
+  else if (section === "lotta") {
+    target = routePath(locale, "schwingen");
+  }
+  else if (section === "documents") {
+    if (parts[2] === "others") {
+      target = routePath(locale, "documentsOthers");
+    }
+    else if (parts[2] && /^\d{4}$/.test(parts[2])) {
+      target = documentYearPath(locale, parts[2]);
+    }
+    else {
+      target = routePath(locale, "documents");
+    }
+  }
+
+  if (!target) {
+    return null;
+  }
+
+  return NextResponse.redirect(new URL(target, req.url), 308);
+}
+
 export function proxy(req: NextRequest) {
-  // Ignore paths with "icon" or "chrome"
-  if (
-    req.nextUrl.pathname.includes("icon")
-    || req.nextUrl.pathname.includes("chrome")
-  ) {
+  const { pathname } = req.nextUrl;
+
+  // 1. Legacy /pages/* permanent redirects (308)
+  const legacyRedirect = redirectLegacyPages(req);
+  if (legacyRedirect) {
+    return legacyRedirect;
+  }
+
+  // 2. Root / redirects to detected locale (/it or /de)
+  if (pathname === "/") {
+    const locale = detectLocale(req);
+    return NextResponse.redirect(new URL(`/${locale}`, req.url), 307);
+  }
+
+  const segments = pathname.split("/").filter(Boolean);
+  const first = segments[0];
+
+  // 3. Paths starting with /it or /de: rewrite localized public slugs to internal App Router paths
+  if (first && isLocale(first)) {
+    const rewriteTarget = resolveInternalRewrite(first, segments.slice(1));
+    if (rewriteTarget) {
+      const url = req.nextUrl.clone();
+      url.pathname = rewriteTarget;
+      return NextResponse.rewrite(url);
+    }
     return NextResponse.next();
   }
 
-  const lng = getLang(req);
-
-  // Check if the language is already in the path
-  const lngInPath = languages.find(loc =>
-    req.nextUrl.pathname.startsWith(`/${loc}`),
-  );
-  const headers = new Headers(req.headers);
-  headers.set(headerName, lngInPath || lng);
-
-  // If a referer exists, try to detect the language from there and set the cookie accordingly
-  if (req.headers.has("referer")) {
-    const refererUrl = new URL(req.headers.get("referer") ?? "");
-    const lngInReferer = languages.find(l =>
-      refererUrl.pathname.startsWith(`/${l}`),
-    );
-    const response = NextResponse.next({ headers });
-    if (lngInReferer)
-      response.cookies.set(cookieName, lngInReferer);
-    return response;
-  }
-
-  return NextResponse.next({ headers });
-}
-
-function getLang(req: NextRequest) {
-  if (req.cookies.has(cookieName)) {
-    return (
-      acceptLanguage.get(req.cookies.get(cookieName)?.value) ?? fallbackLng
-    );
-  }
-  if (req.headers.get("Accept-Language")) {
-    return (
-      acceptLanguage.get(req.headers.get("Accept-Language")) ?? fallbackLng
-    );
-  }
-  return fallbackLng;
+  return NextResponse.next();
 }

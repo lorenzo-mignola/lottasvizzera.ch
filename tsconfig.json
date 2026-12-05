@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "incremental": true,
-    "target": "ES2017",
+    "target": "ES2022",
     "jsx": "react-jsx",
     "lib": [
       "dom",
@@ -12,10 +12,7 @@
     "moduleResolution": "bundler",
     "paths": {
       "@/*": [
-        "./*"
-      ],
-      "@components/*": [
-        "./src/components/*"
+        "./src/*"
       ]
     },
     "resolveJsonModule": true,

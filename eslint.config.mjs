@@ -8,10 +8,19 @@ export default antfu({
     "dist",
     ".next",
     ".vscode",
+    ".agents",
+    "docs",
+    "DESIGN.md",
+    "GLOSSARY.md",
   ],
   stylistic: {
     "brace-style": "1tbs",
     "semi": true,
     "quotes": "double",
+  },
+}, {
+  files: ["src/components/ui/**/*.{ts,tsx}"],
+  rules: {
+    "react-refresh/only-export-components": "off",
   },
 });
