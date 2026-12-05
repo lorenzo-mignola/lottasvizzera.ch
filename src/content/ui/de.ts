@@ -219,9 +219,9 @@ export const deDictionary: SiteDictionary = {
     label: "Partner und Sponsoren",
     title: "Unterstützung, die unseren Sport weiterbringt.",
     lead: "Unsere Partner gehören zum Vereinsleben. Ihr Beitrag ermöglicht die Nachwuchsförderung, den Betrieb der Halle und die Verbreitung des Schwingens im Tessin.",
-    mainSponsorsHeading: "Hauptsponsoren",
+    mainSponsorsHeading: "Hauptsponsor",
     visitWebsite: "Website besuchen",
-    supportersHeading: "Unterstützende Unternehmen",
+    supportersHeading: "Unterstützer",
     becomePartnerLabel: "Gemeinsam etwas aufbauen",
     becomePartnerHeading: "Werde unser Partner",
     becomePartnerBody:

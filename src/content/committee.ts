@@ -34,7 +34,6 @@ export const committeeMembers: CommitteeMember[] = [
     name: "Paolo Donelli",
     initials: "PD",
     role: { it: "Vicepresidente", de: "Vizepräsident" },
-    photo: "/images/committee/paolo.webp",
     mailtoSubject: { it: "Per Paolo Donelli", de: "Für Paolo Donelli" },
   },
   {

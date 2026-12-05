@@ -199,19 +199,19 @@
 
 /* Shared container (.wrap) enforcing equal left & right edges */
 .wrap {
-  width: min(100% - 48px, 1280px);
+  width: min(100% - 40px, 1360px);
   margin-inline: auto;
 }
 
 @media (min-width: 640px) {
   .wrap {
-    width: min(100% - 96px, 1280px);
+    width: min(100% - 64px, 1360px);
   }
 }
 
 @media (min-width: 1024px) {
   .wrap {
-    width: min(100% - 160px, 1280px);
+    width: min(100% - 96px, 1360px);
   }
 }
 

@@ -5,6 +5,9 @@ export interface PartnerItem {
   name: string;
   tier: "main" | "supporter";
   logo: string;
+  logoWidth: number;
+  logoHeight: number;
+  logoSurface: "dark" | "white" | "blue";
   url: string;
   description: LocalizedText;
 }
@@ -15,10 +18,13 @@ export const partners: PartnerItem[] = [
     name: "Cetra Alimentari SA",
     tier: "main",
     logo: "/images/partners/cetra.png",
+    logoWidth: 120,
+    logoHeight: 90,
+    logoSurface: "dark",
     url: "https://cetra.ch/",
     description: {
-      it: "Azienda alimentare ticinese che sostiene l'attività sportiva e la crescita dei giovani lottatori.",
-      de: "Das Tessiner Lebensmittelunternehmen unterstützt den Schwingbetrieb und die Nachwuchsförderung.",
+      it: "Sponsor principale dell'ATLS: sostiene in modo decisivo l'attività sportiva, la palestra e la crescita dei giovani lottatori in Ticino.",
+      de: "Hauptsponsor des TKSV: unterstützt massgeblich den Trainingsbetrieb, die Schwinghalle und die Nachwuchsförderung im Tessin.",
     },
   },
   {
@@ -26,6 +32,9 @@ export const partners: PartnerItem[] = [
     name: "Bulloni Costruzioni Sagl",
     tier: "supporter",
     logo: "/images/partners/bulloni-costruzioni.png",
+    logoWidth: 494,
+    logoHeight: 245,
+    logoSurface: "white",
     url: "https://www.bullonicostruzioni.ch/servizi-ristrutturazioni",
     description: {
       it: "Costruzioni e ristrutturazioni · Isone",
@@ -37,10 +46,13 @@ export const partners: PartnerItem[] = [
     name: "Podolí di Angelo Lini",
     tier: "supporter",
     logo: "/images/partners/podoli-angelo-lini.png",
+    logoWidth: 144,
+    logoHeight: 88,
+    logoSurface: "blue",
     url: "https://www.local.ch/it/d/biasca/6710/podologo/podologo-infermiere-podoli-di-angelo-lini-a18k-0_wbjNTjrFGbGKP2Q",
     description: {
-      it: "Ambulatorio di podologia · Biasca",
-      de: "Podologiepraxis · Biasca",
+      it: "Ambulatorio infermieristico e podologico · Biasca",
+      de: "Podologie- und Pflegepraxis · Biasca",
     },
   },
 ];

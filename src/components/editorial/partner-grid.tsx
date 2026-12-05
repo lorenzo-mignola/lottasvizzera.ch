@@ -2,6 +2,8 @@ import type { PartnerItem } from "@/content/partners";
 import type { Locale } from "@/types/locale";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface PartnerGridProps {
   partners: PartnerItem[];
@@ -10,6 +12,12 @@ interface PartnerGridProps {
   supportersHeading: string;
   visitLabel: string;
 }
+
+const surfaceBg: Record<PartnerItem["logoSurface"], string> = {
+  dark: "bg-foreground",
+  white: "bg-white",
+  blue: "bg-[#3443cb]",
+};
 
 export function PartnerGrid({
   partners,
@@ -23,66 +31,80 @@ export function PartnerGrid({
 
   return (
     <div className="space-y-14">
-      <div className="space-y-5">
-        <p className="type-label text-muted-foreground">{mainHeading}</p>
-        <div className="grid gap-6">
-          {mainSponsors.map(partner => (
-            <a
-              key={partner.id}
-              href={partner.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="m-card-link group grid gap-8 border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:items-center"
+      <div className="grid gap-6">
+        {mainSponsors.map(partner => (
+          <a
+            key={partner.id}
+            href={partner.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="m-card-link group grid overflow-hidden border border-foreground/25 bg-card lg:grid-cols-12"
+          >
+            <div
+              className={cn(
+                "flex min-h-52 items-center justify-center p-10 lg:col-span-5 lg:min-h-64",
+                surfaceBg[partner.logoSurface],
+              )}
             >
-              <div className="flex items-center justify-center bg-white p-6 lg:col-span-4">
-                <Image
-                  src={partner.logo}
-                  alt={partner.name}
-                  width={260}
-                  height={110}
-                  className="max-h-24 w-auto object-contain"
-                />
+              <Image
+                src={partner.logo}
+                alt={partner.name}
+                width={partner.logoWidth}
+                height={partner.logoHeight}
+                unoptimized
+                className="h-28 w-auto object-contain sm:h-32"
+              />
+            </div>
+            <div className="flex flex-col justify-center space-y-4 p-7 sm:p-10 lg:col-span-7">
+              <div>
+                <Badge className="bg-primary text-primary-foreground">
+                  {mainHeading}
+                </Badge>
               </div>
-              <div className="space-y-3 lg:col-span-8">
-                <h3 className="type-h3 text-foreground group-hover:text-primary">
-                  {partner.name}
-                </h3>
-                <p className="type-body max-w-2xl text-muted-foreground">
-                  {partner.description[locale]}
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4">
-                  <span>{visitLabel}</span>
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
+              <h2 className="type-h2 text-foreground group-hover:text-primary">
+                {partner.name}
+              </h2>
+              <p className="type-lead max-w-2xl text-muted-foreground">
+                {partner.description[locale]}
+              </p>
+              <span className="inline-flex items-center gap-1.5 pt-1 text-base font-medium text-primary underline underline-offset-4">
+                <span>{visitLabel}</span>
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </span>
+            </div>
+          </a>
+        ))}
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-5 border-t border-border pt-10">
         <p className="type-label text-muted-foreground">{supportersHeading}</p>
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           {supporters.map(partner => (
             <a
               key={partner.id}
               href={partner.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="m-card-link group flex flex-col justify-between gap-6 border border-border bg-card p-6"
+              className="m-card-link group flex flex-col gap-5 border border-border bg-card p-5 sm:flex-row sm:items-center"
             >
-              <div className="flex h-28 items-center justify-center bg-white p-4">
+              <div
+                className={cn(
+                  "flex h-20 w-full shrink-0 items-center justify-center border border-border/60 p-2.5 sm:w-40",
+                  surfaceBg[partner.logoSurface],
+                )}
+              >
                 <Image
                   src={partner.logo}
                   alt={partner.name}
-                  width={220}
-                  height={90}
-                  className="max-h-20 w-auto object-contain"
+                  width={partner.logoWidth}
+                  height={partner.logoHeight}
+                  unoptimized
+                  className="max-h-14 w-auto object-contain"
                 />
               </div>
-              <div className="space-y-1.5">
+              <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-serif text-xl text-foreground group-hover:text-primary">
+                  <h3 className="font-serif text-lg text-foreground group-hover:text-primary">
                     {partner.name}
                   </h3>
                   <ArrowUpRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />

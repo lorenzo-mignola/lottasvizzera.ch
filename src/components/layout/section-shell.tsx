@@ -19,9 +19,9 @@ const surfaceClasses: Record<SectionSurface, string> = {
 };
 
 const spacingClasses = {
-  default: "py-16 sm:py-24 lg:py-28",
-  compact: "py-12 sm:py-16 lg:py-20",
-  hero: "pt-22 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24",
+  default: "py-14 sm:py-18 lg:py-20",
+  compact: "py-10 sm:py-14 lg:py-16",
+  hero: "pt-22 pb-12 sm:pt-26 sm:pb-16 lg:pt-28 lg:pb-18",
 };
 
 export function SectionShell({

@@ -219,9 +219,9 @@ export const itDictionary: SiteDictionary = {
     label: "Partner e sponsor",
     title: "Il sostegno che fa crescere lo sport.",
     lead: "I nostri partner sono parte della vita dell'associazione. Il loro contributo sostiene i giovani, la palestra e la diffusione della lotta svizzera in Ticino.",
-    mainSponsorsHeading: "Sponsor principali",
+    mainSponsorsHeading: "Sponsor principale",
     visitWebsite: "Visita il sito",
-    supportersHeading: "Aziende sostenitrici",
+    supportersHeading: "Sostenitori",
     becomePartnerLabel: "Costruiamo qualcosa insieme",
     becomePartnerHeading: "Diventa nostro partner",
     becomePartnerBody:

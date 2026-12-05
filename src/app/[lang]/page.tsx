@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HomeHero } from "@/components/editorial/page-hero";
+import { PartnerGrid } from "@/components/editorial/partner-grid";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
 import { Button } from "@/components/ui/button";
+import { clubInfo } from "@/content/club";
 import { partners } from "@/content/partners";
+import { schwingenChapters } from "@/content/schwingen/chapters";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { buildAlternates, chapterPath, routePath } from "@/lib/routes";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -54,13 +56,64 @@ export default async function HomePage({
   const dict = getDictionary(lang);
   const { home } = dict;
 
+  const heroFacts = [
+    {
+      label: lang === "it"
+        ? "Allenamenti"
+        : "Training",
+      value: `${clubInfo.training.day[lang]}, ${clubInfo.training.time}`,
+    },
+    {
+      label: lang === "it"
+        ? "Palestra dedicata"
+        : "Schwinghalle",
+      value: `${clubInfo.training.venue.name}, ${clubInfo.training.venue.shortHeadline}`,
+    },
+    {
+      label: lang === "it"
+        ? "Accesso"
+        : "Teilnahme",
+      value:
+        lang === "it"
+          ? "Gratuito · Giovani 8–15 e attivi 16+"
+          : "Kostenlos · Jugend 8–15 & Aktive 16+",
+    },
+  ];
+
+  const clubNumbers = [
+    {
+      value: String(clubInfo.foundedYear),
+      label: lang === "it"
+        ? "Fondazione in Ticino"
+        : "Gründung im Tessin",
+    },
+    {
+      value: "60 m²",
+      label: lang === "it"
+        ? "Campo in segatura"
+        : "Sägemehlplatz",
+    },
+    {
+      value: String(clubInfo.stats.activeWrestlers + clubInfo.stats.youthWrestlers),
+      label: lang === "it"
+        ? "Lottatori attivi e giovani"
+        : "Aktiv- und Jungschwinger",
+    },
+    {
+      value: String(clubInfo.stats.passiveMembers),
+      label: lang === "it"
+        ? "Membri passivi"
+        : "Passivmitglieder",
+    },
+  ];
+
   return (
     <>
       <HomeHero
         label={home.heroLabel}
         title={home.heroTitle}
         lead={home.heroLead}
-        fact={home.heroFact}
+        facts={heroFacts}
         primaryCta={{
           label: home.heroPrimaryCta,
           href: routePath(lang, "schwingen"),
@@ -70,86 +123,105 @@ export default async function HomePage({
           href: routePath(lang, "training"),
         }}
         image={{
-          src: "/images/site/azione-arena.webp",
+          src: "/images/site/hero.webp",
           alt: home.heroImageAlt,
         }}
       />
 
       {/* Schermo 2: Lo sport (sand) */}
       <SectionShell surface="sand">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-8 lg:col-span-6">
-            <SectionHeader
-              label={home.sportLabel}
-              title={home.sportTitle}
-              lead={home.sportLead}
-            />
+        <div className="space-y-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div className="space-y-7 lg:col-span-6">
+              <SectionHeader
+                label={home.sportLabel}
+                title={home.sportTitle}
+                lead={home.sportLead}
+              />
 
-            <dl className="divide-y divide-border border-t border-b border-border">
-              {home.sportHighlights.map(item => (
-                <div key={item.title} className="space-y-1.5 py-5">
-                  <dt className="font-serif text-xl text-foreground">
-                    {item.title}
-                  </dt>
-                  <dd className="type-body text-muted-foreground">
-                    {item.body}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+              <dl className="divide-y divide-border border-t border-b border-border">
+                {home.sportHighlights.map(item => (
+                  <div key={item.title} className="space-y-1 py-4">
+                    <dt className="font-serif text-xl text-foreground">
+                      {item.title}
+                    </dt>
+                    <dd className="type-body text-muted-foreground">
+                      {item.body}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
 
-            <div>
-              <Button
-                nativeButton={false}
-                render={<Link href={routePath(lang, "schwingen")} />}
-              >
-                <span>{home.sportCta}</span>
-                <ArrowRight data-icon="inline-end" />
-              </Button>
+              <div>
+                <Button
+                  nativeButton={false}
+                  render={<Link href={routePath(lang, "schwingen")} />}
+                >
+                  <span>{home.sportCta}</span>
+                  <ArrowRight data-icon="inline-end" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="space-y-4 lg:col-span-6">
+              <PhotoFrame
+                src="/images/site/mani-segatura.webp"
+                alt={
+                  lang === "it"
+                    ? "Mani ricoperte di segatura pronte per la presa"
+                    : "Hände im Sägemehl bereit für den Griff"
+                }
+                ratio="3/2"
+                sizes="(min-width: 1024px) 48vw, 100vw"
+              />
+              <div className="grid grid-cols-2 gap-4">
+                <PhotoFrame
+                  src="/images/site/giovani-azione.webp"
+                  alt={
+                    lang === "it"
+                      ? "Giovani lottatori in azione nella segatura"
+                      : "Jungschwinger im Einsatz im Sägemehl"
+                  }
+                  ratio="4/3"
+                  sizes="(min-width: 1024px) 24vw, 50vw"
+                />
+                <PhotoFrame
+                  src="/images/site/rispetto-giovani.webp"
+                  alt={
+                    lang === "it"
+                      ? "Gesto di rispetto dopo un incontro fra giovani"
+                      : "Sägemehl abwischen nach dem Gang"
+                  }
+                  ratio="4/3"
+                  sizes="(min-width: 1024px) 24vw, 50vw"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="space-y-5 lg:col-span-6">
-            <PhotoFrame
-              src="/images/site/mani-segatura.webp"
-              alt={
-                lang === "it"
-                  ? "Mani ricoperte di segatura pronte per la presa"
-                  : "Hände im Sägemehl bereit für den Griff"
-              }
-              ratio="3/2"
-              sizes="(min-width: 1024px) 48vw, 100vw"
-            />
-            <div className="grid grid-cols-2 gap-5">
-              <PhotoFrame
-                src="/images/site/giovani-azione.webp"
-                alt={
-                  lang === "it"
-                    ? "Giovani lottatori in azione nella segatura"
-                    : "Jungschwinger im Einsatz im Sägemehl"
-                }
-                ratio="4/3"
-                sizes="(min-width: 1024px) 24vw, 50vw"
-              />
-              <PhotoFrame
-                src="/images/site/rispetto-giovani.webp"
-                alt={
-                  lang === "it"
-                    ? "Gesto di rispetto dopo un incontro fra giovani"
-                    : "Sägemehl abwischen nach dem Gang"
-                }
-                ratio="4/3"
-                sizes="(min-width: 1024px) 24vw, 50vw"
-              />
-            </div>
+          <div className="grid gap-3 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-6">
+            {schwingenChapters.map(chapter => (
+              <Link
+                key={chapter.key}
+                href={chapterPath(lang, chapter.key)}
+                className="m-card-link group flex flex-col justify-between gap-2 border border-border bg-card p-4"
+              >
+                <span className="type-label text-primary tabular-nums">
+                  {String(chapter.order).padStart(2, "0")}
+                </span>
+                <span className="font-serif text-lg leading-snug text-foreground group-hover:text-primary">
+                  {chapter.title[lang]}
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </SectionShell>
 
       {/* Schermo 3: Allenamenti (paper) */}
       <SectionShell surface="paper">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-5 lg:col-span-7">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-4 lg:col-span-7">
             <PhotoFrame
               src="/images/site/palestra-proiezione.webp"
               alt={
@@ -158,21 +230,33 @@ export default async function HomePage({
                   : "Wurf im Training in der TKSV-Schwinghalle Sigirino"
               }
               ratio="3/2"
-              sizes="(min-width: 1024px) 56vw, 100vw"
+              sizes="(min-width: 1024px) 58vw, 100vw"
             />
-            <PhotoFrame
-              src="/images/site/allenamento-giovani.webp"
-              alt={
-                lang === "it"
-                  ? "Allenamento dei giovani lottatori nella segatura"
-                  : "Nachwuchstraining im Sägemehl"
-              }
-              ratio="16/9"
-              sizes="(min-width: 1024px) 56vw, 100vw"
-            />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <PhotoFrame
+                src="/images/site/palestra.webp"
+                alt={
+                  lang === "it"
+                    ? "Palestra ATLS alla CMFG Arena di Sigirino"
+                    : "TKSV-Schwinghalle in der CMFG Arena Sigirino"
+                }
+                ratio="4/3"
+                sizes="(min-width: 1024px) 28vw, 50vw"
+              />
+              <PhotoFrame
+                src="/images/site/allenamento-giovani.webp"
+                alt={
+                  lang === "it"
+                    ? "Allenamento dei giovani lottatori nella segatura"
+                    : "Nachwuchstraining im Sägemehl"
+                }
+                ratio="4/3"
+                sizes="(min-width: 1024px) 28vw, 50vw"
+              />
+            </div>
           </div>
 
-          <div className="space-y-8 lg:col-span-5">
+          <div className="space-y-7 lg:col-span-5">
             <SectionHeader
               label={home.trainingLabel}
               title={home.trainingTitle}
@@ -210,7 +294,7 @@ export default async function HomePage({
 
       {/* Schermo 4: Eventi e territorio (sand) */}
       <SectionShell surface="sand">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="space-y-7 lg:col-span-5">
             <SectionHeader
               label={home.eventsLabel}
@@ -218,7 +302,7 @@ export default async function HomePage({
               lead={home.eventsLead}
             />
 
-            <ul className="space-y-3 border-t border-border pt-6 text-base text-foreground/90">
+            <ul className="space-y-3 border-t border-border pt-5 text-base text-foreground/90">
               {home.eventsPoints.map(point => (
                 <li key={point} className="flex gap-3">
                   <span
@@ -229,6 +313,19 @@ export default async function HomePage({
                 </li>
               ))}
             </ul>
+
+            <dl className="grid grid-cols-3 gap-3 border-t border-border pt-5">
+              {clubInfo.matSpecs.slice(0, 3).map(spec => (
+                <div key={spec.label.it} className="border border-border bg-card p-3.5">
+                  <dd className="font-serif text-2xl text-primary tabular-nums">
+                    {spec.value[lang]}
+                  </dd>
+                  <dt className="mt-1 text-[13px] leading-snug text-muted-foreground">
+                    {spec.label[lang]}
+                  </dt>
+                </div>
+              ))}
+            </dl>
 
             <div>
               <Button
@@ -258,30 +355,70 @@ export default async function HomePage({
 
       {/* Schermo 5: L'associazione e i partner (paper) */}
       <SectionShell surface="paper">
-        <div className="space-y-14">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-6">
-              <PhotoFrame
-                src="/images/site/squadra.webp"
-                alt={
-                  lang === "it"
-                    ? "Atleti e monitori dell’Associazione Ticinese di Lotta Svizzera"
-                    : "Schwinger und Leiter des Tessiner Kantonal-Schwingerverbands"
-                }
-                ratio="3/2"
-                sizes="(min-width: 1024px) 48vw, 100vw"
-              />
+        <div className="space-y-12">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="grid gap-4 sm:grid-cols-12 lg:col-span-6">
+              <div className="sm:col-span-12">
+                <PhotoFrame
+                  src="/images/site/squadra.webp"
+                  alt={
+                    lang === "it"
+                      ? "Atleti e monitori dell’Associazione Ticinese di Lotta Svizzera"
+                      : "Schwinger und Leiter des Tessiner Kantonal-Schwingerverbands"
+                  }
+                  ratio="3/2"
+                  sizes="(min-width: 1024px) 48vw, 100vw"
+                />
+              </div>
+              <div className="sm:col-span-6">
+                <PhotoFrame
+                  src="/images/site/bandiera-atls.webp"
+                  alt={
+                    lang === "it"
+                      ? "Bandiera dell’Associazione Ticinese di Lotta Svizzera"
+                      : "Fahne des Tessiner Kantonal-Schwingerverbands"
+                  }
+                  ratio="4/3"
+                  sizes="(min-width: 1024px) 24vw, 50vw"
+                />
+              </div>
+              <div className="sm:col-span-6">
+                <PhotoFrame
+                  src="/images/site/amicizia.webp"
+                  alt={
+                    lang === "it"
+                      ? "Spirito di squadra e amicizia in ATLS"
+                      : "Teamgeist und Freundschaft beim TKSV"
+                  }
+                  ratio="4/3"
+                  sizes="(min-width: 1024px) 24vw, 50vw"
+                />
+              </div>
             </div>
 
-            <div className="space-y-6 lg:col-span-6">
+            <div className="space-y-7 lg:col-span-6">
               <SectionHeader
                 label={home.clubLabel}
                 title={home.clubTitle}
                 lead={home.clubLead}
               />
-              <p className="border-l-2 border-primary pl-4 text-base text-muted-foreground tabular-nums">
-                {home.clubFactsSummary}
-              </p>
+
+              <dl className="grid grid-cols-2 gap-4">
+                {clubNumbers.map(item => (
+                  <div
+                    key={item.label}
+                    className="border border-border bg-card p-5"
+                  >
+                    <dd className="font-serif text-3xl text-primary tabular-nums">
+                      {item.value}
+                    </dd>
+                    <dt className="mt-1 text-sm text-muted-foreground">
+                      {item.label}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+
               <div className="flex flex-wrap gap-3 pt-1">
                 <Button
                   variant="outline"
@@ -302,7 +439,7 @@ export default async function HomePage({
             </div>
           </div>
 
-          <div className="space-y-6 border-t border-border pt-12">
+          <div className="space-y-6 border-t border-border pt-10">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <p className="type-label text-muted-foreground">
                 {home.clubPartnersHeading}
@@ -316,25 +453,13 @@ export default async function HomePage({
               </Link>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-3">
-              {partners.map(partner => (
-                <a
-                  key={partner.id}
-                  href={partner.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="m-card-link flex h-28 items-center justify-center border border-border bg-white p-5"
-                >
-                  <Image
-                    src={partner.logo}
-                    alt={partner.name}
-                    width={200}
-                    height={80}
-                    className="max-h-16 w-auto object-contain"
-                  />
-                </a>
-              ))}
-            </div>
+            <PartnerGrid
+              partners={partners}
+              locale={lang}
+              mainHeading={dict.partners.mainSponsorsHeading}
+              supportersHeading={dict.partners.supportersHeading}
+              visitLabel={dict.partners.visitWebsite}
+            />
           </div>
         </div>
       </SectionShell>

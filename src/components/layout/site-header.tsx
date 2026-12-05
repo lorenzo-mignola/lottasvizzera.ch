@@ -27,19 +27,16 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
         <Link
           href={routePath(locale, "home")}
           aria-label={nav.homeAriaLabel}
-          className="inline-flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-primary"
+          className="inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-primary"
         >
           <Image
             src="/images/brand/logo.png"
-            alt="ATLS"
-            width={40}
-            height={40}
-            className="h-9 w-9 object-contain lg:h-10 lg:w-10"
+            alt={nav.homeAriaLabel}
+            width={64}
+            height={50}
+            className="h-10 w-auto object-contain lg:h-12"
             priority
           />
-          <span className="font-serif text-lg tracking-tight text-foreground lg:text-xl">
-            ATLS
-          </span>
         </Link>
 
         <nav
