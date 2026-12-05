@@ -19,7 +19,9 @@ export async function getT(
   }
 
   const language = lng ?? i18next.resolvedLanguage ?? fallbackLng;
-  const namespace = Array.isArray(ns) ? ns[0] : ns;
+  const namespace = Array.isArray(ns)
+    ? ns[0]
+    : ns;
   return {
     t: i18next.getFixedT(language, namespace, options?.keyPrefix),
     i18n: i18next,

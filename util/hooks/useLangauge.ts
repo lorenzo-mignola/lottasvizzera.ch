@@ -17,7 +17,12 @@ export function useLanguage(defaultLocale: string) {
       router.replace(`${pathname}?${params.toString()}`);
       setCookie(COOKIE_KEY, newLang || defaultLocale, { maxAge: MAX_AGE });
     },
-    [searchParams, router, pathname, defaultLocale],
+    [
+      searchParams,
+      router,
+      pathname,
+      defaultLocale,
+    ],
   );
 
   // set user lang in cookie on open
@@ -26,7 +31,7 @@ export function useLanguage(defaultLocale: string) {
       // @ts-expect-error -- wrong type
       setLanguage(getCookie(COOKIE_KEY)!);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- run only on first render
+    // eslint-disable-next-line react/exhaustive-deps -- run only on first render
   }, []);
 
   return {

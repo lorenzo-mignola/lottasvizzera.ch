@@ -22,9 +22,16 @@ i18next
     fallbackNS: defaultNS,
     defaultNS,
     detection: {
-      order: ["path", "htmlTag", "cookie", "navigator"],
+      order: [
+        "path",
+        "htmlTag",
+        "cookie",
+        "navigator",
+      ],
     },
-    preload: runsOnServerSide ? languages : [],
+    preload: runsOnServerSide
+      ? languages
+      : [],
   });
 
 export default i18next;
