@@ -9,6 +9,8 @@ import {
   SITE_URL,
 } from "@/lib/routes";
 
+const SITE_LAST_MODIFIED = new Date("2026-12-06");
+
 const topLevelRoutes: RouteKey[] = [
   "home",
   "schwingen",
@@ -28,6 +30,7 @@ function pairEntry(
   itRelative: string,
   deRelative: string,
   priority: number,
+  changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>,
 ): MetadataRoute.Sitemap {
   const itUrl = `${SITE_URL}${itRelative}`;
   const deUrl = `${SITE_URL}${deRelative}`;
@@ -35,12 +38,25 @@ function pairEntry(
     languages: {
       "it-CH": itUrl,
       "de-CH": deUrl,
+      "x-default": itUrl,
     },
   };
 
   return [
-    { url: itUrl, priority, alternates },
-    { url: deUrl, priority, alternates },
+    {
+      url: itUrl,
+      lastModified: SITE_LAST_MODIFIED,
+      changeFrequency,
+      priority,
+      alternates,
+    },
+    {
+      url: deUrl,
+      lastModified: SITE_LAST_MODIFIED,
+      changeFrequency,
+      priority,
+      alternates,
+    },
   ];
 }
 
@@ -50,17 +66,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const key of topLevelRoutes) {
     const priority = key === "home"
       ? 1
-      : key === "schwingen"
+      : key === "schwingen" || key === "training"
         ? 0.9
-        : 0.8;
+        : key === "privacy"
+          ? 0.3
+          : 0.8;
+    const changeFrequency
+      = key === "home" || key === "events" || key === "training"
+        ? "monthly"
+        : key === "privacy"
+          ? "yearly"
+          : "monthly";
     entries.push(
-      ...pairEntry(routePath("it", key), routePath("de", key), priority),
+      ...pairEntry(routePath("it", key), routePath("de", key), priority, changeFrequency),
     );
   }
 
   for (const chapter of chapterKeys) {
     entries.push(
-      ...pairEntry(chapterPath("it", chapter), chapterPath("de", chapter), 0.85),
+      ...pairEntry(
+        chapterPath("it", chapter),
+        chapterPath("de", chapter),
+        0.85,
+        "monthly",
+      ),
     );
   }
 
@@ -69,7 +98,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...pairEntry(
         documentYearPath("it", year),
         documentYearPath("de", year),
-        0.5,
+        0.4,
+        "yearly",
       ),
     );
   }

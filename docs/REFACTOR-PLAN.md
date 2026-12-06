@@ -1,7 +1,7 @@
 # Piano Dettagliato di Refactor — `lottasvizzera.ch` (ATLS / TKSV 2026)
 
 > **Specifica completa e pronta all'implementazione** — consolidamento finale della mappa Wayfinder ([docs/wayfinder/map.md](./wayfinder/map.md)).  
-> Documenti collegati: [DESIGN.md](../DESIGN.md) · [GLOSSARY.md](../GLOSSARY.md) · [ADR 0001–0006](./adr/) · [Ricerca Tipografica](./research/typography-font-pairing.md) · [Verifica Setup shadcn Base UI](./research/shadcn-base-ui-setup.md)
+> Documenti collegati: [DESIGN.md](../DESIGN.md) · [GLOSSARY.md](../GLOSSARY.md) · [ADR 0001-0007](./adr/) · [Ricerca Tipografica](./research/typography-font-pairing.md) · [Verifica Setup shadcn Base UI](./research/shadcn-base-ui-setup.md)
 
 ---
 
@@ -16,6 +16,7 @@ Rifare `lottasvizzera.ch` (Next.js 16.5 App Router, React 19.3, TypeScript 6, Ta
 - **[ADR 0004](./adr/0004-explicit-locale-path-routing.md):** Routing locale esplicito `/[lang]/...` (`it`, `de`) con redirect `308` dai vecchi `/pages/*`.
 - **[ADR 0005](./adr/0005-content-source-boundary-documents-and-cookie-consent.md):** `Sito_ATLS_2026` fonte canonica IT/DE, preservando Archivio Documenti Google Drive, Cookie Consent opt-in e 4 foto/dettagli concreti del sito attuale.
 - **[ADR 0006](./adr/0006-typed-typescript-i18n-and-localized-slugs.md):** Moduli TypeScript tipizzati in `src/content/` senza librerie i18n runtime + URL localizzati IT/DE mappati in `src/lib/routes.ts` e riscritti da `src/proxy.ts`.
+- **[ADR 0007](./adr/0007-direct-external-embeds-under-swiss-nlpd.md):** Caricamento diretto di mappa e archivio documenti tramite `ExternalFrame` (`referrerPolicy="no-referrer"`), rimozione del muro opt-in `cookie-consent` e trasparenza in Privacy ai sensi della nLPD svizzera.
 
 ---
 
@@ -33,9 +34,9 @@ Le cartelle fisiche sotto `src/app/[lang]/` usano nomi canonici interni; `src/pr
 | `training/page.tsx` | `/it/allenamenti` | `/de/training` | Allenamenti, palestra CMFG (`60 m²`), mappa + consenso, guida parcheggio, momento tipografico *Via Ciossa, Sigirino* |
 | `events/page.tsx` | `/it/eventi` | `/de/anlaesse` | Eventi dimostrativi, foto reale tappetone + misure (`7 m`/`5 m`/`2,8 m`) + scuole + **form Richiesta Evento** (`#richiesta`) |
 | `association/page.tsx` | `/it/associazione` | `/de/verein` | Chi siamo, ISV/ESV, foto Squadra, **Comitato** (7 card compatte con avatar/monogramma), **Membri d'onore** (Edi Ritter, Ruth Crotta) |
-| `history/page.tsx` | `/it/storia` | `/de/geschichte` | Timeline illustrata ATLS in 8 tappe (`1895–2026`) |
+| `history/page.tsx` | `/it/storia` | `/de/geschichte` | Timeline illustrata ATLS in 8 tappe (`1895-2026`) |
 | `partners/page.tsx` | `/it/partner` | `/de/partner` | Sponsor principali (Cetra), griglia statica Aziende sostenitrici (loghi a colori), invito partner + PDF + Boris Baroni |
-| `documents/page.tsx` | `/it/documenti` | `/de/dokumente` | Indice Archivio Google Drive (`2026–2016` + `Altri`/`Weitere`) |
+| `documents/page.tsx` | `/it/documenti` | `/de/dokumente` | Indice Archivio Google Drive (`2026-2016` + `Altri`/`Weitere`) |
 | `documents/[year]/page.tsx` | `/it/documenti/[year]` | `/de/dokumente/[year]` | Embed Drive protetto da consenso + link diretto + `Breadcrumb` |
 | `documents/others/page.tsx` | `/it/documenti/altri` | `/de/dokumente/weitere` | Sezione Altri documenti Drive |
 | `membership/page.tsx` | `/it/iscrizione` | `/de/mitglied-werden` | Diventa membro (`20`/`50` CHF) + **form Iscrizione snellito** + link PDF cartaceo |
@@ -58,7 +59,7 @@ Le cartelle fisiche sotto `src/app/[lang]/` usano nomi canonici interni; `src/pr
   - **6 voci ordinate per missione:** `La lotta svizzera` · `Allenamenti` · `Eventi` · `Associazione` *(dropdown piatto: Chi siamo & Comitato, La nostra storia, Partner)* · `Documenti` · `Contatti` + selettore `IT / DE` + unica CTA primaria `Diventa membro`. (Rimosso `FCTLS 2025`).
   - Mobile: `Sheet` full-screen (`SheetTitle` accessibile, target `≥ 44px`).
 - **Home Page (6 schermate pulite secondo `design-taste-frontend`, zero quick-links strip, zero stat-strip gigante, zero badge/scrim sopra foto):**
-  1. **Schermata 1 — Hero (`paper`, `100svh`):** split testo a sinistra (`h1` `Newsreader 400`, fatto concreto *"Allenamenti gratuiti ogni giovedì, 18:30–20:00 alla CMFG Arena di Sigirino"*, CTA primaria *Scopri la lotta svizzera* + secondaria *Vieni a provare*) e foto Ämmeten pulita a destra (`0px` radius).
+  1. **Schermata 1 — Hero (`paper`, `100svh`):** split testo a sinistra (`h1` `Newsreader 400`, fatto concreto *"Allenamenti gratuiti ogni giovedì, 18:30-20:00 alla CMFG Arena di Sigirino"*, CTA primaria *Scopri la lotta svizzera* + secondaria *Vieni a provare*) e foto Ämmeten pulita a destra (`0px` radius).
   2. **Schermata 2 — "Cos'è la lotta svizzera?" (`brand` `#92382f`, testo `#ffffff` `7.42:1`, unica fascia di brand):** introduzione immediata in 30s + scatti d'azione e rispetto (`azione-arena.webp`, `stretta-di-mano.webp` Digitalflow `1052386`) + 6 card collegate dei capitoli (`lift 2px`).
   3. **Schermata 3 — "Provala a Sigirino: Allenamenti" (`paper`):** composizione fotografica variata (`pair`/`trio` con `palestra-proiezione.webp` Digitalflow `1052548`, `palestra.webp` Digitalflow `1041649`, `schwinghosen-rastrelliera.webp` Digitalflow `1041656`) + dettagli pratici `≥ 16px` + link pagina Allenamenti.
   4. **Schermata 4 — "Sul territorio: Eventi e Tappetone" (`sand`):** foto reale `tappetone.webp` + scuole/feste/fiere + link pagina Eventi.
@@ -87,7 +88,7 @@ Inizializzati con `npx shadcn@latest init --base base --preset sera --no-monorep
 ## 4. Contenuti, Formulari SMTP (Fail-Fast), Documenti & Asset
 
 ### Contenuti in `src/content/`
-- **Dati condivisi `{ it, de }`:** `club.ts`, `committee.ts`, `partners.ts`, `history.ts`, `documents.ts` (folder ID Google Drive `2016–2026` + `others`).
+- **Dati condivisi `{ it, de }`:** `club.ts`, `committee.ts`, `partners.ts`, `history.ts`, `documents.ts` (folder ID Google Drive `2016-2026` + `others`).
 - **Testi tipizzati separati per lingua:** `ui/it.ts` & `ui/de.ts`, `privacy/it.ts` & `privacy/de.ts`, `schwingen/shared.ts` + `schwingen/it/*.ts` & `schwingen/de/*.ts`.
 
 ### Formulari, SMTP e Validazione Env all'avvio (`fail-fast`)
@@ -97,7 +98,7 @@ Inizializzati con `npx shadcn@latest init --base base --preset sera --no-monorep
 
 ### Consenso Embed Google & Asset Multimediali
 - **Cookie Consent (`src/lib/consent.ts`):** cookie nativo `cookie-consent` (`max-age` `100` giorni = `8640000`s); opt-in inline (`ExternalEmbedConsent`) per **Google Maps** e **Google Drive** (zero banner popup flottanti), revoca su Privacy.
-- **Asset in `public/`:** cartelle `images/{brand,site,committee,partners,history,schwingen}/` + `documents/` (`iscrizione-membri.pdf`, `partner-atls.pdf`). Pre-ottimizzazione 1-shot con `sharp` (~58 MB → ~8–12 MB, max `1920px` hero/feature, max `1400px` gallerie, WebP q=82).
+- **Asset in `public/`:** cartelle `images/{brand,site,committee,partners,history,schwingen}/` + `documents/` (`iscrizione-membri.pdf`, `partner-atls.pdf`). Pre-ottimizzazione 1-shot con `sharp` (~58 MB → ~8-12 MB, max `1920px` hero/feature, max `1400px` gallerie, WebP q=82).
   - **Risorse conservate dal sito attuale:** 4 foto reali (`mat.jpeg` → `tappetone.webp`, `section-lotta.jpg` → `azione-arena.webp`, `section-atls.jpg` → `giovani-azione.webp`, `home.jpg` → `bandiera-atls.webp`); rimosso il render 3D con manichino.
   - **Selezione curata dallo shooting Digitalflow (`/Users/lorenzo/Downloads/Ass_Lotta_Svizzera_120926/Web Resolution` — 14 scatti scelti, credito *Digitalflow* nel footer):**
     - `1052548` → `site/palestra-proiezione.webp` (proiezione in volo — Home Allenamenti)
@@ -124,7 +125,7 @@ Ogni fase si chiude con `npx tsc --noEmit`, `npm run lint` e `npm run build` ver
 | **Fase 1** | **Fondamenta, Design System & 17 primitivi shadcn** | Alias `@/* → ./src/*` (`types/`→`src/types/`, `util/`→`src/lib/`), rimozione `daisyui`/`i18next*`/`react-cookie-consent`/`cookies-next`/`autoprefixer`/script `export`, `shadcn init --base base --preset sera`, `globals.css` da [DESIGN.md](../DESIGN.md), `Newsreader` + `Schibsted Grotesk`, 17 primitivi `src/components/ui/*`, override ESLint, `src/lib/env.ts` + `src/instrumentation.ts` + `.env.example`, pagina dev `/design-system`. |
 | **Fase 2** | **Routing i18n, Layout globale & Struttura contenuti** | `src/lib/routes.ts`, `src/proxy.ts` (rewrite IT/DE + redirect `308`), `SiteHeader`, `SiteFooter`, `SectionShell`, `SectionHeader`, `ExternalEmbedConsent`, moduli `src/content/*` completi IT/DE. |
 | **Fase 3** | **Asset (`sharp`) & Pagine "Sport-first"** | Migrazione + pre-ottimizzazione immagini (incluse le 4 foto reali conservate), `PageHero`, `PhotoComposition`, `TimelineList`, `LightboxImage`, `src/components/schwingen/*`, **Home** (6 schermate), **La lotta svizzera** (copertina + 6 capitoli) e **Allenamenti** (`60 m²`, mappa+consenso, momento tipografico, guida parcheggio). |
-| **Fase 4** | **Pagine associative, Formulari SMTP & Documenti** | `src/lib/mailer.ts` (`nodemailer`) + `zod` + anti-spam + fallback `mailto:`, **Eventi** (misure tappetone + form), **Iscrizione**, **Associazione** (Comitato compatto + Membri d'onore), **Storia**, **Partner**, **Documenti** (Drive `2016–2026` + Altri), **Contatti**, **Privacy** (con revoca consenso), restyling `error.tsx`/`not-found.tsx` e rimozione completa file legacy. |
+| **Fase 4** | **Pagine associative, Formulari SMTP & Documenti** | `src/lib/mailer.ts` (`nodemailer`) + `zod` + anti-spam + fallback `mailto:`, **Eventi** (misure tappetone + form), **Iscrizione**, **Associazione** (Comitato compatto + Membri d'onore), **Storia**, **Partner**, **Documenti** (Drive `2016-2026` + Altri), **Contatti**, **Privacy** (con revoca consenso), restyling `error.tsx`/`not-found.tsx` e rimozione completa file legacy. |
 | **Fase 5** | **SEO tecnica, Gate QA/a11y & Cutover** | `generateMetadata` + `hreflang` + `og:image` `1200×630` + `sitemap.ts` + `robots.ts` + JSON-LD, verifica completa su browser e Vercel Preview, merge `refactor/atls-2026` → `develop` → `main`. |
 
 ---

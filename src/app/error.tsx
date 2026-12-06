@@ -16,7 +16,7 @@ export default function ErrorPage({
         <h1 className="type-hero text-foreground">
           Si è verificato un errore · Ein Fehler ist aufgetreten
         </h1>
-        <p className="type-lead text-muted-foreground">
+        <p className="type-lead max-w-[62ch] text-foreground/90">
           Non siamo riusciti a caricare la pagina. Riprova tra qualche istante o
           torna alla pagina iniziale.
         </p>

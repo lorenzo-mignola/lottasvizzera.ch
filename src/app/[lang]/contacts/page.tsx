@@ -5,11 +5,13 @@ import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { clubInfo } from "@/content/club";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -22,22 +24,20 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.contactsTitle,
     description: dict.meta.contactsDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "contacts"),
-      routePath("de", "contacts"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.contactsTitle,
-      description: dict.meta.contactsDescription,
+    itPath: routePath("it", "contacts"),
+    dePath: routePath("de", "contacts"),
+    image: {
+      url: "/images/site/stretta-di-mano.webp",
+      alt:
+        lang === "it"
+          ? "Stretta di mano fra due lottatori prima dell'incontro"
+          : "Handschlag zweier Schwinger vor dem Gang",
     },
-  };
+  });
 }
 
 export default async function ContactsPage({
@@ -53,8 +53,20 @@ export default async function ContactsPage({
   const dict = getDictionary(lang);
   const { contacts } = dict;
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: dict.nav.contacts,
+      path: routePath(lang, "contacts"),
+    },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
       <InnerHero
         label={contacts.label}
         title={contacts.title}
@@ -93,7 +105,7 @@ export default async function ContactsPage({
                       </span>
                       <a
                         href={ref.href}
-                        className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                        className="text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                       >
                         {ref.detail}
                       </a>
@@ -109,7 +121,7 @@ export default async function ContactsPage({
                   render={<Link href={routePath(lang, "association")} />}
                 >
                   <span>{contacts.allCommitteeCta}</span>
-                  <ArrowRight data-icon="inline-end" />
+                  <ArrowRight className="m-arrow" data-icon="inline-end" />
                 </Button>
               </div>
             </div>
@@ -137,7 +149,7 @@ export default async function ContactsPage({
                   <p className="font-serif text-xl text-foreground">
                     {clubInfo.training.venue.name}
                   </p>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-base text-foreground/90">
                     {clubInfo.training.venue.street}
                     <br />
                     {clubInfo.training.venue.city}
@@ -145,7 +157,7 @@ export default async function ContactsPage({
                 </div>
                 <Link
                   href={routePath(lang, "training")}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                  className="inline-flex items-center gap-1.5 text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                 >
                   <span>{contacts.venueCta}</span>
                   <ArrowRight className="size-4" aria-hidden="true" />
@@ -165,7 +177,7 @@ export default async function ContactsPage({
                   href={clubInfo.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                  className="inline-flex items-center gap-1.5 text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                 >
                   <span>{contacts.instagramCta}</span>
                   <ArrowUpRight className="size-4" aria-hidden="true" />

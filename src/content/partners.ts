@@ -18,9 +18,9 @@ export const partners: PartnerItem[] = [
     name: "Cetra Alimentari SA",
     tier: "main",
     logo: "/images/partners/cetra.png",
-    logoWidth: 120,
-    logoHeight: 90,
-    logoSurface: "dark",
+    logoWidth: 899,
+    logoHeight: 628,
+    logoSurface: "white",
     url: "https://cetra.ch/",
     description: {
       it: "Sponsor principale dell'ATLS: sostiene in modo decisivo l'attività sportiva, la palestra e la crescita dei giovani lottatori in Ticino.",

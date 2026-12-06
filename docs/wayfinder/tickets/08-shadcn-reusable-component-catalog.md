@@ -17,7 +17,7 @@ Definire l'architettura completa dei **componenti riutilizzabili shadcn/ui** (li
 
 Decisioni da chiudere in questa sessione:
 
-1. **Livello 1 — Primitivi shadcn/ui (`src/components/ui/*` su Base UI):** elenco esatto dei primitivi da installare e personalizzare con un unico sistema coerente (es. `Button` con una sola coppia primario/secondario `44–48px` + `link`, `Card`, `Avatar` con `AvatarFallback` monogramma, `Sheet` per menu mobile full-screen, `DropdownMenu` per selettore lingua e menu Associazione, `Dialog` per lightbox della guida d'accesso CMFG, `Field`/`FieldGroup`/`FieldSet`/`Input`/`Textarea`/`RadioGroup`/`Checkbox` per i formulari, `Separator`, `Breadcrumb` per Documenti, `Alert` per stati form e cookie consent — **esclusi** `Carousel` auto-scorrevole e `Accordion` per contenuti che devono restare aperti).
+1. **Livello 1 — Primitivi shadcn/ui (`src/components/ui/*` su Base UI):** elenco esatto dei primitivi da installare e personalizzare con un unico sistema coerente (es. `Button` con una sola coppia primario/secondario `44-48px` + `link`, `Card`, `Avatar` con `AvatarFallback` monogramma, `Sheet` per menu mobile full-screen, `DropdownMenu` per selettore lingua e menu Associazione, `Dialog` per lightbox della guida d'accesso CMFG, `Field`/`FieldGroup`/`FieldSet`/`Input`/`Textarea`/`RadioGroup`/`Checkbox` per i formulari, `Separator`, `Breadcrumb` per Documenti, `Alert` per stati form e cookie consent — **esclusi** `Carousel` auto-scorrevole e `Accordion` per contenuti che devono restare aperti).
 2. **Livello 2 — Componenti di layout e sezione riutilizzabili (`src/components/editorial/*` e `src/components/layout/*`):** progettare blocchi componibili allineati al `.wrap` a 12 colonne e con profondità max 2 box:
    - `SectionShell` (wrapper `.wrap` condiviso + ritmo verticale 1/2 schermate + `surface="paper" | "sand" | "brand"`)
    - `SectionHeader` (`h2` top-aligned in `400`, eventuale label `13px/500` sentence case, introduzione `≥ 16px`)
@@ -26,7 +26,7 @@ Decisioni da chiudere in questa sessione:
    - `CommitteeMemberCard` & `HonourMemberCard` (card compatta con avatar/miniatura piccola e monogramma pulito per membri senza foto — mai "Foto in arrivo")
    - `TimelineList` (riutilizzabile per Storia ATLS in 8 tappe e per Origini nella Guida alla lotta svizzera)
    - `ChapterNav` & `ChapterPager` (navigazione tra i 6 capitoli di *La lotta svizzera* non-sticky + Precedente/Prossimo)
-   - `TechniqueSequence` & `ScoreTable` (sequenze fotografiche 3–4 step e tabella punteggi `tabular-nums` della Guida alla lotta svizzera)
+   - `TechniqueSequence` & `ScoreTable` (sequenze fotografiche 3-4 step e tabella punteggi `tabular-nums` della Guida alla lotta svizzera)
    - `PartnerGrid` (Sponsor principali + griglia statica Aziende sostenitrici con loghi a colori originali)
    - `MapWithConsent` & `LightboxFigure` (Google Maps protetto da Cookie Consent + guida accesso ingrandibile)
    - `SiteHeader`, `SiteFooter` (`footer.closing` unificato con `<details>` crediti), `LanguageSwitcher`

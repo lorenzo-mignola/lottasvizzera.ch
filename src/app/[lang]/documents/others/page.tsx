@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
-import { ExternalEmbedConsent } from "@/components/embeds/external-embed-consent";
+import { ExternalFrame } from "@/components/embeds/external-frame";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -13,12 +14,14 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import {
+  documentYears,
   getDriveEmbedUrl,
   getDriveFolderUrl,
   othersDocumentFolders,
 } from "@/content/documents";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { documentYearPath, routePath } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -31,25 +34,18 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  const title = `${dict.documents.othersTitle} · ${lang === "it"
-    ? "ATLS"
-    : "TKSV"}`;
-  return {
+  const title
+    = lang === "it"
+      ? `${dict.documents.othersTitle} · Archivio ufficiale ATLS`
+      : `${dict.documents.othersTitle} · Offizielles Archiv TKSV`;
+
+  return buildPageMetadata({
+    locale: lang,
     title,
     description: dict.documents.othersDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "documentsOthers"),
-      routePath("de", "documentsOthers"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title,
-      description: dict.documents.othersDescription,
-    },
-  };
+    itPath: routePath("it", "documentsOthers"),
+    dePath: routePath("de", "documentsOthers"),
+  });
 }
 
 export default async function DocumentsOthersPage({
@@ -66,8 +62,25 @@ export default async function DocumentsOthersPage({
   const { documents, embeds } = dict;
   const folderId = othersDocumentFolders[lang];
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: documents.breadcrumbSection,
+      path: routePath(lang, "documents"),
+    },
+    {
+      name: documents.othersTitle,
+      path: routePath(lang, "documentsOthers"),
+    },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
+
       <InnerHero
         label={documents.label}
         title={documents.othersTitle}
@@ -86,7 +99,7 @@ export default async function DocumentsOthersPage({
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink render={<Link href={routePath(lang, "documents")} />}>
-                  {documents.title}
+                  {documents.breadcrumbSection}
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -96,20 +109,34 @@ export default async function DocumentsOthersPage({
             </BreadcrumbList>
           </Breadcrumb>
 
-          <ExternalEmbedConsent
-            locale={lang}
-            provider="drive"
+          <ExternalFrame
             iframeSrc={getDriveEmbedUrl(folderId)}
             iframeTitle={documents.othersTitle}
             externalUrl={getDriveFolderUrl(folderId)}
-            title={embeds.driveTitle}
-            description={embeds.driveDescription}
-            acceptLabel={embeds.driveAccept}
-            externalLabel={embeds.driveExternal}
-            privacyNotePrefix={embeds.privacyNotePrefix}
-            privacyLinkLabel={embeds.privacyLink}
-            heightClass="h-[560px]"
+            externalLabel={embeds.documentsExternal}
+            loadingLabel={embeds.documentsLoading}
+            heightClass="h-[600px]"
           />
+
+          <nav
+            aria-label={documents.otherYearsHeading}
+            className="space-y-3 border-t border-border pt-8"
+          >
+            <p className="type-label text-muted-foreground">
+              {documents.otherYearsHeading}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {documentYears.map(y => (
+                <Link
+                  key={y}
+                  href={documentYearPath(lang, y)}
+                  className="inline-flex min-h-11 items-center border border-border bg-card px-4 text-[0.9375rem] font-medium text-foreground tabular-nums transition-colors hover:border-foreground hover:text-primary"
+                >
+                  {y}
+                </Link>
+              ))}
+            </div>
+          </nav>
         </div>
       </SectionShell>
     </>

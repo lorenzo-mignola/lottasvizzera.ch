@@ -3,39 +3,39 @@ import type { SiteDictionary } from "./types";
 export const itDictionary: SiteDictionary = {
   meta: {
     siteTitle: "ATLS",
-    homeTitle: "ATLS · La lotta svizzera in Ticino",
+    homeTitle: "Lotta svizzera in Ticino (Schwingen) · ATLS",
     homeDescription:
-      "Scopri la lotta svizzera in Ticino: regole, prese e valori dello sport nazionale svizzero, allenamenti gratuiti a Sigirino, eventi sul territorio e Associazione Ticinese di Lotta Svizzera.",
-    schwingenTitle: "La lotta svizzera in sei capitoli · ATLS",
+      "Scopri la lotta svizzera (Schwingen) in Ticino: guida illustrata a regole e prese, allenamenti gratuiti ogni giovedì a Sigirino, eventi sul territorio e ATLS.",
+    schwingenTitle: "Cos'è la lotta svizzera: regole, prese, feste e valori · ATLS",
     schwingenDescription:
-      "Origini, regole, prese, federazione, feste e valori: guida completa e illustrata alla lotta svizzera.",
-    trainingTitle: "Allenamenti a Sigirino · ATLS",
+      "Origini, regole, 48 prese, federazione ESV/ISV, feste e valori: la guida completa e illustrata alla lotta svizzera (Schwingen) in italiano.",
+    trainingTitle: "Allenamenti di lotta svizzera a Sigirino (Ticino) · ATLS",
     trainingDescription:
-      "Allenamenti gratuiti di lotta svizzera ogni giovedì dalle 18:30 alle 20:00 alla CMFG Arena di Sigirino, dagli 8 anni con materiale fornito.",
-    eventsTitle: "Eventi e tappetone gonfiabile · ATLS",
+      "Prova gratis la lotta svizzera ogni giovedì (18:30-20:00) nella palestra ATLS alla CMFG Arena di Sigirino. Dagli 8 anni, Schwinghosen forniti.",
+    eventsTitle: "Eventi di lotta svizzera e tappetone in Ticino · ATLS",
     eventsDescription:
-      "Porta dimostrazioni e prove di lotta svizzera con il nostro tappetone gonfiabile a scuole, feste di paese e fiere in Ticino.",
-    associationTitle: "Associazione e Comitato · ATLS",
+      "Dimostrazioni dal vivo e prove guidate di lotta svizzera con il tappetone gonfiabile da 7 m per scuole, feste di paese e fiere in Ticino.",
+    associationTitle: "Associazione Ticinese di Lotta Svizzera e Comitato · ATLS",
     associationDescription:
-      "Chi siamo, squadra, Comitato, Membri d'onore e affiliazione ISV/ESV dell'Associazione Ticinese di Lotta Svizzera.",
-    historyTitle: "La nostra storia in Ticino · ATLS",
+      "Chi siamo, squadra, Comitato, Membri d'onore e affiliazione ISV ed ESV dell'Associazione Ticinese di Lotta Svizzera fondata nel 2012.",
+    historyTitle: "Storia della lotta svizzera in Ticino (1895-2026) · ATLS",
     historyDescription:
-      "Dal 1895 alla palestra di Sigirino del 2026: otto tappe della lotta svizzera nel Canton Ticino.",
-    partnersTitle: "Partner e sponsor · ATLS",
+      "Dai club dei lavoratori del Gottardo alle Feste cantonali di Cadenazzo e Biasca fino alla palestra di Sigirino del 2026: otto tappe in Ticino.",
+    partnersTitle: "Partner e sponsor della lotta svizzera in Ticino · ATLS",
     partnersDescription:
-      "Sponsor principali, aziende sostenitrici e possibilità di collaborazione con l'Associazione Ticinese di Lotta Svizzera.",
-    documentsTitle: "Archivio documenti · ATLS",
+      "Sponsor principale, aziende sostenitrici e dossier partner per sostenere i giovani lottatori e l'attività dell'ATLS in Ticino.",
+    documentsTitle: "Archivio documenti ufficiali (2016-2026) · ATLS",
     documentsDescription:
-      "Consulta i documenti ufficiali, i rapporti e i programmi dell'ATLS dal 2016 a oggi.",
-    membershipTitle: "Diventa membro · ATLS",
+      "Consulta i verbali, i rapporti annuali, i programmi e i formulari ufficiali dell'Associazione Ticinese di Lotta Svizzera dal 2016 a oggi.",
+    membershipTitle: "Diventa membro ATLS · Sostieni la lotta svizzera in Ticino",
     membershipDescription:
-      "Sostieni la lotta svizzera in Ticino come membro passivo da 20 CHF o sostenitore da 50 CHF all'anno.",
-    contactsTitle: "Contatti · ATLS",
+      "Sostieni la lotta svizzera e gli allenamenti gratuiti in Ticino come membro passivo da 20 CHF o sostenitore da 50 CHF all'anno.",
+    contactsTitle: "Contatti ATLS · Allenamenti, iscrizioni ed eventi in Ticino",
     contactsDescription:
-      "Scrivi all'ATLS o contatta direttamente i referenti per allenamenti, iscrizioni, eventi e partnership.",
-    privacyTitle: "Privacy · ATLS",
+      "Scrivi all'ATLS o contatta direttamente i referenti per una prova gratuita a Sigirino, iscrizioni, eventi dimostrativi e partnership.",
+    privacyTitle: "Informativa sulla privacy · ATLS",
     privacyDescription:
-      "Informativa sul trattamento dei dati dei formulari e sulla gestione del consenso per Google Maps e Google Drive.",
+      "Come trattiamo i dati inviati nei formulari dell'ATLS e come funzionano i contenuti incorporati su lottasvizzera.ch.",
   },
   nav: {
     skipToContent: "Vai al contenuto",
@@ -44,6 +44,7 @@ export const itDictionary: SiteDictionary = {
     menuButton: "Menu",
     menuTitle: "Menu di navigazione",
     languageLabel: "Lingua",
+    home: "Home",
     schwingen: "La lotta svizzera",
     training: "Allenamenti",
     events: "Eventi",
@@ -53,6 +54,7 @@ export const itDictionary: SiteDictionary = {
     partners: "Partner",
     documents: "Documenti",
     contacts: "Contatti",
+    tryCta: "Vieni a provare",
     joinCta: "Diventa membro",
   },
   footer: {
@@ -61,7 +63,7 @@ export const itDictionary: SiteDictionary = {
     closingBody:
       "Non serve lottare per far parte dell'ATLS: con un contributo da 20 CHF all'anno sostieni i giovani lottatori e la diffusione di questo sport sul territorio.",
     closingCta: "Diventa membro",
-    closingSecondary: "Scrivici un'email",
+    closingSecondary: "Contattaci",
     exploreHeading: "Scopri lo sport",
     associationHeading: "Associazione",
     federationsHeading: "Federazioni",
@@ -76,7 +78,7 @@ export const itDictionary: SiteDictionary = {
     heroTitle: "La lotta svizzera, anche in Ticino.",
     heroLead:
       "La segatura sotto i piedi, la tecnica nelle prese e il rispetto in ogni stretta di mano. Scopri lo sport nazionale svizzero e vieni a provarlo dal vivo.",
-    heroFact: "Allenamenti gratuiti ogni giovedì, 18:30–20:00 alla CMFG Arena di Sigirino.",
+    heroFact: "Allenamenti gratuiti ogni giovedì, 18:30-20:00 alla CMFG Arena di Sigirino.",
     heroPrimaryCta: "Scopri la lotta svizzera",
     heroSecondaryCta: "Vieni a provare",
     heroImageAlt: "Due lottatori in azione nel cerchio di segatura durante una giornata di lotta",
@@ -98,14 +100,14 @@ export const itDictionary: SiteDictionary = {
         body: "Alla fine di ogni incontro il vincitore pulisce la segatura dalla schiena dell'avversario. La rivalità finisce con il verdetto.",
       },
     ],
-    sportCta: "Esplora tutti i sei capitoli",
+    sportCta: "Scopri regole, prese e feste",
     trainingLabel: "Provala dal vivo in Ticino",
     trainingTitle: "Il primo passo è entrare nella segatura.",
     trainingLead:
       "Ti aspettiamo nella nostra palestra dedicata alla CMFG Arena di Sigirino. Impariamo le prese passo dopo passo, con il materiale fornito dall'associazione.",
     trainingFacts: [
-      { label: "Quando", value: "Ogni giovedì, 18:30–20:00" },
-      { label: "Chi può provare", value: "Giovani (8–15 anni) e attivi (16+)" },
+      { label: "Quando", value: "Ogni giovedì, 18:30-20:00" },
+      { label: "Chi può provare", value: "Giovani (8-15 anni) e attivi (16+)" },
       { label: "Partecipazione", value: "Gratuita, materiale fornito dall'ATLS" },
       { label: "Dove", value: "CMFG Arena, Via Ciossa 5, Sigirino" },
     ],
@@ -130,18 +132,29 @@ export const itDictionary: SiteDictionary = {
     clubHistoryLink: "Leggi la nostra storia",
     clubPartnersHeading: "Sostenuta da aziende del territorio",
     clubPartnersLink: "Tutti i partner e collaborazioni",
+    bannerLabel: "Palestra ATLS · CMFG Arena, Sigirino",
+    bannerTitle: "La segatura è pronta. Vieni a provare questo giovedì.",
+    bannerBody:
+      "Non serve esperienza, non esistono categorie di peso e gli Schwinghosen li forniamo noi. Giovani dagli 8 anni e attivi dai 16 anni: la partecipazione è gratuita.",
+    bannerCta: "Scopri come venire a provare",
+    bannerSecondaryCta: "Scrivici per una prova",
   },
   schwingen: {
     coverLabel: "Guida alla lotta svizzera",
     coverTitle: "Dentro il cerchio, dentro una tradizione.",
     coverLead:
-      "Sei capitoli illustrati per capire davvero la lotta svizzera: dalle origini alpine alle regole, dalle prese principali fino alle grandi feste e ai valori sul campo.",
+      "Dalle origini alpine alle regole, dalle prese principali fino alle grandi feste e ai valori sul campo: tutto quello che serve per conoscere la lotta svizzera.",
     ticinoLink: "Vuoi scoprire la storia in Ticino? Vai alla storia dell'ATLS",
-    chaptersNavLabel: "I sei capitoli della guida",
-    openChapter: "Leggi capitolo",
-    previousChapter: "Capitolo precedente",
-    nextChapter: "Prossimo capitolo",
-    backToOverview: "Tutti i sei capitoli",
+    chaptersNavLabel: "Esplora la lotta svizzera",
+    openChapter: "Approfondisci",
+    previousChapter: "Precedente",
+    nextChapter: "Continua con",
+    backToOverview: "Panoramica",
+    techniquesHeading: "Sei tecniche passo dopo passo",
+    chapterCtaTitle: "Vuoi provare dal vivo quello che hai letto?",
+    chapterCtaBody:
+      "Ogni giovedì dalle 18:30 alle 20:00 nella palestra ATLS di Sigirino puoi imparare le prese nella segatura con i nostri monitori. Gratuito dagli 8 anni.",
+    chapterCtaAction: "Scopri gli allenamenti a Sigirino",
   },
   training: {
     label: "Allenamenti · Sigirino",
@@ -149,18 +162,19 @@ export const itDictionary: SiteDictionary = {
     lead: "Nella nostra palestra dedicata alla CMFG Arena di Sigirino impariamo le prese, alleniamo equilibrio, forza e coordinazione e cresciamo insieme nella segatura.",
     scheduleHeading: "Informazioni pratiche",
     detailsRows: [
-      { label: "Giorno e orario", value: "Ogni giovedì, 18:30–20:00" },
-      { label: "Giovani", value: "8–15 anni" },
+      { label: "Giorno e orario", value: "Ogni giovedì, 18:30-20:00" },
+      { label: "Giovani", value: "8-15 anni" },
       { label: "Attivi", value: "16 anni e oltre" },
       { label: "Struttura", value: "Campo di segatura da 60 m², spogliatoi e servizi igienici" },
       { label: "Materiale", value: "Schwinghosen e attrezzatura forniti dall'ATLS" },
+      { label: "Cosa portare", value: "Pantaloni lunghi sportivi, maglietta robusta e scarpe da ginnastica pulite (nessuna esperienza richiesta)" },
       { label: "Partecipazione", value: "Gratuita" },
     ],
     freeNote:
       "Per chi lotta la pratica è gratuita. Chiediamo, se possibile, che un familiare o un amico sostenga l'associazione diventando membro passivo.",
     emailCta: "Scrivici per una prova",
     emailSubject: "Vorrei provare la lotta svizzera",
-    technicalContactLink: "Contatta il responsabile tecnico Robin Crotta",
+    technicalContactLink: "Contatta il responsabile tecnico",
     venueLabel: "Come raggiungerci",
     venueHeading: "CMFG Arena",
     venueBody:
@@ -172,6 +186,37 @@ export const itDictionary: SiteDictionary = {
     accessEnlargeLabel: "Ingrandisci la piantina di accesso",
     parkingNote:
       "Se il parcheggio sotterraneo è pieno, utilizza gli altri posteggi attorno allo stabile o di fronte alla Migros VOI. Non utilizzare i posteggi marcati VOI.",
+    faqLabel: "Domande frequenti",
+    faqHeading: "Tutto quello che serve sapere prima della prima prova.",
+    faqLead:
+      "Le risposte pratiche più richieste da genitori, giovani e adulti curiosi di entrare nel cerchio di segatura.",
+    faqs: [
+      {
+        question: "Serve esperienza precedente o una corporatura particolare?",
+        answer:
+          "No. La lotta svizzera non ha categorie di peso e si basa su equilibrio, coordinazione e tecnica. Si inizia passo dopo passo con esercizi propedeutici, cadute sicure e le prime prese guidate dai monitori.",
+      },
+      {
+        question: "Cosa bisogna portare al primo allenamento?",
+        answer:
+          "Una maglietta robusta (o felpa leggera), pantaloni sportivi lunghi o pantaloncini comodi, una borraccia e il necessario per cambiarsi. Gli Schwinghosen (i pantaloni di lino da lotta) vengono forniti gratuitamente dall'ATLS.",
+      },
+      {
+        question: "L'allenamento è davvero gratuito?",
+        answer:
+          "Sì, la pratica sportiva in ATLS è gratuita sia per i giovani lottatori (8-15 anni) sia per gli attivi (16+). Quando possibile, chiediamo che un familiare o un amico sostenga l'associazione diventando membro passivo da 20 CHF all'anno.",
+      },
+      {
+        question: "Devo annunciarmi prima di venire a provare?",
+        answer:
+          "Una breve email a info@lottasvizzera.ch o un messaggio al responsabile tecnico Robin Crotta (+41 77 419 29 81) ci aiuta ad accoglierti al meglio e preparare la misura giusta di Schwinghosen.",
+      },
+      {
+        question: "Chi può partecipare? È uno sport sicuro per i giovani?",
+        answer:
+          "Accogliamo giovani dagli 8 ai 15 anni e attivi dai 16 anni in su. Il campo di segatura da 60 m² assorbe le cadute e gli allenamenti sono seguiti da monitori formati secondo gli standard Gioventù+Sport ed ESV.",
+      },
+    ],
   },
   events: {
     label: "Eventi dimostrativi",
@@ -232,13 +277,14 @@ export const itDictionary: SiteDictionary = {
   documents: {
     label: "Archivio documenti",
     title: "La vita dell'ATLS, da consultare.",
-    lead: "Verbali, rapporti annuali, programmi e formulari organizzati per anno nell'archivio ufficiale su Google Drive.",
+    lead: "Verbali, rapporti annuali, programmi e formulari organizzati per anno nell'archivio ufficiale dell'ATLS.",
     yearPrefix: "Documenti",
     othersTitle: "Documenti vari",
     othersDescription: "Statuti, formulari e documentazione generale dell'associazione.",
     openArchive: "Apri anno",
-    openInDrive: "Apri su Google Drive",
-    breadcrumbHome: "Documenti",
+    breadcrumbHome: "Home",
+    breadcrumbSection: "Documenti",
+    otherYearsHeading: "Consulta un altro anno",
   },
   membership: {
     label: "Diventa membro",
@@ -326,12 +372,13 @@ export const itDictionary: SiteDictionary = {
       city: "Luogo *",
       birthDate: "Data di nascita (opzionale)",
       phone: "Telefono (opzionale)",
+      eventPhone: "Telefono *",
       email: "Email *",
       eventName: "Nome o tipo di evento *",
       eventNamePlaceholder: "Es. festa di paese, fiera, giornata sportiva scolastica",
       eventDate: "Data dell'evento *",
       eventTime: "Orario indicativo *",
-      eventTimePlaceholder: "Es. 14:00–17:00",
+      eventTimePlaceholder: "Es. 14:00-17:00",
       eventLocation: "Luogo e indirizzo *",
       eventDuration: "Durata desiderata *",
       eventDurationPlaceholder: "Es. 2 ore, mezza giornata",
@@ -351,18 +398,10 @@ export const itDictionary: SiteDictionary = {
     },
   },
   embeds: {
-    mapsTitle: "Mappa Google Maps — CMFG Arena, Sigirino",
-    mapsDescription:
-      "La mappa interattiva è fornita da Google Maps e viene caricata solo dopo il tuo consenso esplicito.",
-    mapsAccept: "Accetta e carica la mappa",
-    mapsExternal: "Apri direttamente in Google Maps",
-    driveTitle: "Archivio documenti su Google Drive",
-    driveDescription:
-      "L'elenco dei file è fornito tramite Google Drive e viene caricato solo dopo il tuo consenso esplicito.",
-    driveAccept: "Accetta e carica i documenti",
-    driveExternal: "Apri direttamente su Google Drive",
-    privacyNotePrefix: "Puoi modificare la tua scelta in qualsiasi momento nella pagina ",
-    privacyLink: "Privacy",
+    mapsExternal: "Apri itinerario in Google Maps",
+    mapsLoading: "Caricamento della mappa...",
+    documentsExternal: "Apri elenco in una nuova scheda",
+    documentsLoading: "Caricamento dei documenti...",
   },
   notFound: {
     title: "Pagina non trovata",

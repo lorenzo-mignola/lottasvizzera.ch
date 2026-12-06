@@ -120,7 +120,7 @@ function SheetDescription({
     <SheetPrimitive.Description
       data-slot="sheet-description"
       className={cn(
-        "mt-0.5 text-sm leading-relaxed text-muted-foreground",
+        "mt-0.5 type-body text-foreground/90",
         className,
       )}
       {...props}

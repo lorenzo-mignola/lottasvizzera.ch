@@ -11,6 +11,7 @@ interface PartnerGridProps {
   mainHeading: string;
   supportersHeading: string;
   visitLabel: string;
+  headingAs?: "h2" | "h3";
 }
 
 const surfaceBg: Record<PartnerItem["logoSurface"], string> = {
@@ -25,7 +26,12 @@ export function PartnerGrid({
   mainHeading,
   supportersHeading,
   visitLabel,
+  headingAs = "h2",
 }: PartnerGridProps) {
+  const MainHeading = headingAs;
+  const SupporterHeading = headingAs === "h2"
+    ? "h3"
+    : "h4";
   const mainSponsors = partners.filter(p => p.tier === "main");
   const supporters = partners.filter(p => p.tier === "supporter");
 
@@ -42,7 +48,7 @@ export function PartnerGrid({
           >
             <div
               className={cn(
-                "flex min-h-52 items-center justify-center p-10 lg:col-span-5 lg:min-h-64",
+                "flex min-h-52 items-center justify-center border-b border-border p-10 lg:col-span-5 lg:min-h-64 lg:border-r lg:border-b-0",
                 surfaceBg[partner.logoSurface],
               )}
             >
@@ -52,7 +58,7 @@ export function PartnerGrid({
                 width={partner.logoWidth}
                 height={partner.logoHeight}
                 unoptimized
-                className="h-28 w-auto object-contain sm:h-32"
+                className="h-32 w-auto object-contain sm:h-40"
               />
             </div>
             <div className="flex flex-col justify-center space-y-4 p-7 sm:p-10 lg:col-span-7">
@@ -61,15 +67,15 @@ export function PartnerGrid({
                   {mainHeading}
                 </Badge>
               </div>
-              <h2 className="type-h2 text-foreground group-hover:text-primary">
+              <MainHeading className="type-h2 text-foreground group-hover:text-primary">
                 {partner.name}
-              </h2>
-              <p className="type-lead max-w-2xl text-muted-foreground">
+              </MainHeading>
+              <p className="type-lead max-w-[62ch] text-foreground/90">
                 {partner.description[locale]}
               </p>
               <span className="inline-flex items-center gap-1.5 pt-1 text-base font-medium text-primary underline underline-offset-4">
                 <span>{visitLabel}</span>
-                <ArrowUpRight className="size-4" aria-hidden="true" />
+                <ArrowUpRight className="m-arrow size-4" aria-hidden="true" />
               </span>
             </div>
           </a>
@@ -104,12 +110,12 @@ export function PartnerGrid({
               </div>
               <div className="min-w-0 flex-1 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-serif text-lg text-foreground group-hover:text-primary">
+                  <SupporterHeading className="font-serif text-xl leading-snug text-foreground group-hover:text-primary">
                     {partner.name}
-                  </h3>
-                  <ArrowUpRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
+                  </SupporterHeading>
+                  <ArrowUpRight className="m-arrow size-4 shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="type-body text-foreground/90">
                   {partner.description[locale]}
                 </p>
               </div>

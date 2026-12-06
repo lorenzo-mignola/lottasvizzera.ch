@@ -16,7 +16,7 @@ Quali abbinamenti tipografici (display/serif + body/sans, ed eventualmente mono/
 La ricerca deve verificare contro fonti primarie (Google Fonts, Fontshare, fonderie open-source, documentazione `next/font`):
 
 1. **Benchmark della bozza:** analisi critica di `Lora` + `Source Sans 3` usati in `Sito_ATLS_2026` (punti di forza, limiti, eventuale effetto "generico").
-2. **3–4 proposte di font pairing non banali** adatte a un sito sportivo-culturale svizzero/alpino di tono classico-contemporaneo (es. serif editoriali con personalità reale — come *Fraunces*, *Newsreader*, *Instrument Serif*, *Playfair*, *Cormorant*, *Bitter*, *Literata*, *Crimson Pro*, *Spectral*, *Eczar*, *Cabinet/Satoshi/General Sans/Plus Jakarta/DM Sans/IBM Plex Sans/Switzer/Archivo/Public Sans* o font open-source svizzeri/grotesk di qualità).
+2. **3-4 proposte di font pairing non banali** adatte a un sito sportivo-culturale svizzero/alpino di tono classico-contemporaneo (es. serif editoriali con personalità reale — come *Fraunces*, *Newsreader*, *Instrument Serif*, *Playfair*, *Cormorant*, *Bitter*, *Literata*, *Crimson Pro*, *Spectral*, *Eczar*, *Cabinet/Satoshi/General Sans/Plus Jakarta/DM Sans/IBM Plex Sans/Switzer/Archivo/Public Sans* o font open-source svizzeri/grotesk di qualità).
 3. **Requisiti tecnici vincolanti per ogni candidato:**
    - Licenza open-source/gratuita utilizzabile in produzione web (OFL / Apache / MIT).
    - Copertura completa **IT + DE** (accentate italiane `à è é ì ò ù`, apostrofi tipografici, umlaut tedeschi `ä ö ü Ä Ö Ü` e `ß`, virgolette `«»` e trattini `—`).
@@ -29,6 +29,6 @@ Salvare il report strutturato in `docs/research/typography-font-pairing.md` con 
 
 Ricerca completata contro fonti primarie (`next/font` `font-data.json`, Google Fonts Metadata API, repository ufficiali delle fonderie OFL e caratteri estratti dalle 10 pagine IT/DE della bozza). Report completo in [typography-font-pairing.md](../../research/typography-font-pairing.md).
 
-- **Requisiti confermati:** `latin` + `latin-ext` (inclusi `ä ö ü Ä Ö Ü ß « » ’ – — −`), corsivo espressivo per gli `<em>` in rosso ATLS, asse `opsz` per scalare da `24px` a `84px`, `tabular-nums` per KPI e punteggi, caricamento self-hosted via `next/font/google`.
-- **Proposta primaria consigliata:** **`Newsreader` (`opsz 6–72`, `wght 200–800`) + `Schibsted Grotesk` (`wght 400–900`)** — identità editoriale svizzera contemporanea con vero optical sizing e corsivo incisivo.
+- **Requisiti confermati:** `latin` + `latin-ext` (inclusi `ä ö ü Ä Ö Ü ß « » ’ - — −`), corsivo espressivo per gli `<em>` in rosso ATLS, asse `opsz` per scalare da `24px` a `84px`, `tabular-nums` per KPI e punteggi, caricamento self-hosted via `next/font/google`.
+- **Proposta primaria consigliata:** **`Newsreader` (`opsz 6-72`, `wght 200-800`) + `Schibsted Grotesk` (`wght 400-900`)** — identità editoriale svizzera contemporanea con vero optical sizing e corsivo incisivo.
 - **Alternative verificate:** `Fraunces` (`SOFT` moderato) + `Instrument Sans` (più caldo/alpino), `Source Serif 4` + `IBM Plex Sans` (istituzionale/federale), `Vollkorn` + `Public Sans` (terroso/concreto). La scelta definitiva verrà chiusa in [Design system editoriale ATLS: token semantici, tipografia, superfici e motion](./07-design-system-tokens-and-visual-direction.md).

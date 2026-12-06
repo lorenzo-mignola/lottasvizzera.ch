@@ -95,6 +95,68 @@ export function getChapterKeyFromSlug(
   return null;
 }
 
+export function resolveCanonicalRedirect(
+  locale: Locale,
+  restSegments: string[],
+): string | null {
+  if (restSegments.length === 0) {
+    return null;
+  }
+
+  const joined = restSegments.join("/");
+
+  // Internal chapter route: /it/schwingen/origins or /de/schwingen/origins -> canonical localized chapter path
+  if (
+    restSegments.length === 2
+    && (restSegments[0] === "schwingen"
+      || restSegments[0] === localizedSlugs.schwingen[locale])
+  ) {
+    const chapterKey = getChapterKeyFromSlug(locale, restSegments[1]);
+    if (chapterKey) {
+      const canonical = chapterPath(locale, chapterKey);
+      if (canonical !== `/${locale}/${joined}`) {
+        return canonical;
+      }
+      return null;
+    }
+  }
+
+  // Internal documents/others -> canonical localized path
+  if (joined === internalPaths.documentsOthers) {
+    const canonical = routePath(locale, "documentsOthers");
+    return canonical !== `/${locale}/${joined}`
+      ? canonical
+      : null;
+  }
+
+  // Internal documents/:year -> canonical localized path
+  if (
+    restSegments.length === 2
+    && restSegments[0] === internalPaths.documents
+    && /^\d{4}$/.test(restSegments[1])
+  ) {
+    const canonical = documentYearPath(locale, restSegments[1]);
+    return canonical !== `/${locale}/${joined}`
+      ? canonical
+      : null;
+  }
+
+  // Internal top-level route -> canonical localized path
+  for (const key of Object.keys(internalPaths) as RouteKey[]) {
+    if (key === "home" || key === "documentsOthers") {
+      continue;
+    }
+    if (joined === internalPaths[key]) {
+      const canonical = routePath(locale, key);
+      return canonical !== `/${locale}/${joined}`
+        ? canonical
+        : null;
+    }
+  }
+
+  return null;
+}
+
 export function resolveInternalRewrite(
   locale: Locale,
   restSegments: string[],

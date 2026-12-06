@@ -22,7 +22,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
           <div className="space-y-3 lg:col-span-7">
             <p className="type-label text-muted-foreground">{footer.closingLabel}</p>
             <h2 className="type-h2 max-w-xl text-foreground">{footer.closingTitle}</h2>
-            <p className="type-lead max-w-xl text-muted-foreground">{footer.closingBody}</p>
+            <p className="type-lead max-w-[62ch] text-foreground/90">{footer.closingBody}</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <Button
@@ -44,7 +44,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
         <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
             <p className="type-label text-muted-foreground">{footer.exploreHeading}</p>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-base">
               <li>
                 <Link
                   href={routePath(locale, "schwingen")}
@@ -82,7 +82,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
 
           <div className="space-y-3">
             <p className="type-label text-muted-foreground">{footer.associationHeading}</p>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-base">
               <li>
                 <Link
                   href={routePath(locale, "association")}
@@ -120,7 +120,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
 
           <div className="space-y-3">
             <p className="type-label text-muted-foreground">{footer.federationsHeading}</p>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-base">
               <li>
                 <a
                   href={clubInfo.links.esv}
@@ -163,9 +163,9 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
 
           <div className="space-y-3">
             <p className="type-label text-muted-foreground">{footer.contactsHeading}</p>
-            <div className="space-y-2 text-sm">
+            <div className="space-y-2 text-base">
               <p className="font-medium text-foreground">{clubInfo.fullName[locale]}</p>
-              <p className="text-muted-foreground">
+              <p className="text-foreground/85">
                 {clubInfo.training.venue.name}
                 {" · "}
                 {clubInfo.training.venue.street}
@@ -201,7 +201,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
 
         <Separator />
 
-        <div className="flex flex-col gap-4 pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 pt-6 type-small text-foreground/80 sm:flex-row sm:items-center sm:justify-between">
           <p>{footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-6">
             <Link
@@ -214,7 +214,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
               <summary className="cursor-pointer list-none hover:text-foreground hover:underline hover:underline-offset-4">
                 {footer.creditsLabel}
               </summary>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-2 max-w-[62ch] type-small text-foreground/80">
                 {clubInfo.photoCredits[locale]}
               </p>
             </details>

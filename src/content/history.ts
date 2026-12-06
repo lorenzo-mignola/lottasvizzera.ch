@@ -7,13 +7,12 @@ export interface HistoryMilestone {
   body: LocalizedText;
   image: string;
   alt: LocalizedText;
-  isLogo?: boolean;
 }
 
 export const historyMilestones: HistoryMilestone[] = [
   {
     id: "1895-1971",
-    period: { it: "1895–1971", de: "1895–1971" },
+    period: { it: "1895-1971", de: "1895-1971" },
     title: {
       it: "Le prime tracce in Ticino",
       de: "Die ersten Spuren im Tessin",
@@ -30,7 +29,7 @@ export const historyMilestones: HistoryMilestone[] = [
   },
   {
     id: "2009-2011",
-    period: { it: "2009–2011", de: "2009–2011" },
+    period: { it: "2009-2011", de: "2009-2011" },
     title: {
       it: "Si ricomincia a Tenero",
       de: "Neubeginn in Tenero",
@@ -54,7 +53,7 @@ export const historyMilestones: HistoryMilestone[] = [
     },
     body: {
       it: "Tre giovani ticinesi partecipano alla festa di Attinghausen. Robin Crotta conquista il primo Zweig del gruppo: inizia il percorso agonistico della futura associazione.",
-      de: "Drei Tessiner Jungschwinger nehmen am Schwingfest in Attinghausen teil. Robin Crotta gewinnt den ersten Zweig der Gruppe – der sportliche Weg des späteren Verbands beginnt.",
+      de: "Drei Tessiner Jungschwinger nehmen am Schwingfest in Attinghausen teil. Robin Crotta gewinnt den ersten Zweig der Gruppe - der sportliche Weg des späteren Verbands beginnt.",
     },
     image: "/images/history/storia-tappa-3.webp",
     alt: {
@@ -73,16 +72,15 @@ export const historyMilestones: HistoryMilestone[] = [
       it: "L'assemblea costitutiva di Camorino dà al movimento una struttura stabile. Edi Ritter è il primo presidente; allenamenti, trasferte e formazione vengono coordinati come associazione.",
       de: "Die Gründungsversammlung in Camorino gibt der Bewegung eine dauerhafte Struktur. Edi Ritter wird erster Präsident; Training, Reisen und Ausbildung werden fortan als Verband koordiniert.",
     },
-    image: "/images/brand/logo.png",
+    image: "/images/history/storia-tappa-4.webp",
     alt: {
-      it: "Logo ufficiale dell'Associazione Ticinese di Lotta Svizzera",
-      de: "Offizielles Logo des Tessiner Kantonal-Schwingerverbands",
+      it: "Il gruppo iniziale di giovani lottatori e fondatori dell'ATLS nel 2012",
+      de: "Die erste Gruppe aus Jungschwingern und Gründungsmitgliedern des TKSV 2012",
     },
-    isLogo: true,
   },
   {
     id: "2014-2019",
-    period: { it: "2014–2019", de: "2014–2019" },
+    period: { it: "2014-2019", de: "2014-2019" },
     title: {
       it: "La lotta incontra il territorio",
       de: "Das Schwingen erreicht die Region",
@@ -123,7 +121,7 @@ export const historyMilestones: HistoryMilestone[] = [
     },
     body: {
       it: "Biasca riunisce 206 lottatori e 4’990 spettatori e assegna 29 corone. Joel Wicki vince con 59.25 punti: la lotta svizzera conferma il proprio pubblico in Ticino.",
-      de: "In Biasca treten 206 Schwinger vor 4’990 Zuschauern an; 29 Kränze werden abgegeben. Joel Wicki gewinnt mit 59.25 Punkten – das Schwingen bestätigt seine starke Verankerung im Tessin.",
+      de: "In Biasca treten 206 Schwinger vor 4’990 Zuschauern an; 29 Kränze werden abgegeben. Joel Wicki gewinnt mit 59.25 Punkten - das Schwingen bestätigt seine starke Verankerung im Tessin.",
     },
     image: "/images/history/storia-tappa-7.webp",
     alt: {
@@ -142,10 +140,10 @@ export const historyMilestones: HistoryMilestone[] = [
       it: "Alla CMFG Arena apre la prima palestra ticinese interamente dedicata alla lotta svizzera. Uno spazio stabile con un campo in segatura di 60 m² per allenare giovani e attivi tutto l'anno. L'ATLS compie un passo storico nella sua missione: coltivare, far conoscere e tramandare lo sport nazionale svizzero anche a sud delle Alpi.",
       de: "In der CMFG Arena eröffnet die erste Tessiner Halle, die vollständig dem Schwingen gewidmet ist. Ein dauerhafter Trainingsort mit 60 m² Sägemehlplatz für Jung- und Aktivschwinger während des ganzen Jahres. Damit macht der TKSV einen historischen Schritt für den Schweizer Nationalsport südlich der Alpen.",
     },
-    image: "/images/site/palestra.webp",
+    image: "/images/history/storia-tappa-8.webp",
     alt: {
-      it: "La palestra ATLS alla CMFG Arena di Sigirino",
-      de: "Die TKSV-Schwinghalle in der CMFG Arena Sigirino",
+      it: "Giovani lottatori in allenamento nella nuova palestra ATLS alla CMFG Arena di Sigirino davanti al gruppo seduto sulle panche",
+      de: "Jungschwinger beim Training in der neuen TKSV-Schwinghalle in der CMFG Arena Sigirino vor der zuschauenden Vereinsgruppe",
     },
   },
 ];

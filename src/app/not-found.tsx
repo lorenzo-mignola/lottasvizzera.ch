@@ -9,7 +9,7 @@ export default function NotFoundPage() {
         <h1 className="type-hero text-foreground">
           Pagina non trovata · Seite nicht gefunden
         </h1>
-        <p className="type-lead text-muted-foreground">
+        <p className="type-lead max-w-[62ch] text-foreground/90">
           La pagina richiesta non esiste oppure è stata spostata. / Die gesuchte
           Seite existiert nicht oder wurde verschoben.
         </p>

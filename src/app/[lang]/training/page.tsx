@@ -5,13 +5,19 @@ import { notFound } from "next/navigation";
 import { LightboxImage } from "@/components/editorial/lightbox-image";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
-import { ExternalEmbedConsent } from "@/components/embeds/external-embed-consent";
+import { ExternalFrame } from "@/components/embeds/external-frame";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { clubInfo } from "@/content/club";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -24,22 +30,20 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.trainingTitle,
     description: dict.meta.trainingDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "training"),
-      routePath("de", "training"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.trainingTitle,
-      description: dict.meta.trainingDescription,
+    itPath: routePath("it", "training"),
+    dePath: routePath("de", "training"),
+    image: {
+      url: "/images/site/palestra-proiezione.webp",
+      alt:
+        lang === "it"
+          ? "Allenamento di lotta svizzera nella palestra ATLS di Sigirino"
+          : "Schwingtraining in der TKSV-Schwinghalle in Sigirino",
     },
-  };
+  });
 }
 
 export default async function TrainingPage({
@@ -56,8 +60,24 @@ export default async function TrainingPage({
   const { training, embeds } = dict;
   const trialMailto = `mailto:${clubInfo.email}?subject=${encodeURIComponent(training.emailSubject)}`;
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: dict.nav.training,
+      path: routePath(lang, "training"),
+    },
+  ]);
+
+  const faqLd = buildFaqJsonLd(training.faqs);
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={faqLd} />
+
       <InnerHero
         label={training.label}
         title={training.title}
@@ -74,7 +94,7 @@ export default async function TrainingPage({
               render={<Link href={routePath(lang, "contacts")} />}
             >
               <span>{training.technicalContactLink}</span>
-              <ArrowRight data-icon="inline-end" />
+              <ArrowRight className="m-arrow" data-icon="inline-end" />
             </Button>
           </>
         )}
@@ -94,17 +114,17 @@ export default async function TrainingPage({
                   key={row.label}
                   className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                 >
-                  <dt className="text-sm font-medium text-muted-foreground">
+                  <dt className="text-[0.9375rem] font-medium text-muted-foreground">
                     {row.label}
                   </dt>
-                  <dd className="text-base font-medium text-foreground sm:text-right">
+                  <dd className="type-body font-medium text-foreground tabular-nums sm:text-right">
                     {row.value}
                   </dd>
                 </div>
               ))}
             </dl>
 
-            <p className="border-l-2 border-primary pl-4 text-base text-foreground/90">
+            <p className="border-l-2 border-primary pl-4 type-body text-foreground/90">
               {training.freeNote}
             </p>
           </div>
@@ -161,7 +181,7 @@ export default async function TrainingPage({
               <h2 className="type-h3 text-foreground">
                 {training.venueHeading}
               </h2>
-              <p className="type-body max-w-2xl text-muted-foreground">
+              <p className="type-body max-w-[62ch] text-foreground/90">
                 {training.venueBody}
               </p>
             </div>
@@ -178,19 +198,13 @@ export default async function TrainingPage({
             </div>
           </div>
 
-          <ExternalEmbedConsent
-            locale={lang}
-            provider="maps"
+          <ExternalFrame
             iframeSrc={clubInfo.training.venue.googleMapsEmbedUrl}
             iframeTitle={clubInfo.training.venue.name}
             externalUrl={clubInfo.training.venue.googleMapsSearchUrl}
-            title={embeds.mapsTitle}
-            description={embeds.mapsDescription}
-            acceptLabel={embeds.mapsAccept}
             externalLabel={embeds.mapsExternal}
-            privacyNotePrefix={embeds.privacyNotePrefix}
-            privacyLinkLabel={embeds.privacyLink}
-            heightClass="h-[420px]"
+            loadingLabel={embeds.mapsLoading}
+            heightClass="h-[440px]"
           />
         </div>
       </SectionShell>
@@ -203,7 +217,7 @@ export default async function TrainingPage({
               title={training.accessHeading}
               lead={training.accessBody}
             />
-            <p className="border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="border-l-2 border-primary pl-4 type-body text-foreground/90">
               {training.parkingNote}
             </p>
           </div>
@@ -217,8 +231,43 @@ export default async function TrainingPage({
               }
               title={training.accessHeading}
               enlargeLabel={training.accessEnlargeLabel}
+              closeLabel={lang === "it"
+                ? "Chiudi"
+                : "Schliessen"}
             />
           </div>
+        </div>
+      </SectionShell>
+
+      {/* Domande frequenti sulla prima prova (editorial 2-col layout + FAQPage JSON-LD) */}
+      <SectionShell surface="sand">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-6 lg:col-span-4">
+            <SectionHeader
+              label={training.faqLabel}
+              title={training.faqHeading}
+              lead={training.faqLead}
+            />
+            <div>
+              <Button nativeButton={false} render={<a href={trialMailto} />}>
+                <Mail data-icon="inline-start" />
+                <span>{training.emailCta}</span>
+              </Button>
+            </div>
+          </div>
+
+          <dl className="divide-y divide-border border-t border-b border-border lg:col-span-8">
+            {training.faqs.map(faq => (
+              <div key={faq.question} className="space-y-2 py-6">
+                <dt className="font-serif text-xl text-foreground sm:text-2xl">
+                  {faq.question}
+                </dt>
+                <dd className="type-body max-w-[62ch] text-foreground/90">
+                  {faq.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </SectionShell>
     </>

@@ -16,7 +16,7 @@ Come integrare le due parti ereditate dal sito attuale ([ADR 0005](../adr/0005-c
 Decisioni da chiudere in questa sessione:
 
 1. **Pagina Documenti (`/[lang]/...`):**
-   - Mantenere esattamente la struttura esistente (griglia anni `2016–2026` + sezione `Altri` con embed Google Drive `embeddedfolderview` per `it`/`de` e link diretto per mobile) oppure mostrare **anche** in cima una sezione "Documenti principali" con accesso rapido (o mantenendo Google Drive come unica fonte senza PDF statici duplicati nel repo)?
+   - Mantenere esattamente la struttura esistente (griglia anni `2016-2026` + sezione `Altri` con embed Google Drive `embeddedfolderview` per `it`/`de` e link diretto per mobile) oppure mostrare **anche** in cima una sezione "Documenti principali" con accesso rapido (o mantenendo Google Drive come unica fonte senza PDF statici duplicati nel repo)?
    - Come sostituire gli attuali `btn`, `breadcrumbs` e `iframe` DaisyUI con componenti shadcn/ui puliti e responsive (es. lista/tab o schede per anno + breadcrumbs shadcn + stato di caricamento e fallback apertura esterna).
    - Mantenere `drive-pages.ts` facilmente estendibile per i prossimi anni (2027+) o per un eventuale futuro link OneDrive.
 2. **Cookie Consent (sostituzione di `react-cookie-consent`):**
@@ -28,7 +28,7 @@ Decisioni da chiudere in questa sessione:
 Integrazione dell'**Archivio documenti** (Google Drive) e del **Cookie Consent** definita nel nuovo design system shadcn/ui e allineata a `design-taste-frontend` (zero banner flottanti invasivi).
 
 ### 1. Archivio documenti (`/[lang]/documenti` e `/[lang]/dokumente`)
-- **Fonte unica:** i folder ID Google Drive esistenti (`2016–2026` + `others` IT/DE) vengono migrati in `src/content/documents.ts`, facili da estendere per gli anni futuri (`2027+`) o per un eventuale futuro switch a OneDrive.
+- **Fonte unica:** i folder ID Google Drive esistenti (`2016-2026` + `others` IT/DE) vengono migrati in `src/content/documents.ts`, facili da estendere per gli anni futuri (`2027+`) o per un eventuale futuro switch a OneDrive.
 - **Pagina indice:** griglia ordinata per anno (`2026` → `2016` + **`Altri` / `Weitere`**) con righe/card pulite shadcn; ogni voce apre la pagina dedicata dell'anno e offre un'azione diretta per aprire la cartella su Google Drive (usabilità mobile).
 - **Pagina anno (`/[year]` e `/altri` | `/weitere`):** `Breadcrumb` shadcn + titolo + iframe Google Drive `embeddedfolderview` protetto da consenso + pulsante secondario *"Apri su Google Drive ↗"* sempre disponibile.
 - **PDF statici:** non duplicare `rapporto-annuale-2026.pdf` e `programma-2026.pdf` nella pagina Documenti; mantenere in `public/documents/` solo i 2 PDF operativi (`iscrizione-membri.pdf` linkato dal form Iscrizione e `partner-atls.pdf` scaricabile dalla pagina Partner).

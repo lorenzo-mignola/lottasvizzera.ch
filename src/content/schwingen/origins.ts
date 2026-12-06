@@ -91,7 +91,7 @@ export const originsContent = {
       },
     },
     {
-      year: { it: "1895–2000", de: "1895–2000" },
+      year: { it: "1895-2000", de: "1895-2000" },
       title: {
         it: "Crescita tecnica e popolare",
         de: "Technisches und gesellschaftliches Wachstum",

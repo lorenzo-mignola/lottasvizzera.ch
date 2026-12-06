@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
-import { ConsentResetControl } from "@/components/embeds/consent-reset-control";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import { privacyContent } from "@/content/privacy";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -19,22 +20,13 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.privacyTitle,
     description: dict.meta.privacyDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "privacy"),
-      routePath("de", "privacy"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.privacyTitle,
-      description: dict.meta.privacyDescription,
-    },
-  };
+    itPath: routePath("it", "privacy"),
+    dePath: routePath("de", "privacy"),
+  });
 }
 
 export default async function PrivacyPage({
@@ -47,14 +39,27 @@ export default async function PrivacyPage({
     notFound();
   }
 
+  const dict = getDictionary(lang);
   const content = privacyContent[lang];
+
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: content.title,
+      path: routePath(lang, "privacy"),
+    },
+  ]);
 
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
       <InnerHero title={content.title} lead={content.lead} />
 
       <SectionShell surface="paper">
-        <div className="max-w-3xl space-y-12">
+        <div className="max-w-[62ch] space-y-12">
           {content.sections.map(section => (
             <section key={section.heading} className="space-y-4">
               <h2 className="type-h2 text-foreground">{section.heading}</h2>
@@ -77,14 +82,6 @@ export default async function PrivacyPage({
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           </div>
-
-          <ConsentResetControl
-            title={content.consentTitle}
-            activeText={content.consentActiveText}
-            inactiveText={content.consentInactiveText}
-            revokeLabel={content.revokeLabel}
-            enableLabel={content.enableLabel}
-          />
         </div>
       </SectionShell>
     </>

@@ -4,10 +4,12 @@ import { InnerHero } from "@/components/editorial/page-hero";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
 import { MembershipForm } from "@/components/forms/membership-form";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Card } from "@/components/ui/card";
 import { clubInfo } from "@/content/club";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -20,22 +22,20 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.membershipTitle,
     description: dict.meta.membershipDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "membership"),
-      routePath("de", "membership"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.membershipTitle,
-      description: dict.meta.membershipDescription,
+    itPath: routePath("it", "membership"),
+    dePath: routePath("de", "membership"),
+    image: {
+      url: "/images/site/amicizia.webp",
+      alt:
+        lang === "it"
+          ? "Comunità e amicizia nell'Associazione Ticinese di Lotta Svizzera"
+          : "Gemeinschaft und Freundschaft beim Tessiner Kantonal-Schwingerverband",
     },
-  };
+  });
 }
 
 export default async function MembershipPage({
@@ -51,8 +51,20 @@ export default async function MembershipPage({
   const dict = getDictionary(lang);
   const { membership } = dict;
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: dict.nav.joinCta,
+      path: routePath(lang, "membership"),
+    },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
       <InnerHero
         label={membership.label}
         title={membership.title}
@@ -81,11 +93,11 @@ export default async function MembershipPage({
               <p className="type-body text-foreground/90">
                 {membership.valueBody1}
               </p>
-              <p className="type-body text-muted-foreground">
+              <p className="type-body text-foreground/90">
                 {membership.valueBody2}
               </p>
 
-              <div className="border-t border-border pt-4 text-sm">
+              <div className="border-t border-border pt-4 text-base">
                 <p className="type-label text-muted-foreground">
                   {membership.contactLabel}
                 </p>
@@ -100,7 +112,7 @@ export default async function MembershipPage({
                 </a>
               </div>
 
-              <p className="border-t border-border pt-4 text-sm text-muted-foreground">
+              <p className="border-t border-border pt-4 text-base text-foreground/85">
                 {membership.pdfHintPrefix}
                 {" "}
                 <a

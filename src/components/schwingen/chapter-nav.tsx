@@ -30,10 +30,10 @@ export function ChapterNav({
               href={routePath(locale, "schwingen")}
               aria-current={current ? undefined : "page"}
               className={cn(
-                "inline-flex min-h-11 items-center px-3 text-sm font-medium transition-colors",
+                "inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-medium transition-colors",
                 !current
                   ? "border-b-2 border-primary text-primary"
-                  : "text-muted-foreground hover:text-foreground",
+                  : "text-foreground/85 hover:text-foreground",
               )}
             >
               {overviewLabel}
@@ -47,15 +47,12 @@ export function ChapterNav({
                   href={chapterPath(locale, chapter.key)}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-medium transition-colors",
+                    "inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-medium transition-colors",
                     isActive
                       ? "border-b-2 border-primary text-primary"
-                      : "text-muted-foreground hover:text-foreground",
+                      : "text-foreground/85 hover:text-foreground",
                   )}
                 >
-                  <span className="tabular-nums opacity-60">
-                    {String(chapter.order).padStart(2, "0")}
-                  </span>
                   <span>{chapter.shortTitle[locale]}</span>
                 </Link>
               </li>

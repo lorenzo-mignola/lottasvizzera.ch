@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HomeHero } from "@/components/editorial/page-hero";
@@ -12,7 +12,8 @@ import { clubInfo } from "@/content/club";
 import { partners } from "@/content/partners";
 import { schwingenChapters } from "@/content/schwingen/chapters";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, chapterPath, routePath } from "@/lib/routes";
+import { chapterPath, routePath } from "@/lib/routes";
+import { buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -25,22 +26,13 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.homeTitle,
     description: dict.meta.homeDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "home"),
-      routePath("de", "home"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.homeTitle,
-      description: dict.meta.homeDescription,
-    },
-  };
+    itPath: routePath("it", "home"),
+    dePath: routePath("de", "home"),
+  });
 }
 
 export default async function HomePage({
@@ -55,6 +47,7 @@ export default async function HomePage({
 
   const dict = getDictionary(lang);
   const { home } = dict;
+  const trainingHref = routePath(lang, "training");
 
   const heroFacts = [
     {
@@ -62,12 +55,14 @@ export default async function HomePage({
         ? "Allenamenti"
         : "Training",
       value: `${clubInfo.training.day[lang]}, ${clubInfo.training.time}`,
+      href: trainingHref,
     },
     {
       label: lang === "it"
         ? "Palestra dedicata"
         : "Schwinghalle",
       value: `${clubInfo.training.venue.name}, ${clubInfo.training.venue.shortHeadline}`,
+      href: trainingHref,
     },
     {
       label: lang === "it"
@@ -107,10 +102,13 @@ export default async function HomePage({
     },
   ];
 
+  const trialMailto = `mailto:${clubInfo.email}?subject=${encodeURIComponent(dict.training.emailSubject)}`;
+
   return (
     <>
       <HomeHero
         label={home.heroLabel}
+        motto={clubInfo.motto[lang]}
         title={home.heroTitle}
         lead={home.heroLead}
         facts={heroFacts}
@@ -120,7 +118,7 @@ export default async function HomePage({
         }}
         secondaryCta={{
           label: home.heroSecondaryCta,
-          href: routePath(lang, "training"),
+          href: trainingHref,
         }}
         image={{
           src: "/images/site/hero.webp",
@@ -130,7 +128,7 @@ export default async function HomePage({
 
       {/* Schermo 2: Lo sport (sand) */}
       <SectionShell surface="sand">
-        <div className="space-y-12">
+        <div className="space-y-14">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="space-y-7 lg:col-span-6">
               <SectionHeader
@@ -145,7 +143,7 @@ export default async function HomePage({
                     <dt className="font-serif text-xl text-foreground">
                       {item.title}
                     </dt>
-                    <dd className="type-body text-muted-foreground">
+                    <dd className="type-body text-foreground/90">
                       {item.body}
                     </dd>
                   </div>
@@ -158,7 +156,7 @@ export default async function HomePage({
                   render={<Link href={routePath(lang, "schwingen")} />}
                 >
                   <span>{home.sportCta}</span>
-                  <ArrowRight data-icon="inline-end" />
+                  <ArrowRight className="m-arrow" data-icon="inline-end" />
                 </Button>
               </div>
             </div>
@@ -199,21 +197,79 @@ export default async function HomePage({
             </div>
           </div>
 
-          <div className="grid gap-3 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-6">
-            {schwingenChapters.map(chapter => (
+          <div className="space-y-5 border-t border-border pt-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <p className="type-label text-muted-foreground">
+                {dict.schwingen.chaptersNavLabel}
+              </p>
               <Link
-                key={chapter.key}
-                href={chapterPath(lang, chapter.key)}
-                className="m-card-link group flex flex-col justify-between gap-2 border border-border bg-card p-4"
+                href={routePath(lang, "schwingen")}
+                className="m-link text-base font-medium text-primary"
               >
-                <span className="type-label text-primary tabular-nums">
-                  {String(chapter.order).padStart(2, "0")}
-                </span>
-                <span className="font-serif text-lg leading-snug text-foreground group-hover:text-primary">
-                  {chapter.title[lang]}
-                </span>
+                <span>{dict.schwingen.backToOverview}</span>
+                <ArrowRight className="m-arrow size-4" aria-hidden="true" />
               </Link>
-            ))}
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {schwingenChapters.map(chapter => (
+                <Link
+                  key={chapter.key}
+                  href={chapterPath(lang, chapter.key)}
+                  className="m-card-link group flex flex-col justify-between gap-3 border border-border bg-card p-5"
+                >
+                  <div className="space-y-1.5">
+                    <h3 className="font-serif text-xl leading-snug text-foreground group-hover:text-primary">
+                      {chapter.title[lang]}
+                    </h3>
+                    <p className="type-body text-foreground/85">
+                      {chapter.subtitle[lang]}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                    <span>{dict.schwingen.openChapter}</span>
+                    <ArrowRight className="m-arrow size-4" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </SectionShell>
+
+      {/* Fascia Brand unica (DESIGN.md): invito diretto alla prova gratuita */}
+      <SectionShell surface="brand" spacing="compact">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="space-y-4 lg:col-span-8">
+            <p className="type-label text-primary-foreground/80">
+              {home.bannerLabel}
+            </p>
+            <h2 className="type-h2 text-primary-foreground">
+              {home.bannerTitle}
+            </h2>
+            <p className="type-lead max-w-[62ch] text-primary-foreground/90">
+              {home.bannerBody}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+            <Button
+              nativeButton={false}
+              className="bg-card text-foreground hover:bg-secondary"
+              render={<Link href={trainingHref} />}
+            >
+              <span>{home.bannerCta}</span>
+              <ArrowRight className="m-arrow" data-icon="inline-end" />
+            </Button>
+            <Button
+              variant="outline"
+              nativeButton={false}
+              className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:border-primary-foreground hover:bg-primary-foreground/10"
+              render={<a href={trialMailto} />}
+            >
+              <Mail data-icon="inline-start" />
+              <span>{home.bannerSecondaryCta}</span>
+            </Button>
           </div>
         </div>
       </SectionShell>
@@ -269,10 +325,10 @@ export default async function HomePage({
                   key={fact.label}
                   className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                 >
-                  <dt className="text-sm font-medium text-muted-foreground">
+                  <dt className="text-[0.9375rem] font-medium text-muted-foreground">
                     {fact.label}
                   </dt>
-                  <dd className="text-base font-medium text-foreground sm:text-right">
+                  <dd className="type-body font-medium text-foreground tabular-nums sm:text-right">
                     {fact.value}
                   </dd>
                 </div>
@@ -282,80 +338,19 @@ export default async function HomePage({
             <div>
               <Button
                 nativeButton={false}
-                render={<Link href={routePath(lang, "training")} />}
+                render={<Link href={trainingHref} />}
               >
                 <span>{home.trainingCta}</span>
-                <ArrowRight data-icon="inline-end" />
+                <ArrowRight className="m-arrow" data-icon="inline-end" />
               </Button>
             </div>
           </div>
         </div>
       </SectionShell>
 
-      {/* Schermo 4: Eventi e territorio (sand) */}
+      {/* Schermo 4: L'associazione e i partner (sand) */}
       <SectionShell surface="sand">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-7 lg:col-span-5">
-            <SectionHeader
-              label={home.eventsLabel}
-              title={home.eventsTitle}
-              lead={home.eventsLead}
-            />
-
-            <ul className="space-y-3 border-t border-border pt-5 text-base text-foreground/90">
-              {home.eventsPoints.map(point => (
-                <li key={point} className="flex gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2.5 size-1.5 shrink-0 bg-primary"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-
-            <dl className="grid grid-cols-3 gap-3 border-t border-border pt-5">
-              {clubInfo.matSpecs.slice(0, 3).map(spec => (
-                <div key={spec.label.it} className="border border-border bg-card p-3.5">
-                  <dd className="font-serif text-2xl text-primary tabular-nums">
-                    {spec.value[lang]}
-                  </dd>
-                  <dt className="mt-1 text-[13px] leading-snug text-muted-foreground">
-                    {spec.label[lang]}
-                  </dt>
-                </div>
-              ))}
-            </dl>
-
-            <div>
-              <Button
-                nativeButton={false}
-                render={<Link href={routePath(lang, "events")} />}
-              >
-                <span>{home.eventsCta}</span>
-                <ArrowRight data-icon="inline-end" />
-              </Button>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <PhotoFrame
-              src="/images/site/tappetone.webp"
-              alt={
-                lang === "it"
-                  ? "Il tappetone gonfiabile ATLS durante una dimostrazione pubblica"
-                  : "Die aufblasbare TKSV-Schwingmatte bei einer öffentlichen Vorführung"
-              }
-              ratio="3/2"
-              sizes="(min-width: 1024px) 58vw, 100vw"
-            />
-          </div>
-        </div>
-      </SectionShell>
-
-      {/* Schermo 5: L'associazione e i partner (paper) */}
-      <SectionShell surface="paper">
-        <div className="space-y-12">
+        <div className="space-y-14">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="grid gap-4 sm:grid-cols-12 lg:col-span-6">
               <div className="sm:col-span-12">
@@ -403,16 +398,17 @@ export default async function HomePage({
                 lead={home.clubLead}
               />
 
-              <dl className="grid grid-cols-2 gap-4">
+              <p className="type-body max-w-[62ch] text-foreground/90">
+                {home.clubFactsSummary}
+              </p>
+
+              <dl className="grid grid-cols-2 gap-x-8 gap-y-6 border-t border-b border-border py-6 sm:grid-cols-4">
                 {clubNumbers.map(item => (
-                  <div
-                    key={item.label}
-                    className="border border-border bg-card p-5"
-                  >
-                    <dd className="font-serif text-3xl text-primary tabular-nums">
+                  <div key={item.label} className="space-y-1">
+                    <dd className="type-stat text-primary">
                       {item.value}
                     </dd>
-                    <dt className="mt-1 text-sm text-muted-foreground">
+                    <dt className="type-label text-muted-foreground">
                       {item.label}
                     </dt>
                   </div>
@@ -421,19 +417,18 @@ export default async function HomePage({
 
               <div className="flex flex-wrap gap-3 pt-1">
                 <Button
-                  variant="outline"
                   nativeButton={false}
                   render={<Link href={routePath(lang, "association")} />}
                 >
                   {home.clubAssociationLink}
                 </Button>
                 <Button
-                  variant="secondary"
+                  variant="outline"
                   nativeButton={false}
                   render={<Link href={routePath(lang, "history")} />}
                 >
                   <span>{home.clubHistoryLink}</span>
-                  <ArrowRight data-icon="inline-end" />
+                  <ArrowRight className="m-arrow" data-icon="inline-end" />
                 </Button>
               </div>
             </div>
@@ -441,15 +436,15 @@ export default async function HomePage({
 
           <div className="space-y-6 border-t border-border pt-10">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="type-label text-muted-foreground">
+              <h2 className="type-label text-muted-foreground">
                 {home.clubPartnersHeading}
-              </p>
+              </h2>
               <Link
                 href={routePath(lang, "partners")}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+                className="m-link text-base font-medium text-primary"
               >
                 <span>{home.clubPartnersLink}</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight className="m-arrow size-4" aria-hidden="true" />
               </Link>
             </div>
 
@@ -459,7 +454,70 @@ export default async function HomePage({
               mainHeading={dict.partners.mainSponsorsHeading}
               supportersHeading={dict.partners.supportersHeading}
               visitLabel={dict.partners.visitWebsite}
+              headingAs="h3"
             />
+          </div>
+        </div>
+      </SectionShell>
+
+      {/* Schermo 5: Eventi e territorio (paper — composizione editoriale ampia) */}
+      <SectionShell surface="paper">
+        <div className="space-y-10">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <SectionHeader
+                label={home.eventsLabel}
+                title={home.eventsTitle}
+                lead={home.eventsLead}
+              />
+            </div>
+            <div className="lg:col-span-5 lg:flex lg:justify-end">
+              <Button
+                nativeButton={false}
+                render={<Link href={routePath(lang, "events")} />}
+              >
+                <span>{home.eventsCta}</span>
+                <ArrowRight className="m-arrow" data-icon="inline-end" />
+              </Button>
+            </div>
+          </div>
+
+          <PhotoFrame
+            src="/images/site/tappetone.webp"
+            alt={
+              lang === "it"
+                ? "Il tappetone gonfiabile ATLS durante una dimostrazione pubblica"
+                : "Die aufblasbare TKSV-Schwingmatte bei einer öffentlichen Vorführung"
+            }
+            ratio="16/9"
+            sizes="(min-width: 1024px) 1280px, 100vw"
+          />
+
+          <div className="grid gap-10 border-t border-border pt-8 lg:grid-cols-12 lg:items-start">
+            <ul className="space-y-3 type-body text-foreground/90 lg:col-span-6">
+              {home.eventsPoints.map(point => (
+                <li key={point} className="flex gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2.5 size-1.5 shrink-0 bg-primary"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <dl className="grid grid-cols-3 gap-6 border-t border-border pt-6 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+              {clubInfo.matSpecs.slice(0, 3).map(spec => (
+                <div key={spec.label.it} className="space-y-1">
+                  <dd className="type-stat text-primary">
+                    {spec.value[lang]}
+                  </dd>
+                  <dt className="type-label text-muted-foreground">
+                    {spec.label[lang]}
+                  </dt>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </SectionShell>

@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { LANG_COOKIE_NAME } from "@/lib/consent";
 import {
   documentYearPath,
+  resolveCanonicalRedirect,
   resolveInternalRewrite,
   routePath,
 } from "@/lib/routes";
@@ -44,7 +45,7 @@ function matchAcceptLanguage(header: string | null): Locale | null {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|images|documents|favicon.ico|icon.png|apple-icon.png|sitemap.xml|robots.txt|design-system).*)",
+    "/((?!api|_next|images|documents|favicon.ico|icon.png|apple-icon.png|sitemap.xml|robots.txt|design-system).*)",
   ],
 };
 
@@ -133,15 +134,27 @@ export function proxy(req: NextRequest) {
   // 2. Root / redirects to detected locale (/it or /de)
   if (pathname === "/") {
     const locale = detectLocale(req);
-    return NextResponse.redirect(new URL(`/${locale}`, req.url), 307);
+    const res = NextResponse.redirect(new URL(`/${locale}`, req.url), 307);
+    res.headers.set("Vary", "Accept-Language");
+    return res;
   }
 
   const segments = pathname.split("/").filter(Boolean);
   const first = segments[0];
 
-  // 3. Paths starting with /it or /de: rewrite localized public slugs to internal App Router paths
+  // 3. Paths starting with /it or /de:
+  //    a) redirect non-canonical internal paths (e.g. /it/training -> /it/allenamenti) with 308
+  //    b) rewrite localized public slugs to internal App Router paths
   if (first && isLocale(first)) {
-    const rewriteTarget = resolveInternalRewrite(first, segments.slice(1));
+    const rest = segments.slice(1);
+    const canonicalTarget = resolveCanonicalRedirect(first, rest);
+    if (canonicalTarget) {
+      const url = req.nextUrl.clone();
+      url.pathname = canonicalTarget;
+      return NextResponse.redirect(url, 308);
+    }
+
+    const rewriteTarget = resolveInternalRewrite(first, rest);
     if (rewriteTarget) {
       const url = req.nextUrl.clone();
       url.pathname = rewriteTarget;

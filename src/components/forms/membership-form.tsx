@@ -162,7 +162,7 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
       noValidate
       className="space-y-8 border border-border bg-card p-6 sm:p-8"
     >
-      <p className="text-sm text-muted-foreground">{copy.requiredNote}</p>
+      <p className="type-small text-foreground/85">{copy.requiredNote}</p>
 
       {/* Honeypot invisibile anti-spam */}
       <div className="hidden" aria-hidden="true">
@@ -180,11 +180,7 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
 
       <FieldGroup>
         <FieldSet>
-          <FieldLegend>
-            {copy.fields.memberTypeLegend}
-            {" "}
-            *
-          </FieldLegend>
+          <FieldLegend>{copy.fields.memberTypeLegend}</FieldLegend>
           <RadioGroup
             value={memberType}
             onValueChange={handleTypeChange}
@@ -214,8 +210,6 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
         <Field data-invalid={Boolean(errors.quota) || undefined}>
           <FieldLabel htmlFor="membership-quota">
             {copy.fields.quota}
-            {" "}
-            *
           </FieldLabel>
           <Input
             id="membership-quota"
@@ -244,8 +238,6 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
           <Field data-invalid={Boolean(errors.firstName) || undefined}>
             <FieldLabel htmlFor="membership-firstName">
               {copy.fields.firstName}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="membership-firstName"
@@ -264,8 +256,6 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
           <Field data-invalid={Boolean(errors.lastName) || undefined}>
             <FieldLabel htmlFor="membership-lastName">
               {copy.fields.lastName}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="membership-lastName"
@@ -285,8 +275,6 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
         <Field data-invalid={Boolean(errors.street) || undefined}>
           <FieldLabel htmlFor="membership-street">
             {copy.fields.street}
-            {" "}
-            *
           </FieldLabel>
           <Input
             id="membership-street"
@@ -306,8 +294,6 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
           <Field data-invalid={Boolean(errors.postalCode) || undefined}>
             <FieldLabel htmlFor="membership-postalCode">
               {copy.fields.postalCode}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="membership-postalCode"
@@ -330,8 +316,6 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
           >
             <FieldLabel htmlFor="membership-city">
               {copy.fields.city}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="membership-city"
@@ -380,8 +364,6 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
         <Field data-invalid={Boolean(errors.email) || undefined}>
           <FieldLabel htmlFor="membership-email">
             {copy.fields.email}
-            {" "}
-            *
           </FieldLabel>
           <Input
             id="membership-email"
@@ -410,7 +392,7 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
             />
             <FieldLabel
               htmlFor="membership-consent"
-              className="block cursor-pointer text-sm leading-relaxed font-normal text-foreground"
+              className="block cursor-pointer text-base leading-relaxed font-normal text-foreground"
             >
               {copy.consentPrefix}
               {" "}

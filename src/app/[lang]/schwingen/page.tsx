@@ -6,10 +6,12 @@ import { InnerHero } from "@/components/editorial/page-hero";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
 import { SectionShell } from "@/components/layout/section-shell";
 import { ChapterNav } from "@/components/schwingen/chapter-nav";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { schwingenChapters } from "@/content/schwingen/chapters";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, chapterPath, routePath } from "@/lib/routes";
+import { chapterPath, routePath } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -22,22 +24,20 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.schwingenTitle,
     description: dict.meta.schwingenDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "schwingen"),
-      routePath("de", "schwingen"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.schwingenTitle,
-      description: dict.meta.schwingenDescription,
+    itPath: routePath("it", "schwingen"),
+    dePath: routePath("de", "schwingen"),
+    image: {
+      url: "/images/site/mani-segatura.webp",
+      alt:
+        lang === "it"
+          ? "Mani nella segatura prima di un incontro di lotta svizzera"
+          : "Hände im Sägemehl vor einem Schwinggang",
     },
-  };
+  });
 }
 
 export default async function SchwingenOverviewPage({
@@ -53,8 +53,21 @@ export default async function SchwingenOverviewPage({
   const dict = getDictionary(lang);
   const { schwingen } = dict;
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: dict.nav.schwingen,
+      path: routePath(lang, "schwingen"),
+    },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
+
       <InnerHero
         label={schwingen.coverLabel}
         title={schwingen.coverTitle}
@@ -66,7 +79,7 @@ export default async function SchwingenOverviewPage({
             render={<Link href={routePath(lang, "history")} />}
           >
             <span>{schwingen.ticinoLink}</span>
-            <ArrowRight data-icon="inline-end" />
+            <ArrowRight className="m-arrow" data-icon="inline-end" />
           </Button>
         )}
       />
@@ -78,20 +91,6 @@ export default async function SchwingenOverviewPage({
       />
 
       <SectionShell surface="paper" spacing="compact">
-        <PhotoFrame
-          src="/images/site/mani-segatura.webp"
-          alt={
-            lang === "it"
-              ? "Mani nella segatura prima di un incontro di lotta svizzera"
-              : "Hände im Sägemehl vor einem Schwinggang"
-          }
-          ratio="16/9"
-          priority
-          sizes="(min-width: 1024px) 1152px, 100vw"
-        />
-      </SectionShell>
-
-      <SectionShell surface="sand">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {schwingenChapters.map(chapter => (
             <Link
@@ -108,20 +107,16 @@ export default async function SchwingenOverviewPage({
               />
               <div className="flex flex-1 flex-col justify-between gap-4 p-6">
                 <div className="space-y-2">
-                  <p className="type-label text-primary tabular-nums">
-                    {String(chapter.order).padStart(2, "0")}
-                    {" / 06"}
-                  </p>
                   <h2 className="type-h3 text-foreground group-hover:text-primary">
                     {chapter.title[lang]}
                   </h2>
-                  <p className="text-sm leading-relaxed text-muted-foreground">
+                  <p className="type-body text-foreground/90">
                     {chapter.summary[lang]}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+                <span className="inline-flex items-center gap-1.5 text-base font-medium text-primary">
                   <span>{schwingen.openChapter}</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
+                  <ArrowRight className="m-arrow size-4" aria-hidden="true" />
                 </span>
               </div>
             </Link>

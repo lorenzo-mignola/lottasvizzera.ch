@@ -1,6 +1,8 @@
 # Sito_ATLS_2026 as canonical content source, preserving existing Documents Archive and Cookie Consent
 
-Tutti i testi, dati associativi, fotografie, struttura del Comitato 2026, Partner, Storia e **Guida alla lotta svizzera** in 6 capitoli (IT/DE) provengono da `Sito_ATLS_2026`, con due eccezioni deliberate che restano ereditate dal progetto attuale `lottasvizzera.ch`: l'**Archivio documenti** basato su Google Drive (anni 2016–2026 + sezione "Altri") e la gestione del **Cookie Consent**.
+> **Aggiornamento:** la parte relativa al blocco opt-in preventivo per Google Maps e Archivio documenti è stata superata da [ADR-0007](./0007-direct-external-embeds-under-swiss-nlpd.md).
+
+Tutti i testi, dati associativi, fotografie, struttura del Comitato 2026, Partner, Storia e **Guida alla lotta svizzera** (IT/DE) provengono da `Sito_ATLS_2026`, con due eccezioni deliberate che restano ereditate dal progetto attuale `lottasvizzera.ch`: l'**Archivio documenti** basato su Google Drive (anni 2016-2026 + sezione "Altri") e la gestione del **Cookie Consent**.
 
 ## Considered Options
 

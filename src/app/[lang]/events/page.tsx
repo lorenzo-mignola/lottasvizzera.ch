@@ -5,9 +5,11 @@ import { PhotoFrame } from "@/components/editorial/photo-composition";
 import { EventRequestForm } from "@/components/forms/event-request-form";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import { clubInfo } from "@/content/club";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -20,22 +22,20 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.eventsTitle,
     description: dict.meta.eventsDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "events"),
-      routePath("de", "events"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.eventsTitle,
-      description: dict.meta.eventsDescription,
+    itPath: routePath("it", "events"),
+    dePath: routePath("de", "events"),
+    image: {
+      url: "/images/site/tappetone.webp",
+      alt:
+        lang === "it"
+          ? "Tappetone gonfiabile ATLS durante un evento dimostrativo di lotta svizzera"
+          : "Aufblasbare TKSV-Schwingmatte bei einer Schwingvorführung",
     },
-  };
+  });
 }
 
 export default async function EventsPage({
@@ -51,8 +51,20 @@ export default async function EventsPage({
   const dict = getDictionary(lang);
   const { events } = dict;
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: dict.nav.events,
+      path: routePath(lang, "events"),
+    },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
       <InnerHero
         label={events.label}
         title={events.title}
@@ -65,11 +77,11 @@ export default async function EventsPage({
             <h2 className="type-h2 text-foreground">
               {events.whatWeOfferHeading}
             </h2>
-            <p className="type-body text-foreground/90">
+            <p className="type-body max-w-[62ch] text-foreground/90">
               {events.whatWeOfferBody}
             </p>
 
-            <ul className="space-y-3 border-t border-border pt-6 text-base text-foreground/90">
+            <ul className="space-y-3 border-t border-border pt-6 type-body text-foreground/90">
               {events.points.map(point => (
                 <li key={point} className="flex gap-3">
                   <span
@@ -105,10 +117,10 @@ export default async function EventsPage({
                     key={spec.label.it}
                     className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                   >
-                    <dt className="text-sm font-medium text-muted-foreground">
+                    <dt className="text-[0.9375rem] font-medium text-muted-foreground">
                       {spec.label[lang]}
                     </dt>
-                    <dd className="text-base font-medium text-foreground tabular-nums sm:text-right">
+                    <dd className="type-body font-medium text-foreground tabular-nums sm:text-right">
                       {spec.value[lang]}
                     </dd>
                   </div>

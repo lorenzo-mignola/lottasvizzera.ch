@@ -12,6 +12,14 @@ export const schwingenChapters: ChapterMeta[] = [
       it: "Origini",
       de: "Ursprung",
     },
+    seoTitle: {
+      it: "Origini e storia della lotta svizzera (Schwingen) · ATLS",
+      de: "Ursprung und Geschichte des Schwingens · TKSV",
+    },
+    seoDescription: {
+      it: "Dalla cattedrale di Losanna e Unspunnen 1805 alla nascita dell'ESV nel 1895 e al boom mediatico di oggi: la storia dello sport nazionale svizzero.",
+      de: "Von der Kathedrale Lausanne und Unspunnen 1805 über die Gründung des ESV 1895 bis zum modernen Medienboom: die Geschichte des Schwingens.",
+    },
     subtitle: {
       it: "Da tradizione alpina a sport nazionale.",
       de: "Von der Alpentradition zum Nationalsport.",
@@ -36,6 +44,14 @@ export const schwingenChapters: ChapterMeta[] = [
     shortTitle: {
       it: "Regole",
       de: "Regeln",
+    },
+    seoTitle: {
+      it: "Regole e punteggi della lotta svizzera (Schwingen) · ATLS",
+      de: "Schwingen Regeln, Noten und Bekleidung · TKSV",
+    },
+    seoDescription: {
+      it: "Come si vince nella lotta svizzera: Schwinghosen, cerchio di segatura da 12 m, presa iniziale, tabella punteggi da 8.50 a 10.00 e contatto valido delle scapole.",
+      de: "Wie man im Schwingen gewinnt: Schwinghosen, 12-Meter-Sägemehlring, Anfangsgriff, Notentabelle von 8.50 bis 10.00 und gültiger Rückenkontakt.",
     },
     subtitle: {
       it: "Regole, punteggi e abbigliamento.",
@@ -62,6 +78,14 @@ export const schwingenChapters: ChapterMeta[] = [
       it: "Prese",
       de: "Griffe",
     },
+    seoTitle: {
+      it: "Le 48 prese della lotta svizzera: tecniche illustrate · ATLS",
+      de: "Die 48 Schwünge im Schwingen: Technik & Griffe · TKSV",
+    },
+    seoDescription: {
+      it: "Scopri le principali prese della lotta svizzera passo dopo passo: Kurz, Übersprung, Hüfter, Brienzer, Bur, combinazioni e cambio presa.",
+      de: "Die wichtigsten Schwünge Schritt für Schritt illustriert: Kurz, Übersprung, Hüfter, Brienzer, Bur, Kombinationen und Griffwechsel.",
+    },
     subtitle: {
       it: "Con la forza non si vince.",
       de: "Mit Kraft allein gewinnt man nicht.",
@@ -86,6 +110,14 @@ export const schwingenChapters: ChapterMeta[] = [
     shortTitle: {
       it: "Federazione",
       de: "Verband",
+    },
+    seoTitle: {
+      it: "Federazione ESV, ISV e club di lotta svizzera · ATLS",
+      de: "ESV, ISV und die fünf Teilverbände im Schwingen · TKSV",
+    },
+    seoDescription: {
+      it: "Come è organizzata la lotta svizzera: l'ESV, i cinque Teilverbände (BKSV, ISV, NOSV, NWSV, SWSV), i 133 club e il ruolo del Canton Ticino nell'ISV.",
+      de: "So ist das Schwingen organisiert: der ESV, die fünf Teilverbände (BKSV, ISV, NOSV, NWSV, SWSV), 133 Schwingklubs und das Tessin im ISV.",
     },
     subtitle: {
       it: "Cinque regioni. Una sola passione.",
@@ -112,6 +144,14 @@ export const schwingenChapters: ChapterMeta[] = [
       it: "Feste",
       de: "Feste",
     },
+    seoTitle: {
+      it: "Feste di lotta svizzera: ESAF, Unspunnen, Kilchberg · ATLS",
+      de: "Schwingfeste in der Schweiz: ESAF, Unspunnen & Kilchberg · TKSV",
+    },
+    seoDescription: {
+      it: "Dalle feste di rango alle cantonali ticinesi fino a ESAF, Unspunnen e Kilchberg: svolgimento dei sei incontri, rametto (Zweig) e corona (Kranz).",
+      de: "Vom Rang- und Kantonalschwingfest bis zu ESAF, Unspunnen und Kilchberg: Ablauf der sechs Gänge, Zweig, Kranz und Bergkranzfeste.",
+    },
     subtitle: {
       it: "Dalla festa locale al grande appuntamento federale.",
       de: "Vom Klubfest bis zum Eidgenössischen.",
@@ -136,6 +176,14 @@ export const schwingenChapters: ChapterMeta[] = [
     shortTitle: {
       it: "Valori",
       de: "Werte",
+    },
+    seoTitle: {
+      it: "Valori, corona e Gabentempel nella lotta svizzera · ATLS",
+      de: "Werte, Gabentempel und Siegermuni im Schwingen · TKSV",
+    },
+    seoDescription: {
+      it: "Pulire la segatura dalla schiena, i cinque valori ESV, il Tempio dei premi (Gabentempel), il Siegermuni e il divieto di pubblicità sugli abiti.",
+      de: "Sägemehl abwischen, die fünf ESV-Werte, Gabentempel, Siegermuni, Werbeverbot im Ring und die Krönung des Schwingerkönigs.",
     },
     subtitle: {
       it: "Determinazione sul campo, rispetto fuori.",

@@ -33,7 +33,11 @@ export function RegionGrid({
           alt={mapAlt}
           title={mapHeading}
           enlargeLabel={mapEnlargeLabel}
+          closeLabel={locale === "it"
+            ? "Chiudi"
+            : "Schliessen"}
           aspectClass="aspect-[16/10]"
+          className="max-w-4xl"
           unoptimized
         />
       </div>
@@ -66,7 +70,7 @@ export function RegionGrid({
                 </h3>
               </div>
             </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-base leading-relaxed text-foreground/90">
               {region.cantons[locale]}
             </p>
           </div>

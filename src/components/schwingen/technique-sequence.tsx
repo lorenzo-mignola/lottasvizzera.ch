@@ -20,7 +20,7 @@ export function TechniqueSequence({
     <article className="space-y-6 border-t border-border pt-10 first:border-t-0 first:pt-0">
       <div className="max-w-2xl space-y-2">
         <h3 className="type-h3 text-foreground">{sequence.title[locale]}</h3>
-        <p className="type-body text-muted-foreground">{sequence.lead[locale]}</p>
+        <p className="type-body max-w-[62ch] text-foreground/90">{sequence.lead[locale]}</p>
       </div>
 
       <ol className={`grid gap-6 ${colsClass}`}>
@@ -36,11 +36,11 @@ export function TechniqueSequence({
               />
             </div>
             <div className="flex items-baseline gap-2.5">
-              <span className="shrink-0 font-serif text-lg text-primary tabular-nums">
+              <span className="shrink-0 font-serif text-xl text-primary tabular-nums">
                 {item.step}
                 .
               </span>
-              <p className="text-sm leading-relaxed text-foreground/90">
+              <p className="text-base leading-relaxed text-foreground/90">
                 {item.text[locale]}
               </p>
             </div>

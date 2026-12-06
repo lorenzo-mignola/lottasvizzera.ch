@@ -147,7 +147,7 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
       noValidate
       className="space-y-8 border border-border bg-card p-6 sm:p-8"
     >
-      <p className="text-sm text-muted-foreground">{copy.requiredNote}</p>
+      <p className="type-small text-foreground/85">{copy.requiredNote}</p>
 
       {/* Honeypot invisibile anti-spam */}
       <div className="hidden" aria-hidden="true">
@@ -167,8 +167,6 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
         <Field data-invalid={Boolean(errors.eventName) || undefined}>
           <FieldLabel htmlFor="event-eventName">
             {copy.fields.eventName}
-            {" "}
-            *
           </FieldLabel>
           <Input
             id="event-eventName"
@@ -188,8 +186,6 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
           <Field data-invalid={Boolean(errors.eventDate) || undefined}>
             <FieldLabel htmlFor="event-eventDate">
               {copy.fields.eventDate}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="event-eventDate"
@@ -208,8 +204,6 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
           <Field data-invalid={Boolean(errors.eventTime) || undefined}>
             <FieldLabel htmlFor="event-eventTime">
               {copy.fields.eventTime}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="event-eventTime"
@@ -230,8 +224,6 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
           <Field data-invalid={Boolean(errors.eventLocation) || undefined}>
             <FieldLabel htmlFor="event-eventLocation">
               {copy.fields.eventLocation}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="event-eventLocation"
@@ -249,8 +241,6 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
           <Field data-invalid={Boolean(errors.eventDuration) || undefined}>
             <FieldLabel htmlFor="event-eventDuration">
               {copy.fields.eventDuration}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="event-eventDuration"
@@ -283,8 +273,6 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
         <Field data-invalid={Boolean(errors.eventNotes) || undefined}>
           <FieldLabel htmlFor="event-eventNotes">
             {copy.fields.eventNotes}
-            {" "}
-            *
           </FieldLabel>
           <Textarea
             id="event-eventNotes"
@@ -305,8 +293,6 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
           <Field data-invalid={Boolean(errors.firstName) || undefined}>
             <FieldLabel htmlFor="event-firstName">
               {copy.fields.firstName}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="event-firstName"
@@ -325,8 +311,6 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
           <Field data-invalid={Boolean(errors.lastName) || undefined}>
             <FieldLabel htmlFor="event-lastName">
               {copy.fields.lastName}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="event-lastName"
@@ -346,9 +330,7 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
         <div className="grid gap-6 sm:grid-cols-2">
           <Field data-invalid={Boolean(errors.phone) || undefined}>
             <FieldLabel htmlFor="event-phone">
-              {copy.fields.phone}
-              {" "}
-              *
+              {copy.fields.eventPhone}
             </FieldLabel>
             <Input
               id="event-phone"
@@ -368,8 +350,6 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
           <Field data-invalid={Boolean(errors.email) || undefined}>
             <FieldLabel htmlFor="event-email">
               {copy.fields.email}
-              {" "}
-              *
             </FieldLabel>
             <Input
               id="event-email"
@@ -399,7 +379,7 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
             />
             <FieldLabel
               htmlFor="event-consent"
-              className="block cursor-pointer text-sm leading-relaxed font-normal text-foreground"
+              className="block cursor-pointer text-base leading-relaxed font-normal text-foreground"
             >
               {copy.consentPrefix}
               {" "}

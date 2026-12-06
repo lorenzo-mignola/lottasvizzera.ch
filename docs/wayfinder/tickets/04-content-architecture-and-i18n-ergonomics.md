@@ -36,7 +36,7 @@ Strategia i18n e architettura contenuti nel repository definite e registrate in 
   - `src/content/committee.ts` — 7 membri del Comitato + 2 Membri d'onore (foto/iniziali, email, telefono una sola volta + `role`/`bio` `{ it, de }`).
   - `src/content/partners.ts` — Sponsor principali + Aziende sostenitrici (logo/URL una sola volta + `description` `{ it, de }`).
   - `src/content/history.ts` — 8 tappe storiche ATLS (foto/anno + testi `{ it, de }`, crediti archivio).
-  - `src/content/documents.ts` — mappa Google Drive `2016–2026` + `others` (migrata da `drive-pages.ts`).
+  - `src/content/documents.ts` — mappa Google Drive `2016-2026` + `others` (migrata da `drive-pages.ts`).
 - **Testi lunghi e UI separati per lingua (TS tipizzato, niente MDX):**
   - `src/content/ui/it.ts` e `src/content/ui/de.ts` (nav, footer, form, validazioni, cookie consent, metadata).
   - `src/content/schwingen/shared.ts` (asset, loghi regioni, punteggi, ordine capitoli) + `src/content/schwingen/it/*.ts` e `src/content/schwingen/de/*.ts` (6 capitoli della **Guida alla lotta svizzera**).

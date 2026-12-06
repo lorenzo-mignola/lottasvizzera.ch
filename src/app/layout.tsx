@@ -22,11 +22,11 @@ const schibsted = Schibsted_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ATLS · La lotta svizzera in Ticino",
+    default: "Lotta svizzera in Ticino (Schwingen) · ATLS",
     template: "%s",
   },
   description:
-    "Associazione Ticinese di Lotta Svizzera: scopri la lotta svizzera, gli allenamenti gratuiti a Sigirino, gli eventi sul territorio e la nostra associazione.",
+    "Scopri la lotta svizzera (Schwingen) in Ticino: guida illustrata a regole e prese, allenamenti gratuiti ogni giovedì a Sigirino, eventi sul territorio e ATLS.",
   openGraph: {
     type: "website",
     siteName: "ATLS · Associazione Ticinese di Lotta Svizzera",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
         url: "/images/site/og-share.jpg",
         width: 1200,
         height: 630,
-        alt: "Lotta svizzera — Associazione Ticinese di Lotta Svizzera",
+        alt: "Lotta svizzera in Ticino — Associazione Ticinese di Lotta Svizzera (ATLS)",
       },
     ],
   },
@@ -51,31 +51,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SportsOrganization",
-  "name": "Associazione Ticinese di Lotta Svizzera (ATLS)",
-  "alternateName": "Tessiner Kantonaler Schwingerverband (TKSV)",
-  "url": SITE_URL,
-  "logo": `${SITE_URL}/images/brand/logo.png`,
-  "sport": "Swiss Wrestling (Schwingen)",
-  "email": "info@lottasvizzera.ch",
-  "foundingDate": "2012-08-13",
-  "sameAs": ["https://www.instagram.com/lottasvizzeraticino/"],
-  "location": {
-    "@type": "SportsActivityLocation",
-    "name": "CMFG Arena — Palestra ATLS",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Via Ciossa 5",
-      "postalCode": "6806",
-      "addressLocality": "Sigirino",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-    },
-  },
-};
-
 export default function RootLayout({
   children,
 }: {
@@ -83,17 +58,11 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="it"
+      lang="it-CH"
       suppressHydrationWarning
       className={`${newsreader.variable} ${schibsted.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-background text-foreground">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
         {children}
       </body>
     </html>

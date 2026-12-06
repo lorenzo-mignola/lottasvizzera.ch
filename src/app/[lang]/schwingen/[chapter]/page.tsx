@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import type { ChapterKey } from "@/lib/routes";
 import type { Locale } from "@/types/locale";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
@@ -13,8 +15,11 @@ import { ChapterPager } from "@/components/schwingen/chapter-pager";
 import { RegionGrid } from "@/components/schwingen/region-grid";
 import { ScoreTable } from "@/components/schwingen/score-table";
 import { TechniqueSequence } from "@/components/schwingen/technique-sequence";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { clubInfo } from "@/content/club";
 import { schwingenChapters } from "@/content/schwingen/chapters";
 import { federationContent } from "@/content/schwingen/federation";
 import { festivalsContent } from "@/content/schwingen/festivals";
@@ -24,11 +29,16 @@ import { techniquesContent } from "@/content/schwingen/techniques";
 import { valuesContent } from "@/content/schwingen/values";
 import { getDictionary } from "@/content/ui";
 import {
-  buildAlternates,
   chapterKeys,
   chapterPath,
   getChapterKeyFromSlug,
+  routePath,
 } from "@/lib/routes";
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { isLocale, locales } from "@/types/locale";
 
 export function generateStaticParams() {
@@ -58,25 +68,18 @@ export async function generateMetadata({
   if (!meta) {
     return {};
   }
-  const suffix = lang === "it"
-    ? "La lotta svizzera · ATLS"
-    : "Schwingen · TKSV";
-  return {
-    title: `${meta.title[lang]} · ${suffix}`,
-    description: meta.summary[lang],
-    alternates: buildAlternates(
-      lang,
-      chapterPath("it", key),
-      chapterPath("de", key),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: `${meta.title[lang]} · ${suffix}`,
-      description: meta.summary[lang],
+  return buildPageMetadata({
+    locale: lang,
+    title: meta.seoTitle[lang],
+    description: meta.seoDescription[lang],
+    itPath: chapterPath("it", key),
+    dePath: chapterPath("de", key),
+    type: "article",
+    image: {
+      url: meta.coverImage,
+      alt: meta.coverAlt[lang],
     },
-  };
+  });
 }
 
 function OriginsChapter({ locale }: { locale: Locale }) {
@@ -112,7 +115,7 @@ function OriginsChapter({ locale }: { locale: Locale }) {
                 />
                 <div className="space-y-2 p-6">
                   <h3 className="type-h3 text-foreground">{item.title[locale]}</h3>
-                  <p className="type-body text-muted-foreground">
+                  <p className="type-body text-foreground/90">
                     {item.body[locale]}
                   </p>
                 </div>
@@ -141,7 +144,7 @@ function RulesChapter({ locale }: { locale: Locale }) {
               <div className="space-y-2 p-6">
                 <p className="type-label text-primary">{item.label[locale]}</p>
                 <h2 className="type-h3 text-foreground">{item.title[locale]}</h2>
-                <p className="type-body text-muted-foreground">
+                <p className="type-body text-foreground/90">
                   {item.body[locale]}
                 </p>
               </div>
@@ -189,7 +192,7 @@ function RulesChapter({ locale }: { locale: Locale }) {
               title={rulesContent.bout.title[locale]}
               lead={rulesContent.bout.intro[locale]}
             />
-            <ul className="space-y-3 text-base text-foreground/90">
+            <ul className="space-y-3 type-body text-foreground/90">
               {rulesContent.bout.stopReasons.map(reason => (
                 <li key={reason.it} className="flex gap-3">
                   <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 bg-primary" />
@@ -197,7 +200,7 @@ function RulesChapter({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ul>
-            <p className="border-l-2 border-primary pl-4 text-base text-foreground">
+            <p className="border-l-2 border-primary pl-4 type-body text-foreground">
               {rulesContent.bout.closingNote[locale]}
             </p>
           </div>
@@ -210,7 +213,7 @@ function RulesChapter({ locale }: { locale: Locale }) {
               <h2 className="type-h2 text-foreground">
                 {rulesContent.scoring.title[locale]}
               </h2>
-              <p className="text-base text-muted-foreground">
+              <p className="type-body max-w-[62ch] text-foreground/90">
                 {rulesContent.scoring.legend[locale]}
               </p>
             </div>
@@ -224,10 +227,10 @@ function RulesChapter({ locale }: { locale: Locale }) {
               }}
             />
             <div className="border border-border bg-secondary/50 p-5">
-              <p className="font-serif text-lg text-foreground">
+              <p className="font-serif text-xl text-foreground">
                 {rulesContent.scoring.penaltyTitle[locale]}
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1.5 type-body text-foreground/90">
                 {rulesContent.scoring.penaltyBody[locale]}
               </p>
             </div>
@@ -254,7 +257,7 @@ function RulesChapter({ locale }: { locale: Locale }) {
                     className="object-contain p-3"
                   />
                 </div>
-                <p className="border-t border-border px-4 py-3 text-sm font-medium text-foreground">
+                <p className="border-t border-border px-4 py-3 text-base font-medium text-foreground">
                   {item.label[locale]}
                 </p>
               </Card>
@@ -266,7 +269,13 @@ function RulesChapter({ locale }: { locale: Locale }) {
   );
 }
 
-function TechniquesChapter({ locale }: { locale: Locale }) {
+function TechniquesChapter({
+  locale,
+  sequencesHeading,
+}: {
+  locale: Locale;
+  sequencesHeading: string;
+}) {
   return (
     <>
       <SectionShell surface="paper">
@@ -276,7 +285,7 @@ function TechniquesChapter({ locale }: { locale: Locale }) {
               {techniquesContent.overviewHeading[locale]}
             </h2>
             {techniquesContent.overviewParagraphs.map(p => (
-              <p key={p.it} className="type-body text-foreground/90">
+              <p key={p.it} className="type-body max-w-[62ch] text-foreground/90">
                 {p[locale]}
               </p>
             ))}
@@ -299,6 +308,7 @@ function TechniquesChapter({ locale }: { locale: Locale }) {
 
       <SectionShell surface="sand">
         <div className="space-y-12">
+          <SectionHeader title={sequencesHeading} />
           {techniquesContent.sequences.map(seq => (
             <TechniqueSequence key={seq.id} sequence={seq} locale={locale} />
           ))}
@@ -313,7 +323,7 @@ function TechniquesChapter({ locale }: { locale: Locale }) {
                 {techniquesContent.gripChange.title[locale]}
               </h2>
               {techniquesContent.gripChange.paragraphs.map(p => (
-                <p key={p.it} className="type-body text-foreground/90">
+                <p key={p.it} className="type-body max-w-[62ch] text-foreground/90">
                   {p[locale]}
                 </p>
               ))}
@@ -375,7 +385,7 @@ function FederationChapter({ locale }: { locale: Locale }) {
             {federationContent.structureCards.map(card => (
               <Card key={card.title.it} className="space-y-3 p-6">
                 <h2 className="type-h3 text-foreground">{card.title[locale]}</h2>
-                <p className="type-body text-muted-foreground">
+                <p className="type-body text-foreground/90">
                   {card.body[locale]}
                 </p>
               </Card>
@@ -392,10 +402,10 @@ function FederationChapter({ locale }: { locale: Locale }) {
                   key={stat.label.it}
                   className="border border-border bg-card p-6"
                 >
-                  <dt className="text-sm font-medium text-muted-foreground">
+                  <dt className="type-label text-muted-foreground">
                     {stat.label[locale]}
                   </dt>
-                  <dd className="mt-2 font-serif text-4xl text-primary tabular-nums">
+                  <dd className="mt-2 type-stat text-primary">
                     {stat.value}
                   </dd>
                 </div>
@@ -425,7 +435,7 @@ function FestivalsChapter({ locale }: { locale: Locale }) {
                 <h3 className="font-serif text-xl text-foreground">
                   {phase.title[locale]}
                 </h3>
-                <p className="type-body text-muted-foreground">
+                <p className="type-body text-foreground/90">
                   {phase.body[locale]}
                 </p>
               </Card>
@@ -433,14 +443,14 @@ function FestivalsChapter({ locale }: { locale: Locale }) {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            <p className="border-l-2 border-primary pl-4 text-base text-foreground/90">
+            <p className="border-l-2 border-primary pl-4 type-body text-foreground/90">
               {festivalsContent.dayFlow.finalNote[locale]}
             </p>
             <div className="border border-border bg-secondary/50 p-5">
-              <p className="font-serif text-lg text-foreground">
+              <p className="font-serif text-xl text-foreground">
                 {festivalsContent.dayFlow.categoriesTitle[locale]}
               </p>
-              <p className="mt-1 text-base text-muted-foreground">
+              <p className="mt-1 type-body text-foreground/90">
                 {festivalsContent.dayFlow.categoriesBody[locale]}
               </p>
             </div>
@@ -464,7 +474,7 @@ function FestivalsChapter({ locale }: { locale: Locale }) {
                 />
                 <div className="space-y-2 p-6">
                   <h3 className="type-h3 text-foreground">{item.title[locale]}</h3>
-                  <p className="type-body text-muted-foreground">
+                  <p className="type-body text-foreground/90">
                     {item.body[locale]}
                   </p>
                 </div>
@@ -489,7 +499,7 @@ function FestivalsChapter({ locale }: { locale: Locale }) {
                   <p className="type-label text-primary">{level.label[locale]}</p>
                   <h3 className="type-h3 text-foreground">{level.title[locale]}</h3>
                   {level.body.map(p => (
-                    <p key={p.it} className="type-body text-muted-foreground">
+                    <p key={p.it} className="type-body text-foreground/90">
                       {p[locale]}
                     </p>
                   ))}
@@ -533,13 +543,67 @@ function FestivalsChapter({ locale }: { locale: Locale }) {
             ))}
           </div>
 
-          <div className="border border-border bg-card p-6">
-            <p className="type-label text-primary">
-              {festivalsContent.federal.recordTitle[locale]}
-            </p>
-            <p className="mt-2 font-serif text-xl text-foreground">
-              {festivalsContent.federal.recordBody[locale]}
-            </p>
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="border border-border bg-card p-6">
+              <p className="type-label text-primary">
+                {festivalsContent.federal.recordTitle[locale]}
+              </p>
+              <p className="mt-2 font-serif text-xl text-foreground">
+                {festivalsContent.federal.recordBody[locale]}
+              </p>
+            </div>
+
+            <div className="flex flex-col justify-between gap-4 border border-border bg-card p-6">
+              <div className="space-y-1.5">
+                <p className="type-label text-primary">
+                  {locale === "it"
+                    ? "Segui la stagione dal vivo"
+                    : "Die Saison live verfolgen"}
+                </p>
+                <p className="type-body text-foreground/90">
+                  {locale === "it"
+                    ? "Calendari ufficiali delle feste svizzere e aggiornamenti sulle gare dei lottatori ticinesi."
+                    : "Offizielle Schwingfest-Kalender und Neuigkeiten zu den Wettkämpfen der Tessiner Schwinger."}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 text-base font-medium">
+                <a
+                  href={clubInfo.links.esv}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-primary underline underline-offset-4 hover:text-primary/80"
+                >
+                  <span>
+                    {locale === "it"
+                      ? "Calendario ESV"
+                      : "ESV-Kalender"}
+                  </span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={clubInfo.links.isv}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-primary underline underline-offset-4 hover:text-primary/80"
+                >
+                  <span>
+                    {locale === "it"
+                      ? "Feste ISV"
+                      : "ISV-Feste"}
+                  </span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={clubInfo.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-primary underline underline-offset-4 hover:text-primary/80"
+                >
+                  <span>Instagram ATLS</span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </SectionShell>
@@ -575,7 +639,7 @@ function ValuesChapter({ locale }: { locale: Locale }) {
                 <dt className="font-serif text-xl text-primary">
                   {item.title[locale]}
                 </dt>
-                <dd className="text-sm leading-relaxed text-muted-foreground">
+                <dd className="text-base leading-relaxed text-foreground/90">
                   {item.body[locale]}
                 </dd>
               </div>
@@ -619,7 +683,7 @@ function ValuesChapter({ locale }: { locale: Locale }) {
               <h3 className="font-serif text-xl text-foreground">
                 {valuesContent.gabentempel.gratitudeTitle[locale]}
               </h3>
-              <p className="mt-2 type-body text-muted-foreground">
+              <p className="mt-2 type-body text-foreground/90">
                 {valuesContent.gabentempel.gratitudeBody[locale]}
               </p>
             </div>
@@ -650,7 +714,7 @@ function ValuesChapter({ locale }: { locale: Locale }) {
               <h2 className="type-h3 text-foreground">
                 {valuesContent.neutrality.title[locale]}
               </h2>
-              <p className="type-body text-muted-foreground">
+              <p className="type-body text-foreground/90">
                 {valuesContent.neutrality.body[locale]}
               </p>
             </div>
@@ -666,7 +730,7 @@ function ValuesChapter({ locale }: { locale: Locale }) {
               <h2 className="type-h3 text-foreground">
                 {valuesContent.crown.title[locale]}
               </h2>
-              <p className="type-body text-muted-foreground">
+              <p className="type-body text-foreground/90">
                 {valuesContent.crown.body[locale]}
               </p>
             </div>
@@ -709,11 +773,39 @@ export default async function SchwingenChapterPage({
     values: valuesContent.intro[lang],
   };
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: dict.nav.schwingen,
+      path: routePath(lang, "schwingen"),
+    },
+    {
+      name: meta.title[lang],
+      path: chapterPath(lang, key),
+    },
+  ]);
+
+  const articleLd = buildArticleJsonLd({
+    locale: lang,
+    title: meta.seoTitle[lang],
+    description: meta.seoDescription[lang],
+    path: chapterPath(lang, key),
+    image: meta.coverImage,
+    section: dict.schwingen.coverLabel,
+  });
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
+      <JsonLd data={articleLd} />
+
       <InnerHero
-        label={`${String(meta.order).padStart(2, "0")} / 06 · ${meta.title[lang]}`}
-        title={meta.subtitle[lang]}
+        label={schwingen.coverLabel}
+        title={meta.title[lang]}
+        subtitle={meta.subtitle[lang]}
         lead={chapterIntros[key]}
       />
 
@@ -726,10 +818,38 @@ export default async function SchwingenChapterPage({
 
       {key === "origins" && <OriginsChapter locale={lang} />}
       {key === "rules" && <RulesChapter locale={lang} />}
-      {key === "techniques" && <TechniquesChapter locale={lang} />}
+      {key === "techniques" && (
+        <TechniquesChapter
+          locale={lang}
+          sequencesHeading={schwingen.techniquesHeading}
+        />
+      )}
       {key === "federation" && <FederationChapter locale={lang} />}
       {key === "festivals" && <FestivalsChapter locale={lang} />}
       {key === "values" && <ValuesChapter locale={lang} />}
+
+      <SectionShell surface="brand" spacing="compact">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-2 lg:col-span-8">
+            <h2 className="type-h3 text-primary-foreground">
+              {schwingen.chapterCtaTitle}
+            </h2>
+            <p className="type-body max-w-2xl text-primary-foreground/90">
+              {schwingen.chapterCtaBody}
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:flex lg:justify-end">
+            <Button
+              nativeButton={false}
+              className="bg-card text-foreground hover:bg-secondary"
+              render={<Link href={routePath(lang, "training")} />}
+            >
+              <span>{schwingen.chapterCtaAction}</span>
+              <ArrowRight className="m-arrow" data-icon="inline-end" />
+            </Button>
+          </div>
+        </div>
+      </SectionShell>
 
       <ChapterPager
         locale={lang}

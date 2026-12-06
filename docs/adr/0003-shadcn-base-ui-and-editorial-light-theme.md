@@ -1,6 +1,6 @@
 # shadcn/ui on Base UI with a single editorial light theme (replacing DaisyUI)
 
-Sostituiamo DaisyUI 5 (con i temi `light`, `dark` e `autumn`) con **shadcn/ui** costruito sui primitivi **Base UI (`@base-ui/react`)**, adottando un unico tema editoriale chiaro coerente con `design-taste-frontend` (`site-kind: other`) e ispirato alla palette calda di `Sito_ATLS_2026` (carta `#f6f1e6`, sabbia `#e9dfcd`, inchiostro `#302b25`, rosso ATLS `#92382f`), con interfaccia al 90–95% neutra, al massimo una fascia di brand rossa per pagina e nessuna sezione dark o toggle dark mode.
+Sostituiamo DaisyUI 5 (con i temi `light`, `dark` e `autumn`) con **shadcn/ui** costruito sui primitivi **Base UI (`@base-ui/react`)**, adottando un unico tema editoriale chiaro coerente con `design-taste-frontend` (`site-kind: other`) e ispirato alla palette calda di `Sito_ATLS_2026` (carta `#f6f1e6`, sabbia `#e9dfcd`, inchiostro `#302b25`, rosso ATLS `#92382f`), con interfaccia al 90-95% neutra, al massimo una fascia di brand rossa per pagina e nessuna sezione dark o toggle dark mode.
 
 ## Considered Options
 

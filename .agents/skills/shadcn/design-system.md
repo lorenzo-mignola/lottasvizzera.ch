@@ -68,15 +68,15 @@ The theme gets replaced by the DESIGN.md anyway. The style decides geometry the 
 | Style  | Character                                             | Pick when the DESIGN.md has                                            |
 | ------ | ----------------------------------------------------- | ---------------------------------------------------------------------- |
 | `vega` | The classic shadcn/ui look.                           | Neutral, conventional SaaS geometry; nothing extreme.                  |
-| `nova` | Reduced padding and margins for compact layouts.      | 32–36px controls, 6–8px radius, hairlines over shadows.                |
+| `nova` | Reduced padding and margins for compact layouts.      | 32-36px controls, 6-8px radius, hairlines over shadows.                |
 | `maia` | Soft and rounded, with generous spacing.              | 40px+ controls, 12px+ card radius, generous padding, editorial pacing. |
-| `lyra` | Boxy and sharp.                                       | 0–4px radius, hard edges, mono or technical type.                      |
-| `mira` | Compact.                                              | Dense data UIs, 28–32px controls, tight tables.                        |
+| `lyra` | Boxy and sharp.                                       | 0-4px radius, hard edges, mono or technical type.                      |
+| `mira` | Compact.                                              | Dense data UIs, 28-32px controls, tight tables.                        |
 | `luma` | Rounded geometry, soft elevation, breathable layouts. | Pill buttons, soft layered shadows, glassy or macOS-like surfaces.     |
 | `rhea` | Luma, but more compact.                               | Luma's softness with product-UI density.                               |
 | `sera` | Editorial and typographic.                            | Serif display type, editorial pacing, magazine-like hierarchy.         |
 
-State the choice and the reason in one line ("Picked maia: 40px controls, 12–16px cards, generous padding"). If the user names a style, use it. Read `base`, `style`, `iconLibrary`, `tailwindCssFile` and `aliases` from `info` before writing any code.
+State the choice and the reason in one line ("Picked maia: 40px controls, 12-16px cards, generous padding"). If the user names a style, use it. Read `base`, `style`, `iconLibrary`, `tailwindCssFile` and `aliases` from `info` before writing any code.
 
 ## Step 2: Install Everything
 

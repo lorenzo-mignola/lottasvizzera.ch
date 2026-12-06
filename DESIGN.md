@@ -16,7 +16,7 @@
 
 ## 2. Palette colori
 
-L'interfaccia e gli stampati restano **neutri al 90–95%** (carta calda + sabbia + inchiostro). Il colore nasce soprattutto dalle **fotografie reali** e dal **rosso ATLS**, usato con parsimonia come accento strutturale o per un'unica fascia di brand.
+L'interfaccia e gli stampati restano **neutri al 90-95%** (carta calda + sabbia + inchiostro). Il colore nasce soprattutto dalle **fotografie reali** e dal **rosso ATLS**, usato con parsimonia come accento strutturale o per un'unica fascia di brand.
 
 ### Colori principali e ruoli semantici
 
@@ -35,7 +35,7 @@ L'interfaccia e gli stampati restano **neutri al 90–95%** (carta calda + sabbi
 
 ### Regole ferree sul colore
 - **Solo 3 superfici consentite:** `paper` (`#f6f1e6`), `sand` (`#e9dfcd`) e `brand` (`#92382f` con testo `#ffffff`).
-- **Al massimo UNA fascia `brand` (`#92382f`) per pagina o volantino.** Altrove il rosso resta sotto il 3–5% della superficie (CTA primaria, link, focus).
+- **Al massimo UNA fascia `brand` (`#92382f`) per pagina o volantino.** Altrove il rosso resta sotto il 3-5% della superficie (CTA primaria, link, focus).
 - **Nessuna superficie dark/nera piena** né dark mode (il nero puro `#000000` non si usa: sempre `#302b25`).
 - **Mai viola, lavanda, blu elettrici o gradienti decorativi.**
 - **Loghi reali sempre a colori originali:** lo stemma ATLS e i loghi di sponsor/partner/federazioni (Cetra, Bulloni, Podolí, ESV, ISV, Gioventù+Sport) non si ricolorano mai in monocromatico e non usano filtri/blend-mode che ne alterano i colori.
@@ -48,28 +48,30 @@ Due sole famiglie variable font open-source (**SIL OFL 1.1**), self-hosted via `
 
 | Ruolo | Famiglia | Pesi ammessi | Caratteristiche |
 |---|---|---|---|
-| **Display / Titoli (`--font-serif`)** | **Newsreader** *(Production Type)* | **`400`** *(normal + italic)* | Asse optical size `opsz: 6–72`: grazie nitide e autorevoli sui titoli grandi, leggibile sui sottotitoli. |
+| **Display / Titoli (`--font-serif`)** | **Newsreader** *(Production Type)* | **`400`** *(normal + italic)* | Asse optical size `opsz: 6-72`: grazie nitide e autorevoli sui titoli grandi, leggibile sui sottotitoli. |
 | **Body / UI (`--font-sans`)** | **Schibsted Grotesk** *(Bakken & Bæck)* | **`400`** *(corpo)*, **`500`** *(label, bottoni, enfasi)* | Neo-grotesk europea pulita, rigore svizzero senza risultare fredda o banale. |
 
-- **Copertura linguistica IT + DE verificata (`latin` + `latin-ext`):** `à è é ì ò ù È Ì`, `ä ö ü Ä Ö Ü ß`, virgolette `« »`, apostrofo tipografico `’` (anche separatore svizzero `2’811`), trattini `–` `—`, segno meno `−`.
-- **Cifre tabulari (`tabular-nums`):** obbligatorie su orari (`18:30–20:00`), date, quote (`20 CHF`) e tabella punteggi ESV (`10.00`, `9.75`, `8.50`).
+- **Copertura linguistica IT + DE verificata (`latin` + `latin-ext`):** `à è é ì ò ù È Ì`, `ä ö ü Ä Ö Ü ß`, virgolette `« »`, apostrofo tipografico `’` (anche separatore svizzero `2’811`), trattini `-` `—`, segno meno `−`.
+- **Cifre tabulari (`tabular-nums`):** obbligatorie su orari (`18:30-20:00`), date, quote (`20 CHF`) e tabella punteggi ESV (`10.00`, `9.75`, `8.50`).
 
-### Scala tipografica Web (`@utility type-*`)
+### Scala tipografica Web (`@utility type-*`, in `rem`)
 
 | Utility | Font | Desktop (1440) | Mobile (390) | Weight | Line-height / Tracking | Uso |
 |---|---|---|---|---|---|---|
-| `type-hero` | Newsreader | `clamp(44px, 5vw, 72px)` | `38px` | `400` | `1.04` / `-0.03em` | `h1` Hero (max 3 righe) |
-| `type-display-moment` | Newsreader | `clamp(48px, 7vw, 96px)` | `36px` | `400` | `1.02` / `-0.03em` | Momento tipografico (es. *Via Ciossa, Sigirino*) |
-| `type-h2` | Newsreader | `clamp(32px, 3.4vw, 48px)` | `30px` | `400` | `1.12` / `-0.025em` | Titolo di sezione (`h2`) |
-| `type-h3` | Newsreader | `28px` | `24px` | `400` | `1.2` / `-0.02em` | Sottotitolo / capitolo (`h3`) |
-| `type-lead` | Schibsted Grotesk | `20px` | `18px` | `400` | `1.5` / `-0.01em` | Apertura sezione, titoli card |
-| `type-body` | Schibsted Grotesk | `16px` | `16px` | `400` | `1.62` / `0` | Paragrafi, liste (`max-w-[62ch]`) |
-| `type-small` | Schibsted Grotesk | `14px` | `14px` | `400` | `1.45` / `0` | Label campi form, note secondarie |
-| `type-label` | Schibsted Grotesk | `13px` | `13px` | `500` | `1.3` / `0` | Etichette sezione, date, metadati |
+| `type-hero` | Newsreader | `clamp(2.375rem, 0.5rem + 4.44vw, 4.5rem)` (`72px`) | `38px` | `400` | `1.04` / `-0.03em` | `h1` Hero (max 3 righe) |
+| `type-display-moment` | Newsreader | `clamp(2.25rem, 0.5rem + 6vw, 6rem)` (`96px`) | `36px` | `400` | `1.02` / `-0.03em` | Momento tipografico (es. *Via Ciossa, Sigirino*) |
+| `type-h2` | Newsreader | `clamp(1.875rem, 1rem + 2.22vw, 3rem)` (`48px`) | `30px` | `400` | `1.12` / `-0.025em` | Titolo di sezione (`h2`) |
+| `type-h3` | Newsreader | `clamp(1.5rem, 1.35rem + 0.45vw, 1.75rem)` (`28px`) | `24px` | `400` | `1.2` / `-0.02em` | Sottotitolo / capitolo (`h3`) |
+| `type-stat` | Newsreader | `clamp(1.75rem, 1.45rem + 0.8vw, 2.375rem)` (`38px`) | `28px` | `400` | `1.08` / `-0.025em` | Cifre chiave (`tabular-nums`, sempre `≤ type-h2`) |
+| `type-lead` | Schibsted Grotesk | `clamp(1.125rem, 1.04rem + 0.3vw, 1.3125rem)` (`21px`) | `18px` | `400` | `1.5` / `-0.01em` | Apertura sezione, testi introduttivi (`max-w-[62ch]`) |
+| `type-body` | Schibsted Grotesk | `clamp(1rem, 0.94rem + 0.2vw, 1.125rem)` (`18px`) | `16px` | `400` | `1.62` / `0` | Paragrafi, liste, descrizioni card (`max-w-[62ch]`, `#302b25`) |
+| `type-small` | Schibsted Grotesk | `0.9375rem` (`15px`) | `15px` | `400` | `1.48` / `0` | Note secondarie, crediti, riga legale |
+| `type-label` | Schibsted Grotesk | `0.875rem` (`14px`) | `14px` | `500` | `1.35` / `0` | Etichette sezione, date, badge, metadati |
 
 ### Regole ferree sulla tipografia
 - **Mai titoli display in grassetto (`600`/`700`/`800`):** i titoli in `Newsreader` vivono di dimensione e tracking negativo a peso `400`.
-- **Mai testo sotto i `13px`** (neanche note legali o footer) e **mai testo di lettura (paragrafi, liste, descrizioni card) sotto i `16px`** o in grigio chiaro.
+- **Sempre in `rem`:** tutte le utility tipografiche rispettano le preferenze di dimensione del browser.
+- **Mai testo sotto i `14px`** (neanche note legali, badge o footer) e **mai testo di lettura (paragrafi, liste, descrizioni card, lead) sotto i `16px`** o in grigio chiaro (`--muted-foreground` solo per `type-label`, date e metadati; tutto il testo di lettura in `--foreground` a contrasto `≥ 10:1`).
 - **Sentence case ovunque:** niente etichette `UPPERCASE` con `letter-spacing` largo (es. `La lotta svizzera`, non `LA LOTTA SVIZZERA`).
 - **Niente parole rosse o corsive ripetute in ogni titolo:** il corsivo si usa solo per citazioni, termini tecnici stranieri (*Schwinghosen*, *Kranz*, *Zweig*) e attribuzioni; il colore dentro un titolo al massimo una volta per pagina, o preferibilmente mai.
 
@@ -77,7 +79,7 @@ Due sole famiglie variable font open-source (**SIL OFL 1.1**), self-hosted via `
 
 ## 4. Griglia, geometria e componenti Web (shadcn/ui Base UI)
 
-- **Container unico (`.wrap`):** `max-w-[1280px]` centrato, padding laterale `80px` (desktop), `48px` (tablet `640–1023`), `24px` (mobile `< 640`). Header, ogni sezione e Footer condividono esattamente gli stessi bordi sinistro e destro.
+- **Container unico (`.wrap`):** `max-w-[1280px]` centrato, padding laterale `80px` (desktop), `48px` (tablet `640-1023`), `24px` (mobile `< 640`). Header, ogni sezione e Footer condividono esattamente gli stessi bordi sinistro e destro.
 - **Griglia:** 12 colonne con `gap-6` (`24px`) su desktop e `gap-3` (`12px`) su mobile.
 - **Spaziature:** scala fissa `4, 8, 12, 16, 24, 32, 48, 64, 96, 128` (`gap-*` e `p-*`; mai `space-y-*`).
 - **Radius (scala unica):**
@@ -118,13 +120,13 @@ Due sole famiglie variable font open-source (**SIL OFL 1.1**), self-hosted via `
 Quando si progettano **volantini A5/A4, manifesti A3, locandine eventi, post Instagram (4:5 o 1:1) o presentazioni ATLS**, applicare esattamente lo stesso sistema:
 
 ### Regole di composizione (stampa & social)
-1. **Proporzione cromatica:** fondo carta `#f6f1e6` (almeno 65–75% dell'area), un blocco informativo o piede in sabbia `#e9dfcd` (15–20%), **un solo accento/fascia** in rosso ATLS `#92382f` (≤ 15%, con testo `#ffffff`).
+1. **Proporzione cromatica:** fondo carta `#f6f1e6` (almeno 65-75% dell'area), un blocco informativo o piede in sabbia `#e9dfcd` (15-20%), **un solo accento/fascia** in rosso ATLS `#92382f` (≤ 15%, con testo `#ffffff`).
 2. **Gerarchia in 4 elementi (mai di più):**
    - **Fotografia reale protagonista** (grande, nitida, angoli netti `0px`, zero testo sovrapposto).
-   - **Titolo principale in `Newsreader` Regular (`400`)**, tracking leggermente stretto, in `#302b25`, sentence case (max 2–3 righe).
-   - **Dati pratici chiari in `Schibsted Grotesk` (`400`/`500`, `tabular-nums`)**: cosa, quando, dove (es. *Ogni giovedì · 18:30–20:00 · CMFG Arena, Via Ciossa 5, Sigirino · Gratuito dagli 8 anni*).
+   - **Titolo principale in `Newsreader` Regular (`400`)**, tracking leggermente stretto, in `#302b25`, sentence case (max 2-3 righe).
+   - **Dati pratici chiari in `Schibsted Grotesk` (`400`/`500`, `tabular-nums`)**: cosa, quando, dove (es. *Ogni giovedì · 18:30-20:00 · CMFG Arena, Via Ciossa 5, Sigirino · Gratuito dagli 8 anni*).
    - **Piede ordinato con filetto `1px` `#d7cbbb`:** logo ATLS a colori originali, URL `lottasvizzera.ch`, email `info@lottasvizzera.ch`, eventuale QR code scuro `#302b25` su `#f6f1e6` e loghi sponsor a colori originali su fondo chiaro.
-3. **Margini generosi:** margine esterno uniforme (min `12 mm` su A5, `18 mm` su A4, `25 mm` su A3; `64–80 px` su post social `1080×1350`). Niente elementi schiacciati sui bordi.
+3. **Margini generosi:** margine esterno uniforme (min `12 mm` su A5, `18 mm` su A4, `25 mm` su A3; `64-80 px` su post social `1080×1350`). Niente elementi schiacciati sui bordi.
 4. **Bilinguismo (quando serve IT + DE):** separare nettamente i blocchi (es. colonna sinistra IT, colonna destra DE con filetto `1px` `#d7cbbb`, oppure fronte IT / retro DE su volantino A5) mantenendo stessa gerarchia e termini ufficiali di [GLOSSARY.md](./GLOSSARY.md) (*ATLS* / *TKSV*, *Lotta svizzera* / *Schwingen*, *Cerchio di segatura* / *Sägemehlring*).
 
 ### Prompt base pronto all'uso (per generare volantini, locandine o post)
@@ -167,4 +169,4 @@ IDENTITÀ VISIVA OBBLIGATORIA (ATLS Design System):
 | Loghi ATLS e sponsor nei colori originali | Ricolorare loghi partner in grigio/monocromatico o usare `mix-blend-mode` |
 | Un solo bottone primario rosso per schermata/volantino | Più stili di bottone, pill arrotondati, ombre pesanti o caroselli automatici |
 | Monogramma tipografico pulito (`CL`, `DB`) se manca una foto | Scrivere *"Foto in arrivo"* o mostrare box vuoti incompleti |
-| Testi di lettura `≥ 16px` su web e righe `≤ 62` caratteri | Paragrafi grigi da `13–14px` o blocchi di testo larghi tutta la pagina |
+| Testi di lettura `≥ 16px` su web e righe `≤ 62` caratteri | Paragrafi grigi da `13-14px` o blocchi di testo larghi tutta la pagina |

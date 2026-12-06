@@ -271,8 +271,8 @@ export const techniquesContent = {
     {
       id: "combinazione",
       title: {
-        it: "Combinazione Kurz–Übersprung",
-        de: "Kombination Kurz–Übersprung",
+        it: "Combinazione Kurz-Übersprung",
+        de: "Kombination Kurz-Übersprung",
       },
       lead: {
         it: "Quando la prima tecnica viene bloccata, il movimento può continuare in una seconda presa.",
@@ -286,7 +286,7 @@ export const techniquesContent = {
             de: "Finte nach links, um den Gegner aufzurichten.",
           },
           image: "/images/schwingen/p03-combinazione-1.webp",
-          imageAlt: { it: "Combinazione Kurz–Übersprung, fase 1", de: "Kombination Kurz–Übersprung, Schritt 1" },
+          imageAlt: { it: "Combinazione Kurz-Übersprung, fase 1", de: "Kombination Kurz-Übersprung, Schritt 1" },
         },
         {
           step: 2,
@@ -295,7 +295,7 @@ export const techniquesContent = {
             de: "Kurz-Angriff; der Gegner reagiert mit der Knieabwehr.",
           },
           image: "/images/schwingen/p03-combinazione-2.webp",
-          imageAlt: { it: "Combinazione Kurz–Übersprung, fase 2", de: "Kombination Kurz–Übersprung, Schritt 2" },
+          imageAlt: { it: "Combinazione Kurz-Übersprung, fase 2", de: "Kombination Kurz-Übersprung, Schritt 2" },
         },
         {
           step: 3,
@@ -304,7 +304,7 @@ export const techniquesContent = {
             de: "Den Gegner dynamisch absetzen, die linke Hand lösen, den Oberkörper eindrehen und den rechten Fuss hinter seinen stellen.",
           },
           image: "/images/schwingen/p03-combinazione-3.webp",
-          imageAlt: { it: "Combinazione Kurz–Übersprung, fase 3", de: "Kombination Kurz–Übersprung, Schritt 3" },
+          imageAlt: { it: "Combinazione Kurz-Übersprung, fase 3", de: "Kombination Kurz-Übersprung, Schritt 3" },
         },
         {
           step: 4,
@@ -313,7 +313,7 @@ export const techniquesContent = {
             de: "Arm kontrollieren, Kopf drehen und nach links abwerfen.",
           },
           image: "/images/schwingen/p03-combinazione-4.webp",
-          imageAlt: { it: "Combinazione Kurz–Übersprung, fase 4", de: "Kombination Kurz–Übersprung, Schritt 4" },
+          imageAlt: { it: "Combinazione Kurz-Übersprung, fase 4", de: "Kombination Kurz-Übersprung, Schritt 4" },
         },
       ],
     },

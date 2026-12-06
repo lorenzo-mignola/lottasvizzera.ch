@@ -32,7 +32,7 @@ export function LanguageSwitcher({ locale, ariaLabel }: LanguageSwitcherProps) {
             variant="outline"
             size="sm"
             aria-label={ariaLabel}
-            className="gap-1.5 px-2.5 text-foreground"
+            className="gap-1.5 px-3 text-[0.9375rem] text-foreground"
           />
         )}
       >

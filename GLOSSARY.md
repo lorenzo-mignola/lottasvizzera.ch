@@ -9,7 +9,7 @@ L'Associazione Ticinese di Lotta Svizzera, fondata il 13 agosto 2012, che promuo
 _Avoid_: Club Ticino, associazione di lotta
 
 **TKSV**:
-*Tessiner Kantonaler Schwingerverband*, la denominazione ufficiale in tedesco dell'**ATLS**.
+*Tessiner Kantonal-Schwingerverband*, la denominazione ufficiale in tedesco dell'**ATLS**.
 _Avoid_: Tessiner Schwingerclub
 
 **ESV**:
@@ -53,7 +53,7 @@ La sede permanente dedicata alla lotta svizzera alla CMFG Arena di Sigirino (Via
 _Avoid_: Dojo, sala ginnastica, campo di Sigirino
 
 **Allenamento**:
-La sessione settimanale gratuita presso la **Palestra ATLS** (giovedì 18:30–20:00) aperta a **Giovani lottatori** e **Lottatori attivi**, con materiale fornito dall'associazione.
+La sessione settimanale gratuita presso la **Palestra ATLS** (giovedì 18:30-20:00) aperta a **Giovani lottatori** e **Lottatori attivi**, con materiale fornito dall'associazione.
 _Avoid_: Corso, lezione
 
 **Evento dimostrativo**:
@@ -65,7 +65,7 @@ L'attrezzatura mobile dell'**ATLS** impiegata negli **Eventi dimostrativi** per 
 _Avoid_: Materasso, ring gonfiabile
 
 **Guida alla lotta svizzera**:
-La sezione editoriale in sei capitoli (Origini, Regole, Prese, Federazione, Feste, Valori) che presenta la storia, la tecnica, le competizioni e i valori della lotta svizzera (*Schwingen*) in italiano e tedesco.
+La sezione editoriale dedicata ai sei temi fondamentali (Origini, Regole, Prese, Federazione, Feste, Valori) che presenta la storia, la tecnica, le competizioni e i valori della lotta svizzera (*Schwingen*) in italiano e tedesco.
 _Avoid_: Cultura, Percorso culturale, Blog, Enciclopedia, Wiki
 
 ## Partner e documenti
@@ -79,7 +79,7 @@ Un'impresa del territorio (come Bulloni Costruzioni Sagl o Podolí di Angelo Lin
 _Avoid_: Sponsor secondario, piccolo sponsor
 
 **Archivio documenti**:
-La raccolta ufficiale per anno (dal 2016 in poi) e sezione "Altri" di verbali, rapporti, programmi e formulari dell'**ATLS**, attualmente ospitata su Google Drive.
+La raccolta ufficiale per anno (dal 2016 in poi) e sezione "Altri" di verbali, rapporti, programmi e formulari dell'**ATLS**, consultabile direttamente sul sito (senza esporre il fornitore tecnico nell'interfaccia pubblica).
 _Avoid_: Download, cartella file
 
 ## Terminologia della lotta svizzera

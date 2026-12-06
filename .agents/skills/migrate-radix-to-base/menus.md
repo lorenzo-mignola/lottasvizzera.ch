@@ -24,11 +24,11 @@ Cross-cutting rules (apply to every part below):
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `defaultOpen` | `boolean` / – | `defaultOpen` (`boolean`, `false`) | Same. |
-| `open` | `boolean` / – | `open` (`boolean`) | Same. |
-| `onOpenChange` | `(open: boolean) => void` / – | `onOpenChange` | Signature changed: `(open: boolean, eventDetails: Menu.Root.ChangeEventDetails) => void`. `eventDetails.reason` is one of `'trigger-hover' \| 'trigger-focus' \| 'trigger-press' \| 'outside-press' \| 'focus-out' \| 'list-navigation' \| 'escape-key' \| 'item-press' \| 'close-press' \| 'sibling-open' \| 'cancel-open' \| 'imperative-action' \| 'none'`; `eventDetails.cancel()` blocks the state change. |
+| `defaultOpen` | `boolean` / - | `defaultOpen` (`boolean`, `false`) | Same. |
+| `open` | `boolean` / - | `open` (`boolean`) | Same. |
+| `onOpenChange` | `(open: boolean) => void` / - | `onOpenChange` | Signature changed: `(open: boolean, eventDetails: Menu.Root.ChangeEventDetails) => void`. `eventDetails.reason` is one of `'trigger-hover' \| 'trigger-focus' \| 'trigger-press' \| 'outside-press' \| 'focus-out' \| 'list-navigation' \| 'escape-key' \| 'item-press' \| 'close-press' \| 'sibling-open' \| 'cancel-open' \| 'imperative-action' \| 'none'`; `eventDetails.cancel()` blocks the state change. |
 | `modal` | `boolean` / `true` | `modal` (`boolean`, `true`) | Same. |
-| `dir` | `"ltr" \| "rtl"` / – | – | Dropped. Use `DirectionProvider`. |
+| `dir` | `"ltr" \| "rtl"` / - | - | Dropped. Use `DirectionProvider`. |
 
 ## Trigger → Menu.Trigger
 
@@ -40,7 +40,7 @@ Cross-cutting rules (apply to every part below):
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `forceMount` | `boolean` / – | `keepMounted` (`boolean`, `false`) | Renamed; keeps portal in DOM while hidden. |
+| `forceMount` | `boolean` / - | `keepMounted` (`boolean`, `false`) | Renamed; keeps portal in DOM while hidden. |
 | `container` | `HTMLElement` / `document.body` | `container` (`HTMLElement \| ShadowRoot \| React.RefObject<HTMLElement \| ShadowRoot \| null> \| null`) | Same, wider type (accepts refs and ShadowRoot). |
 
 ## Content → Menu.Portal > Menu.Positioner > Menu.Popup
@@ -49,12 +49,12 @@ Cross-cutting rules (apply to every part below):
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` on `Popup` | See cross-cutting rules. |
 | `loop` | `boolean` / `false` | `loopFocus` on **Root** (`boolean`, `true`) | Moved + renamed. Default flips: Base UI loops by default. |
-| `onCloseAutoFocus` | `(event: Event) => void` / – | `finalFocus` on **Popup** | Signature changed: `boolean \| React.RefObject<HTMLElement \| null> \| ((closeType: InteractionType) => boolean \| void \| HTMLElement \| null)` where `InteractionType = 'mouse' \| 'touch' \| 'pen' \| 'keyboard'`. Return `false` to replicate `event.preventDefault()`; return an element to redirect focus. |
-| `onEscapeKeyDown` | `(event: KeyboardEvent) => void` / – | – | Dropped → `onOpenChange` with `reason === 'escape-key'`. |
-| `onPointerDownOutside` | `(event: PointerDownOutsideEvent) => void` / – | – | Dropped → `onOpenChange` with `reason === 'outside-press'`. |
-| `onFocusOutside` | `(event: FocusOutsideEvent) => void` / – | – | Dropped → `onOpenChange` with `reason === 'focus-out'`. |
-| `onInteractOutside` | `(event: PointerDownOutsideEvent \| FocusOutsideEvent) => void` / – | – | Dropped → `onOpenChange` with `reason === 'outside-press' \|\| 'focus-out'`. |
-| `forceMount` | `boolean` / – | `keepMounted` on **Portal** | Moved; animate with `data-starting-style`/`data-ending-style`. |
+| `onCloseAutoFocus` | `(event: Event) => void` / - | `finalFocus` on **Popup** | Signature changed: `boolean \| React.RefObject<HTMLElement \| null> \| ((closeType: InteractionType) => boolean \| void \| HTMLElement \| null)` where `InteractionType = 'mouse' \| 'touch' \| 'pen' \| 'keyboard'`. Return `false` to replicate `event.preventDefault()`; return an element to redirect focus. |
+| `onEscapeKeyDown` | `(event: KeyboardEvent) => void` / - | - | Dropped → `onOpenChange` with `reason === 'escape-key'`. |
+| `onPointerDownOutside` | `(event: PointerDownOutsideEvent) => void` / - | - | Dropped → `onOpenChange` with `reason === 'outside-press'`. |
+| `onFocusOutside` | `(event: FocusOutsideEvent) => void` / - | - | Dropped → `onOpenChange` with `reason === 'focus-out'`. |
+| `onInteractOutside` | `(event: PointerDownOutsideEvent \| FocusOutsideEvent) => void` / - | - | Dropped → `onOpenChange` with `reason === 'outside-press' \|\| 'focus-out'`. |
+| `forceMount` | `boolean` / - | `keepMounted` on **Portal** | Moved; animate with `data-starting-style`/`data-ending-style`. |
 | `side` | `"top" \| "right" \| "bottom" \| "left"` / `"bottom"` | `side` on **Positioner** (`Side`, `'bottom'`) | Moved. Base adds logical values: `Side = 'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'`. |
 | `sideOffset` | `number` / `0` | `sideOffset` on **Positioner** (`number \| OffsetFunction`, `0`) | Moved; also accepts `(data: { side, align, anchor: {width,height}, positioner: {width,height} }) => number`. |
 | `align` | `"start" \| "center" \| "end"` / `"center"` | `align` on **Positioner** (`Align`, `'center'`) | Moved, same values/default. |
@@ -63,25 +63,25 @@ Cross-cutting rules (apply to every part below):
 | `collisionBoundary` | `Element \| null \| Array<Element \| null>` / `[]` | `collisionBoundary` on **Positioner** (`Boundary`, `'clipping-ancestors'`) | Default changes: Radix `[]` means viewport/clipping ancestors; Base default `'clipping-ancestors'` is equivalent. Also accepts an element or rect. |
 | `collisionPadding` | `number \| Padding` / `0` | `collisionPadding` on **Positioner** (`Padding`, `5`) | Same shape; default changes 0 → 5. |
 | `arrowPadding` | `number` / `0` | `arrowPadding` on **Positioner** (`number`, `5`) | Same; default changes 0 → 5. |
-| `sticky` | `"partial" \| "always"` / `"partial"` | – (see note) | Different concept. Radix `sticky` controls align-axis sticking; closest Base knob is `collisionAvoidance.align` (`'shift'` ≈ partial). Base UI's own `sticky` (`boolean`, `false`) instead keeps the popup in the viewport after the anchor scrolls away, which has no Radix equivalent. |
-| `hideWhenDetached` | `boolean` / `false` | – | Dropped as behavior prop. Base always exposes `data-anchor-hidden` on Positioner/Popup; hide via CSS: `[data-anchor-hidden] { visibility: hidden }`. |
+| `sticky` | `"partial" \| "always"` / `"partial"` | - (see note) | Different concept. Radix `sticky` controls align-axis sticking; closest Base knob is `collisionAvoidance.align` (`'shift'` ≈ partial). Base UI's own `sticky` (`boolean`, `false`) instead keeps the popup in the viewport after the anchor scrolls away, which has no Radix equivalent. |
+| `hideWhenDetached` | `boolean` / `false` | - | Dropped as behavior prop. Base always exposes `data-anchor-hidden` on Positioner/Popup; hide via CSS: `[data-anchor-hidden] { visibility: hidden }`. |
 
 ## Arrow → Menu.Arrow
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` | Base Arrow renders a `<div>` you fill with an SVG (Radix renders the svg itself). Place inside `Popup`. |
-| `width` | `number` / `10` | – | Dropped; size the child SVG/element with CSS. |
-| `height` | `number` / `5` | – | Dropped; size with CSS. |
+| `width` | `number` / `10` | - | Dropped; size the child SVG/element with CSS. |
+| `height` | `number` / `5` | - | Dropped; size with CSS. |
 
 ## Item → Menu.Item
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` | For links use `Menu.LinkItem` (renders `<a>`) instead of `render`. |
-| `disabled` | `boolean` / – | `disabled` (`boolean`, `false`) | Same. |
-| `onSelect` | `(event: Event) => void` / – | `onClick` (`(event: BaseUIEvent<React.MouseEvent<HTMLDivElement>>) => void`) | Renamed + signature changed. `event.preventDefault()` in `onSelect` (keep open) → `closeOnClick={false}` (`boolean`, default `true` on Item). |
-| `textValue` | `string` / – | `label` (`string`) | Renamed. |
+| `disabled` | `boolean` / - | `disabled` (`boolean`, `false`) | Same. |
+| `onSelect` | `(event: Event) => void` / - | `onClick` (`(event: BaseUIEvent<React.MouseEvent<HTMLDivElement>>) => void`) | Renamed + signature changed. `event.preventDefault()` in `onSelect` (keep open) → `closeOnClick={false}` (`boolean`, default `true` on Item). |
+| `textValue` | `string` / - | `label` (`string`) | Renamed. |
 
 ## Group → Menu.Group
 
@@ -99,37 +99,37 @@ Cross-cutting rules (apply to every part below):
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `asChild` | `boolean` / `false` | `render` | – |
-| `checked` | `boolean \| 'indeterminate'` / – | `checked` (`boolean`) | `'indeterminate'` dropped. Base adds `defaultChecked` (`boolean`, `false`) for uncontrolled use. |
-| `onCheckedChange` | `(checked: boolean) => void` / – | `onCheckedChange` | Signature changed: `(checked: boolean, eventDetails: Menu.CheckboxItem.ChangeEventDetails) => void`. |
-| `disabled` | `boolean` / – | `disabled` (`boolean`, `false`) | Same. |
-| `onSelect` | `(event: Event) => void` / – | `onClick` + `closeOnClick` | Behavior default flips: Radix closes on select (unless prevented); Base `closeOnClick` defaults to `false` on CheckboxItem. Set `closeOnClick` explicitly to preserve Radix behavior. |
-| `textValue` | `string` / – | `label` | Renamed. |
+| `asChild` | `boolean` / `false` | `render` | - |
+| `checked` | `boolean \| 'indeterminate'` / - | `checked` (`boolean`) | `'indeterminate'` dropped. Base adds `defaultChecked` (`boolean`, `false`) for uncontrolled use. |
+| `onCheckedChange` | `(checked: boolean) => void` / - | `onCheckedChange` | Signature changed: `(checked: boolean, eventDetails: Menu.CheckboxItem.ChangeEventDetails) => void`. |
+| `disabled` | `boolean` / - | `disabled` (`boolean`, `false`) | Same. |
+| `onSelect` | `(event: Event) => void` / - | `onClick` + `closeOnClick` | Behavior default flips: Radix closes on select (unless prevented); Base `closeOnClick` defaults to `false` on CheckboxItem. Set `closeOnClick` explicitly to preserve Radix behavior. |
+| `textValue` | `string` / - | `label` | Renamed. |
 
 ## RadioGroup → Menu.RadioGroup
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `asChild` | `boolean` / `false` | `render` | – |
-| `value` | `string` / – | `value` (`any`) | Type widens to `any`. Base adds `defaultValue` (`any`) and `disabled` (`boolean`, `false`). |
-| `onValueChange` | `(value: string) => void` / – | `onValueChange` | Signature changed: `(value: any, eventDetails: Menu.RadioGroup.ChangeEventDetails) => void`. |
+| `asChild` | `boolean` / `false` | `render` | - |
+| `value` | `string` / - | `value` (`any`) | Type widens to `any`. Base adds `defaultValue` (`any`) and `disabled` (`boolean`, `false`). |
+| `onValueChange` | `(value: string) => void` / - | `onValueChange` | Signature changed: `(value: any, eventDetails: Menu.RadioGroup.ChangeEventDetails) => void`. |
 
 ## RadioItem → Menu.RadioItem
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `asChild` | `boolean` / `false` | `render` | – |
-| `value`* | `string` / – | `value`* (`any`) | Same (required); type widens. |
-| `disabled` | `boolean` / – | `disabled` (`boolean`, `false`) | Same. |
-| `onSelect` | `(event: Event) => void` / – | `onClick` + `closeOnClick` | `closeOnClick` defaults to `false` on RadioItem (Radix closed by default). |
-| `textValue` | `string` / – | `label` | Renamed. |
+| `asChild` | `boolean` / `false` | `render` | - |
+| `value`* | `string` / - | `value`* (`any`) | Same (required); type widens. |
+| `disabled` | `boolean` / - | `disabled` (`boolean`, `false`) | Same. |
+| `onSelect` | `(event: Event) => void` / - | `onClick` + `closeOnClick` | `closeOnClick` defaults to `false` on RadioItem (Radix closed by default). |
+| `textValue` | `string` / - | `label` | Renamed. |
 
 ## ItemIndicator → Menu.CheckboxItemIndicator / Menu.RadioItemIndicator
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` | Part splits: use the indicator matching the parent item type. Renders `<span>`. |
-| `forceMount` | `boolean` / – | `keepMounted` (`boolean`, `false`) | Renamed. |
+| `forceMount` | `boolean` / - | `keepMounted` (`boolean`, `false`) | Renamed. |
 
 ## Separator → Menu.Separator
 
@@ -141,17 +141,17 @@ Cross-cutting rules (apply to every part below):
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `defaultOpen` | `boolean` / – | `defaultOpen` (`boolean`, `false`) | Same. |
-| `open` | `boolean` / – | `open` (`boolean`) | Same. |
-| `onOpenChange` | `(open: boolean) => void` / – | `onOpenChange` | Signature changed: `(open: boolean, eventDetails: Menu.SubmenuRoot.ChangeEventDetails) => void` (same reason union as Root). |
+| `defaultOpen` | `boolean` / - | `defaultOpen` (`boolean`, `false`) | Same. |
+| `open` | `boolean` / - | `open` (`boolean`) | Same. |
+| `onOpenChange` | `(open: boolean) => void` / - | `onOpenChange` | Signature changed: `(open: boolean, eventDetails: Menu.SubmenuRoot.ChangeEventDetails) => void` (same reason union as Root). |
 
 ## SubTrigger → Menu.SubmenuTrigger
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` | Renders `<div>`; `nativeButton` defaults `false` here. |
-| `disabled` | `boolean` / – | `disabled` (`boolean`, `false`) | Same. |
-| `textValue` | `string` / – | `label` | Renamed. Base adds `openOnHover` / `delay` (`100`) / `closeDelay` (`0`) and `onClick`. |
+| `disabled` | `boolean` / - | `disabled` (`boolean`, `false`) | Same. |
+| `textValue` | `string` / - | `label` | Renamed. Base adds `openOnHover` / `delay` (`100`) / `closeDelay` (`0`) and `onClick`. |
 
 ## SubContent → Menu.Portal > Menu.Positioner > Menu.Popup (inside SubmenuRoot)
 
@@ -174,7 +174,7 @@ Same prop fates as **Content** above; Radix-specific defaults to be aware of: `a
 | --- | --- |
 | Trigger `[data-state="open" \| "closed"]` | `data-popup-open` (presence) + `data-pressed` |
 | Content `[data-state="open" \| "closed"]` | `data-open` / `data-closed` on Positioner and Popup |
-| – | `data-starting-style` / `data-ending-style` (CSS transition hooks, replace animating on `data-state`) |
+| - | `data-starting-style` / `data-ending-style` (CSS transition hooks, replace animating on `data-state`) |
 | Content `[data-side="left" \| "right" \| "bottom" \| "top"]` | `data-side` (`'top' \| 'bottom' \| 'left' \| 'right' \| 'inline-end' \| 'inline-start'`) on Positioner/Popup/Arrow |
 | Content `[data-align="start" \| "end" \| "center"]` | `data-align` (same values) on Positioner/Popup/Arrow |
 | Content/Item `[data-orientation]` | Dropped on menu parts |
@@ -183,7 +183,7 @@ Same prop fates as **Content** above; Radix-specific defaults to be aware of: `a
 | Checkbox/RadioItem `[data-state="checked" \| "unchecked" \| "indeterminate"]` | `data-checked` / `data-unchecked` presence attrs; no indeterminate |
 | ItemIndicator `[data-state]` | `data-checked` / `data-unchecked` + `data-starting-style` / `data-ending-style` on the split indicators |
 | SubTrigger `[data-state="open" \| "closed"]` | `data-popup-open` on SubmenuTrigger |
-| – | Popup `data-instant` (`'click' \| 'dismiss' \| 'group' \| 'trigger-change'`), Positioner `data-anchor-hidden` |
+| - | Popup `data-instant` (`'click' \| 'dismiss' \| 'group' \| 'trigger-change'`), Positioner `data-anchor-hidden` |
 
 ## CSS variable mapping (per menu flavor: `dropdown-menu` / `context-menu` / `menubar`)
 
@@ -207,17 +207,17 @@ Base UI ContextMenu shares the Menu part set: `Root, Trigger, Portal, Backdrop, 
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `dir` | `"ltr" \| "rtl"` / – | – | Dropped; `DirectionProvider`. |
-| `open` | `boolean` / – | `open` (`boolean`) | Same. Base also adds `defaultOpen` (`false`), which Radix ContextMenu lacked. |
-| `onOpenChange` | `(open: boolean) => void` / – | `onOpenChange` | Signature changed: `(open: boolean, eventDetails: ContextMenu.Root.ChangeEventDetails) => void` (same reason union as Menu). |
-| `modal` | `boolean` / `true` | – | **Dropped.** Base UI ContextMenu.Root has no `modal` prop (behavior is fixed). If you relied on `modal={false}`, there is no direct equivalent. |
+| `dir` | `"ltr" \| "rtl"` / - | - | Dropped; `DirectionProvider`. |
+| `open` | `boolean` / - | `open` (`boolean`) | Same. Base also adds `defaultOpen` (`false`), which Radix ContextMenu lacked. |
+| `onOpenChange` | `(open: boolean) => void` / - | `onOpenChange` | Signature changed: `(open: boolean, eventDetails: ContextMenu.Root.ChangeEventDetails) => void` (same reason union as Menu). |
+| `modal` | `boolean` / `true` | - | **Dropped.** Base UI ContextMenu.Root has no `modal` prop (behavior is fixed). If you relied on `modal={false}`, there is no direct equivalent. |
 
 ## Trigger → ContextMenu.Trigger
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` | Base Trigger renders a `<div>` (also handles long-press on touch). |
-| `disabled` | `boolean` / `false` | – | **Dropped.** ContextMenu.Trigger has only `className`/`style`/`render`. Workaround: conditionally render content outside the Trigger, or intercept `onContextMenu` with `preventDefault` + `stopPropagation` on a child. |
+| `disabled` | `boolean` / `false` | - | **Dropped.** ContextMenu.Trigger has only `className`/`style`/`render`. Workaround: conditionally render content outside the Trigger, or intercept `onContextMenu` with `preventDefault` + `stopPropagation` on a child. |
 
 ## Portal → ContextMenu.Portal
 
@@ -232,7 +232,7 @@ Radix-specific deltas:
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `alignOffset` | `number` / `0` | `alignOffset` on Positioner (`number \| OffsetFunction`, `0`) | Radix ContextMenu.Content has no `side`/`sideOffset`/`align` props (anchored to pointer). Base Positioner still accepts `side`/`align`/`sideOffset` but anchors to the pointer position by default; usually leave them off. |
-| (no `arrowPadding` on Content) | – | `arrowPadding` (`5`) on Positioner | Available in Base if you add an Arrow. |
+| (no `arrowPadding` on Content) | - | `arrowPadding` (`5`) on Positioner | Available in Base if you add an Arrow. |
 
 ## Arrow / Item / Group / Label / CheckboxItem / RadioGroup / RadioItem / ItemIndicator / Separator / Sub / SubTrigger / SubContent
 
@@ -253,10 +253,10 @@ Base UI's menubar module exports a single `<Menubar>` container. Every menu insi
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` | Same pattern. |
-| `defaultValue` | `string` / – | – | **Dropped.** Base Menubar has no controlled/uncontrolled active-menu value. To pre-open a menu, use `defaultOpen` on that `Menu.Root`. |
-| `value` | `string` / – | – | **Dropped.** Control individual `Menu.Root` `open` props instead. |
-| `onValueChange` | `(value: string) => void` / – | – | **Dropped.** Listen via each `Menu.Root` `onOpenChange`. |
-| `dir` | `"ltr" \| "rtl"` / – | – | Dropped; `DirectionProvider`. |
+| `defaultValue` | `string` / - | - | **Dropped.** Base Menubar has no controlled/uncontrolled active-menu value. To pre-open a menu, use `defaultOpen` on that `Menu.Root`. |
+| `value` | `string` / - | - | **Dropped.** Control individual `Menu.Root` `open` props instead. |
+| `onValueChange` | `(value: string) => void` / - | - | **Dropped.** Listen via each `Menu.Root` `onOpenChange`. |
+| `dir` | `"ltr" \| "rtl"` / - | - | Dropped; `DirectionProvider`. |
 | `loop` | `boolean` / `false` | `loopFocus` (`boolean`, `true`) | Renamed; default flips to `true`. |
 
 Base UI only on `Menubar`: `modal` (`boolean`, `true`), `disabled` (`boolean`, `false`), `orientation` (`'horizontal' \| 'vertical'`, `'horizontal'`).
@@ -265,8 +265,8 @@ Base UI only on `Menubar`: `modal` (`boolean`, `true`), `disabled` (`boolean`, `
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `asChild` | `boolean` / `false` | – | Menu.Root renders no element; drop it. |
-| `value` | `string` / – | – | Dropped with the Menubar value system (see Root). |
+| `asChild` | `boolean` / `false` | - | Menu.Root renders no element; drop it. |
+| `value` | `string` / - | - | Dropped with the Menubar value system (see Root). |
 
 Note: `Menu.Root` inside a Menubar accepts all Menu.Root props (`open`, `defaultOpen`, `onOpenChange(open, eventDetails)`, `modal`, `loopFocus`, `orientation`, `disabled`, ...). Hover-switching between menubar menus is built in.
 
@@ -301,12 +301,12 @@ Base UI parts: `Root, List, Item, Trigger, Icon, Content, Portal, Backdrop, Posi
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `defaultValue` | `string` / – | `defaultValue` (`Value \| null`, `null`) | Type widens (`Value = any`); `null` = closed. |
-| `value` | `string` / – | `value` (`Value \| null`, `null`) | Same; non-nullish = open. |
-| `onValueChange` | `(value: string) => void` / – | `onValueChange` | Signature changed: `(value: Value \| null, eventDetails: NavigationMenu.Root.ChangeEventDetails) => void`; reasons: `'trigger-press' \| 'trigger-hover' \| 'outside-press' \| 'list-navigation' \| 'focus-out' \| 'escape-key' \| 'link-press' \| 'none'`. |
+| `defaultValue` | `string` / - | `defaultValue` (`Value \| null`, `null`) | Type widens (`Value = any`); `null` = closed. |
+| `value` | `string` / - | `value` (`Value \| null`, `null`) | Same; non-nullish = open. |
+| `onValueChange` | `(value: string) => void` / - | `onValueChange` | Signature changed: `(value: Value \| null, eventDetails: NavigationMenu.Root.ChangeEventDetails) => void`; reasons: `'trigger-press' \| 'trigger-hover' \| 'outside-press' \| 'list-navigation' \| 'focus-out' \| 'escape-key' \| 'link-press' \| 'none'`. |
 | `delayDuration` | `number` / `200` | `delay` (`number`, `50`) | Renamed; default 200 → 50. |
-| `skipDelayDuration` | `number` / `300` | – | **Dropped.** No skip-delay window; Base instead has `closeDelay` (`number`, `50`). |
-| `dir` | `"ltr" \| "rtl"` / – | – | Dropped; `DirectionProvider`. |
+| `skipDelayDuration` | `number` / `300` | - | **Dropped.** No skip-delay window; Base instead has `closeDelay` (`number`, `50`). |
+| `dir` | `"ltr" \| "rtl"` / - | - | Dropped; `DirectionProvider`. |
 | `orientation` | `"horizontal" \| "vertical"` / `"horizontal"` | `orientation` (same values/default) | Same. |
 
 Base UI only on Root: `closeDelay` (`50`), `actionsRef` (`{ unmount() }`), `onOpenChangeComplete(open)`. Root renders a `<nav>` element (Radix Root also rendered `<nav>`; Base renders `<div>` when nested).
@@ -328,7 +328,7 @@ Base UI only on Root: `closeDelay` (`50`), `actionsRef` (`{ unmount() }`), `onOp
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` | Base Item renders `<li>`. |
-| `value` | `string` / – | `value` (`any`) | Same; auto-generated if omitted. |
+| `value` | `string` / - | `value` (`any`) | Same; auto-generated if omitted. |
 
 ## Trigger → NavigationMenu.Trigger
 
@@ -340,12 +340,12 @@ Base UI only on Root: `closeDelay` (`50`), `actionsRef` (`{ unmount() }`), `onOp
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
-| `asChild` | `boolean` / `false` | `render` | – |
-| `onEscapeKeyDown` | `(event: KeyboardEvent) => void` / – | – | Dropped → Root `onValueChange` with `reason === 'escape-key'` + `eventDetails.cancel()`. |
-| `onPointerDownOutside` | `(event: PointerDownOutsideEvent) => void` / – | – | Dropped → `reason === 'outside-press'`. |
-| `onFocusOutside` | `(event: FocusOutsideEvent) => void` / – | – | Dropped → `reason === 'focus-out'`. |
-| `onInteractOutside` | `(event: PointerDownOutsideEvent \| FocusOutsideEvent) => void` / – | – | Dropped → `'outside-press' \| 'focus-out'`. |
-| `forceMount` | `boolean` / – | `keepMounted` (`boolean`, `false`) | Renamed, stays on Content (keeps content in DOM while closed, e.g. for SEO/SSR). |
+| `asChild` | `boolean` / `false` | `render` | - |
+| `onEscapeKeyDown` | `(event: KeyboardEvent) => void` / - | - | Dropped → Root `onValueChange` with `reason === 'escape-key'` + `eventDetails.cancel()`. |
+| `onPointerDownOutside` | `(event: PointerDownOutsideEvent) => void` / - | - | Dropped → `reason === 'outside-press'`. |
+| `onFocusOutside` | `(event: FocusOutsideEvent) => void` / - | - | Dropped → `reason === 'focus-out'`. |
+| `onInteractOutside` | `(event: PointerDownOutsideEvent \| FocusOutsideEvent) => void` / - | - | Dropped → `'outside-press' \| 'focus-out'`. |
+| `forceMount` | `boolean` / - | `keepMounted` (`boolean`, `false`) | Renamed, stays on Content (keeps content in DOM while closed, e.g. for SEO/SSR). |
 
 ## Link → NavigationMenu.Link
 
@@ -353,22 +353,22 @@ Base UI only on Root: `closeDelay` (`50`), `actionsRef` (`{ unmount() }`), `onOp
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` | For framework links: `render={<NextLink href=... />}`. |
 | `active` | `boolean` / `false` | `active` (`boolean`, `false`) | Same (sets `aria-current` + `data-active`). |
-| `onSelect` | `(event: Event) => void` / – | – | Dropped. Use `onClick` (plain DOM prop) and `closeOnClick` (`boolean`, `false`) — note Radix closed the menu on link select by default, Base does not; set `closeOnClick` for parity. |
+| `onSelect` | `(event: Event) => void` / - | - | Dropped. Use `onClick` (plain DOM prop) and `closeOnClick` (`boolean`, `false`) — note Radix closed the menu on link select by default, Base does not; set `closeOnClick` for parity. |
 
 ## Indicator → NavigationMenu.Icon (per wrapper ground truth)
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` | Different role: Radix Indicator tracked the active trigger below the List; Base `Icon` is a chevron inside the Trigger (`data-popup-open` when its menu is open). For a popup-anchored pointer, Base's `Arrow` (inside `Popup`, with `data-side`/`data-align`/`data-uncentered`) is the closest visual analogue. There is no Base part that tracks the active trigger along the list. |
-| `forceMount` | `boolean` / – | – | Dropped (Icon is always rendered). |
-| `[data-state="visible" \| "hidden"]`, `[data-orientation]` | – | – | Dropped; Icon exposes only `data-popup-open`. |
+| `forceMount` | `boolean` / - | - | Dropped (Icon is always rendered). |
+| `[data-state="visible" \| "hidden"]`, `[data-orientation]` | - | - | Dropped; Icon exposes only `data-popup-open`. |
 
 ## Viewport → NavigationMenu.Portal > Positioner > Popup > Viewport
 
 | Radix prop | Type / default | Base UI equivalent | Migration note |
 | --- | --- | --- | --- |
 | `asChild` | `boolean` / `false` | `render` on each new part | One Radix part becomes four: `Portal` (props: `container`, `keepMounted`), `Positioner` (full anchored-positioning prop set identical to Menu.Positioner: `side`/`sideOffset`/`align`/`alignOffset` (`number \| OffsetFunction`), `anchor`, `collisionAvoidance`, `collisionBoundary` `'clipping-ancestors'`, `collisionPadding` `5`, `arrowPadding` `5`, `sticky` boolean, `positionMethod`, `disableAnchorTracking`), `Popup` (renders `<nav>`), `Viewport` (clips/animates the active `Content`). |
-| `forceMount` | `boolean` / – | `keepMounted` on **Portal** | Renamed + moved. |
+| `forceMount` | `boolean` / - | `keepMounted` on **Portal** | Renamed + moved. |
 
 ## Base UI only props worth knowing (NavigationMenu)
 
@@ -390,7 +390,7 @@ Base UI only on Root: `closeDelay` (`50`), `actionsRef` (`{ unmount() }`), `onOp
 | Link `[data-active]` | `data-active` (same). |
 | Indicator `[data-state="visible" \| "hidden"]` | No equivalent (see Indicator row). Arrow exposes `data-open`/`data-closed`/`data-uncentered`/`data-side`/`data-align`. |
 | Viewport `[data-state]`, `[data-orientation]` | `data-open`/`data-closed` + `data-starting-style`/`data-ending-style` on Popup/Positioner; Viewport itself exposes none. |
-| – | Positioner: `data-anchor-hidden`, `data-instant`; Popup: `data-side`, `data-align`. |
+| - | Positioner: `data-anchor-hidden`, `data-instant`; Popup: `data-side`, `data-align`. |
 
 ## CSS variable mapping (navigation-menu)
 
@@ -398,7 +398,7 @@ Base UI only on Root: `closeDelay` (`50`), `actionsRef` (`{ unmount() }`), `onOp
 | --- | --- |
 | `--radix-navigation-menu-viewport-width` (on Viewport) | `--popup-width` (`number`, on **Popup**) — fixed width of the popup; animate `width: var(--popup-width)`. |
 | `--radix-navigation-menu-viewport-height` (on Viewport) | `--popup-height` (`number`, on **Popup**). |
-| – | Positioner also exposes `--anchor-width`, `--anchor-height`, `--available-width`, `--available-height`, `--positioner-width`, `--positioner-height`, `--transform-origin`. |
+| - | Positioner also exposes `--anchor-width`, `--anchor-height`, `--available-width`, `--available-height`, `--positioner-width`, `--positioner-height`, `--transform-origin`. |
 
 ---
 

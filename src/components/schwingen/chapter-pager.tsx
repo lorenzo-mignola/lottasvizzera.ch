@@ -35,8 +35,8 @@ export function ChapterPager({ locale, current, labels }: ChapterPagerProps) {
                   href={chapterPath(locale, prev.key)}
                   className="m-card-link group flex h-full flex-col justify-between gap-2 border border-border bg-card p-6"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <ArrowLeft className="size-4" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 type-label text-muted-foreground">
+                    <ArrowLeft className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true" />
                     <span>{labels.previous}</span>
                   </span>
                   <span className="font-serif text-xl text-foreground group-hover:text-primary">
@@ -49,8 +49,8 @@ export function ChapterPager({ locale, current, labels }: ChapterPagerProps) {
                   href={routePath(locale, "schwingen")}
                   className="m-card-link group flex h-full flex-col justify-between gap-2 border border-border bg-card p-6"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <ArrowLeft className="size-4" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-1.5 type-label text-muted-foreground">
+                    <ArrowLeft className="size-4 transition-transform duration-150 group-hover:-translate-x-0.5" aria-hidden="true" />
                     <span>{labels.backToOverview}</span>
                   </span>
                   <span className="font-serif text-xl text-foreground group-hover:text-primary">
@@ -69,9 +69,9 @@ export function ChapterPager({ locale, current, labels }: ChapterPagerProps) {
                   href={chapterPath(locale, next.key)}
                   className="m-card-link group flex h-full flex-col justify-between gap-2 border border-border bg-card p-6 sm:items-end sm:text-right"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5 type-label text-muted-foreground">
                     <span>{labels.next}</span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <ArrowRight className="m-arrow size-4" aria-hidden="true" />
                   </span>
                   <span className="font-serif text-xl text-foreground group-hover:text-primary">
                     {next.title[locale]}
@@ -83,13 +83,13 @@ export function ChapterPager({ locale, current, labels }: ChapterPagerProps) {
                   href={routePath(locale, "training")}
                   className="m-card-link group flex h-full flex-col justify-between gap-2 border border-border bg-card p-6 sm:items-end sm:text-right"
                 >
-                  <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5 type-label text-muted-foreground">
                     <span>
                       {locale === "it"
                         ? "Prova dal vivo"
                         : "Live ausprobieren"}
                     </span>
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <ArrowRight className="m-arrow size-4" aria-hidden="true" />
                   </span>
                   <span className="font-serif text-xl text-foreground group-hover:text-primary">
                     {locale === "it"

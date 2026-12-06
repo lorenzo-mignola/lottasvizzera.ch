@@ -7,14 +7,15 @@ export interface TimelineRow {
   paragraphs: string[];
   image?: string;
   imageAlt?: string;
-  isLogo?: boolean;
 }
 
 interface TimelineListProps {
   items: TimelineRow[];
+  headingAs?: "h2" | "h3";
 }
 
-export function TimelineList({ items }: TimelineListProps) {
+export function TimelineList({ items, headingAs = "h2" }: TimelineListProps) {
+  const Heading = headingAs;
   return (
     <ol className="divide-y divide-border border-t border-b border-border">
       {items.map(item => (
@@ -35,9 +36,9 @@ export function TimelineList({ items }: TimelineListProps) {
                 : "space-y-3 lg:col-span-10"
             }
           >
-            <h3 className="type-h3 text-foreground">{item.title}</h3>
+            <Heading className="type-h3 text-foreground">{item.title}</Heading>
             {item.paragraphs.map(paragraph => (
-              <p key={paragraph} className="type-body max-w-2xl text-foreground/90">
+              <p key={paragraph} className="type-body max-w-[62ch] text-foreground/90">
                 {paragraph}
               </p>
             ))}
@@ -45,29 +46,15 @@ export function TimelineList({ items }: TimelineListProps) {
 
           {item.image && (
             <div className="lg:col-span-4">
-              {item.isLogo
-                ? (
-                    <div className="flex aspect-[3/2] w-full items-center justify-center border border-border bg-card p-8">
-                      <Image
-                        src={item.image}
-                        alt={item.imageAlt || item.title}
-                        width={160}
-                        height={160}
-                        className="max-h-36 w-auto object-contain"
-                      />
-                    </div>
-                  )
-                : (
-                    <div className="relative aspect-[3/2] w-full overflow-hidden bg-secondary">
-                      <Image
-                        src={item.image}
-                        alt={item.imageAlt || item.title}
-                        fill
-                        sizes="(min-width: 1024px) 30vw, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  )}
+              <div className="relative aspect-[3/2] w-full overflow-hidden bg-secondary">
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt || item.title}
+                  fill
+                  sizes="(min-width: 1024px) 30vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           )}
         </li>

@@ -21,6 +21,7 @@ interface AssociationMenuProps {
     overview: string;
     history: string;
     partners: string;
+    membership: string;
   };
 }
 
@@ -29,18 +30,22 @@ export function AssociationMenu({ locale, label, items }: AssociationMenuProps) 
   const associationHref = routePath(locale, "association");
   const historyHref = routePath(locale, "history");
   const partnersHref = routePath(locale, "partners");
+  const membershipHref = routePath(locale, "membership");
 
   const isActive
     = pathname === associationHref
       || pathname === historyHref
-      || pathname === partnersHref;
+      || pathname === partnersHref
+      || pathname === membershipHref;
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(
-          "inline-flex min-h-11 items-center gap-1 px-2.5 text-sm font-medium transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary",
-          isActive ? "text-primary" : "text-foreground",
+          "relative inline-flex min-h-11 items-center gap-1 whitespace-nowrap px-2 text-[0.9375rem] font-medium transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary xl:px-2.5",
+          isActive
+            ? "text-primary after:absolute after:inset-x-2 after:bottom-1.5 after:h-[2px] after:bg-primary xl:after:inset-x-2.5"
+            : "text-foreground",
         )}
       >
         <span>{label}</span>
@@ -56,6 +61,9 @@ export function AssociationMenu({ locale, label, items }: AssociationMenuProps) 
           </DropdownMenuItem>
           <DropdownMenuItem render={<Link href={partnersHref} />}>
             {items.partners}
+          </DropdownMenuItem>
+          <DropdownMenuItem render={<Link href={membershipHref} />}>
+            {items.membership}
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

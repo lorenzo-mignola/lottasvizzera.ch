@@ -65,7 +65,7 @@ export default function DesignSystemPage() {
         <header className="flex flex-col gap-4 border-b border-border pb-10">
           <p className="type-label text-primary">ATLS / TKSV · Design System (solo dev)</p>
           <h1 className="type-hero">Editoriale svizzero, un solo sistema.</h1>
-          <p className="type-lead max-w-[62ch] text-muted-foreground">
+          <p className="type-lead max-w-[62ch] text-foreground/90">
             Anteprima dei token di DESIGN.md, della scala tipografica Newsreader + Schibsted Grotesk e dei 17 primitivi shadcn/ui su Base UI.
           </p>
         </header>
@@ -108,7 +108,11 @@ export default function DesignSystemPage() {
               <p className="type-h3">Il cerchio di segatura e gli Schwinghosen</p>
             </div>
             <div>
-              <p className="type-label text-muted-foreground">type-body · Schibsted Grotesk 16px (max 62ch)</p>
+              <p className="type-label text-muted-foreground">type-stat · Newsreader 400 · tabular-nums (28–38px)</p>
+              <p className="type-stat text-primary">2012 · 60 m² · 287</p>
+            </div>
+            <div>
+              <p className="type-label text-muted-foreground">type-body · Schibsted Grotesk 16–18px (max 62ch)</p>
               <p className="type-body max-w-[62ch]">
                 Allenamenti gratuiti ogni giovedì dalle 18:30 alle 20:00 presso la CMFG Arena di Sigirino.
                 Cifre tabulari:
@@ -130,7 +134,7 @@ export default function DesignSystemPage() {
               <ArrowRightIcon data-icon="inline-end" className="m-arrow" />
             </Button>
             <Button variant="outline">Vieni a provare</Button>
-            <Button variant="secondary">Apri su Google Drive</Button>
+            <Button variant="secondary">Apri in una nuova scheda</Button>
             <Button variant="link">Leggi la storia</Button>
             <Button disabled>
               <Spinner data-icon="inline-start" />
@@ -139,7 +143,7 @@ export default function DesignSystemPage() {
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <Badge variant="default">ATLS</Badge>
-            <Badge variant="secondary">Capitolo 1</Badge>
+            <Badge variant="secondary">La lotta svizzera</Badge>
             <Badge variant="outline">IT / DE</Badge>
             <Avatar>
               <AvatarFallback>CL</AvatarFallback>
@@ -166,7 +170,7 @@ export default function DesignSystemPage() {
         <section className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           <Card className="m-card-link">
             <CardHeader>
-              <p className="type-label text-primary">Capitolo 2</p>
+              <p className="type-label text-primary">Guida alla lotta svizzera</p>
               <CardTitle>Le regole e i punteggi</CardTitle>
               <CardDescription>
                 Due lottatori, robusti pantaloni di lino e un cerchio di segatura: ogni dettaglio rende il confronto tecnico e sicuro.
@@ -177,7 +181,7 @@ export default function DesignSystemPage() {
             </CardContent>
             <CardFooter>
               <Button variant="link">
-                Apri capitolo
+                Approfondisci
                 <ArrowRightIcon data-icon="inline-end" className="m-arrow" />
               </Button>
             </CardFooter>
@@ -227,9 +231,9 @@ export default function DesignSystemPage() {
 
         <Alert>
           <InfoIcon />
-          <AlertTitle>Servizi esterni su consenso</AlertTitle>
+          <AlertTitle>Nota informativa</AlertTitle>
           <AlertDescription>
-            Google Maps e Google Drive vengono caricati solo dopo il tuo consenso esplicito.
+            I documenti ufficiali e la mappa della palestra sono consultabili direttamente nelle rispettive pagine.
           </AlertDescription>
         </Alert>
       </div>

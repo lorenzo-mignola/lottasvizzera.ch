@@ -6,12 +6,14 @@ import { InnerHero } from "@/components/editorial/page-hero";
 import { PartnerGrid } from "@/components/editorial/partner-grid";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { clubInfo } from "@/content/club";
 import { committeeMembers } from "@/content/committee";
 import { partners as partnersData } from "@/content/partners";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -24,22 +26,13 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.partnersTitle,
     description: dict.meta.partnersDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "partners"),
-      routePath("de", "partners"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.partnersTitle,
-      description: dict.meta.partnersDescription,
-    },
-  };
+    itPath: routePath("it", "partners"),
+    dePath: routePath("de", "partners"),
+  });
 }
 
 export default async function PartnersPage({
@@ -56,8 +49,20 @@ export default async function PartnersPage({
   const { partners } = dict;
   const boris = committeeMembers.find(m => m.id === "boris");
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: dict.nav.partners,
+      path: routePath(lang, "partners"),
+    },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
       <InnerHero
         label={partners.label}
         title={partners.title}
@@ -74,17 +79,19 @@ export default async function PartnersPage({
         />
       </SectionShell>
 
-      <SectionShell surface="sand">
+      <SectionShell surface="brand">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="space-y-6 lg:col-span-7">
             <SectionHeader
               label={partners.becomePartnerLabel}
               title={partners.becomePartnerHeading}
               lead={partners.becomePartnerBody}
+              inverted
             />
             <div>
               <Button
                 nativeButton={false}
+                className="bg-card text-foreground hover:bg-secondary"
                 render={(
                   <a
                     href={clubInfo.partnerDossierPdfUrl}
@@ -101,7 +108,7 @@ export default async function PartnersPage({
 
           {boris && (
             <div className="space-y-3 lg:col-span-5">
-              <p className="type-label text-muted-foreground">
+              <p className="type-label text-primary-foreground/80">
                 {partners.contactLabel}
               </p>
               <CommitteeMemberCard

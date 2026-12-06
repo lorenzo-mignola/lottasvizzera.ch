@@ -3,39 +3,39 @@ import type { SiteDictionary } from "./types";
 export const deDictionary: SiteDictionary = {
   meta: {
     siteTitle: "TKSV",
-    homeTitle: "TKSV · Schwingen im Tessin",
+    homeTitle: "Schwingen im Tessin · TKSV — Training, Anlässe & Verein",
     homeDescription:
-      "Entdecke das Schwingen im Tessin: Regeln, Schwünge und Werte unseres Nationalsports, kostenloses Training in Sigirino, Anlässe und der Tessiner Kantonal-Schwingerverband.",
-    schwingenTitle: "Schwingen in sechs Kapiteln · TKSV",
+      "Entdecke das Schwingen im Tessin: illustrierter Leitfaden zu Regeln und Schwüngen, kostenloses Training jeden Donnerstag in Sigirino, Anlässe und der TKSV.",
+    schwingenTitle: "Was ist Schwingen? Regeln, Griffe, Feste & Werte · TKSV",
     schwingenDescription:
-      "Ursprung, Regeln, Schwünge, Verbandsstruktur, Schwingfeste und Werte: der vollständige Leitfaden zum Schwingen.",
-    trainingTitle: "Training in Sigirino · TKSV",
+      "Ursprung, Regeln, 48 Schwünge, ESV/ISV-Verbandsstruktur, Schwingfeste und Werte: der vollständige illustrierte Leitfaden zum Schweizer Nationalsport.",
+    trainingTitle: "Schwingtraining in Sigirino (Tessin) · Kostenlos · TKSV",
     trainingDescription:
-      "Kostenloses Schwingtraining jeden Donnerstag von 18:30 bis 20:00 Uhr in der CMFG Arena Sigirino ab 8 Jahren, Material wird gestellt.",
-    eventsTitle: "Anlässe und aufblasbare Schwingmatte · TKSV",
+      "Kostenloses Schwingtraining jeden Donnerstag (18:30-20:00) in der TKSV-Schwinghalle in der CMFG Arena Sigirino. Ab 8 Jahren, Schwinghosen werden gestellt.",
+    eventsTitle: "Schwingvorführungen & Schwingmatte im Tessin · TKSV",
     eventsDescription:
-      "Schwingvorführungen und Schnupperangebote mit unserer aufblasbaren Schwingmatte für Schulen, Dorffeste und Messen im Tessin.",
-    associationTitle: "Verein und Vorstand · TKSV",
+      "Live-Vorführungen und Schnupperschwingen mit unserer 7-Meter-Schwingmatte für Schulen, Dorffeste, Messen und Sporttage im Kanton Tessin.",
+    associationTitle: "Verein und Vorstand · Tessiner Kantonal-Schwingerverband",
     associationDescription:
-      "Über uns, Mannschaft, Vorstand, Ehrenmitglieder sowie ISV- und ESV-Zugehörigkeit des Tessiner Kantonal-Schwingerverbands.",
-    historyTitle: "Unsere Geschichte im Tessin · TKSV",
+      "Über uns, Mannschaft, Vorstand, Ehrenmitglieder sowie ISV- und ESV-Zugehörigkeit des 2012 gegründeten Tessiner Kantonal-Schwingerverbands (TKSV).",
+    historyTitle: "Geschichte des Schwingens im Tessin (1895-2026) · TKSV",
     historyDescription:
-      "Von 1895 bis zur Schwinghalle in Sigirino 2026: acht Etappen des Schwingens im Kanton Tessin.",
-    partnersTitle: "Partner und Sponsoren · TKSV",
+      "Von den ersten Klubs der Gotthardbahn-Arbeiter über die Kantonalschwingfeste in Cadenazzo und Biasca bis zur Schwinghalle in Sigirino 2026.",
+    partnersTitle: "Partner und Sponsoren im Tessiner Schwingsport · TKSV",
     partnersDescription:
-      "Hauptsponsoren, unterstützende Unternehmen und Partnerschaftsmöglichkeiten beim TKSV.",
-    documentsTitle: "Dokumentenarchiv · TKSV",
+      "Hauptsponsor, unterstützende Unternehmen und Partner-Dossier zur Förderung des Nachwuchses und des Schwingens im Kanton Tessin.",
+    documentsTitle: "Dokumentenarchiv (2016-2026) · TKSV",
     documentsDescription:
-      "Offizielle Dokumente, Jahresberichte und Programme des TKSV seit 2016.",
-    membershipTitle: "Mitglied werden · TKSV",
+      "Protokolle, Jahresberichte, Programme und offizielle Formulare des Tessiner Kantonal-Schwingerverbands seit 2016.",
+    membershipTitle: "Mitglied werden beim TKSV · Schwingen im Tessin fördern",
     membershipDescription:
-      "Unterstütze das Schwingen im Tessin als Passivmitglied ab 20 CHF oder als Gönner ab 50 CHF pro Jahr.",
-    contactsTitle: "Kontakt · TKSV",
+      "Unterstütze das Schwingen und das kostenlose Training im Tessin als Passivmitglied ab 20 CHF oder als Gönner ab 50 CHF pro Jahr.",
+    contactsTitle: "Kontakt TKSV · Training, Mitgliedschaft & Anlässe",
     contactsDescription:
-      "Schreibe dem TKSV oder kontaktiere direkt unsere Ansprechpersonen für Training, Mitgliedschaft, Anlässe und Partner.",
+      "Schreibe dem TKSV oder kontaktiere direkt unsere Ansprechpersonen für ein Schnuppertraining in Sigirino, Mitgliedschaft, Anlässe und Partner.",
     privacyTitle: "Datenschutz · TKSV",
     privacyDescription:
-      "Informationen zur Verarbeitung von Formulardaten und zur Einwilligung für Google Maps und Google Drive.",
+      "Informationen zur Verarbeitung von Formulardaten beim TKSV und zu eingebetteten Inhalten auf lottasvizzera.ch.",
   },
   nav: {
     skipToContent: "Zum Inhalt springen",
@@ -44,6 +44,7 @@ export const deDictionary: SiteDictionary = {
     menuButton: "Menü",
     menuTitle: "Navigationsmenü",
     languageLabel: "Sprache",
+    home: "Startseite",
     schwingen: "Schwingen",
     training: "Training",
     events: "Anlässe",
@@ -53,6 +54,7 @@ export const deDictionary: SiteDictionary = {
     partners: "Partner",
     documents: "Dokumente",
     contacts: "Kontakt",
+    tryCta: "Probetraining",
     joinCta: "Mitglied werden",
   },
   footer: {
@@ -61,7 +63,7 @@ export const deDictionary: SiteDictionary = {
     closingBody:
       "Du musst nicht selbst schwingen, um Teil des TKSV zu sein: Ab 20 CHF pro Jahr unterstützt du den Nachwuchs und die Verbreitung unseres Sports im Tessin.",
     closingCta: "Mitglied werden",
-    closingSecondary: "E-Mail schreiben",
+    closingSecondary: "Kontakt aufnehmen",
     exploreHeading: "Sport entdecken",
     associationHeading: "Verein",
     federationsHeading: "Verbände",
@@ -73,10 +75,10 @@ export const deDictionary: SiteDictionary = {
   },
   home: {
     heroLabel: "Tessiner Kantonal-Schwingerverband",
-    heroTitle: "Schwingen – auch im Tessin.",
+    heroTitle: "Schwingen - auch im Tessin.",
     heroLead:
       "Sägemehl unter den Füssen, Technik in jedem Griff und Respekt in jedem Handschlag. Entdecke den Schweizer Nationalsport und probiere ihn selbst aus.",
-    heroFact: "Kostenloses Training jeden Donnerstag, 18:30–20:00 in der CMFG Arena Sigirino.",
+    heroFact: "Kostenloses Training jeden Donnerstag, 18:30-20:00 in der CMFG Arena Sigirino.",
     heroPrimaryCta: "Schwingen entdecken",
     heroSecondaryCta: "Zum Probetraining",
     heroImageAlt: "Zwei Schwinger im Zweikampf im Sägemehlring an einem Schwingfest",
@@ -98,14 +100,14 @@ export const deDictionary: SiteDictionary = {
         body: "Nach dem Gang wischt der Sieger dem Unterlegenen das Sägemehl vom Rücken. Die Rivalität endet mit dem Resultat.",
       },
     ],
-    sportCta: "Alle sechs Kapitel entdecken",
+    sportCta: "Regeln, Griffe und Feste entdecken",
     trainingLabel: "Im Tessin ausprobieren",
     trainingTitle: "Der erste Schritt führt ins Sägemehl.",
     trainingLead:
-      "Wir trainieren in unserer eigenen Schwinghalle in der CMFG Arena Sigirino. Schritt für Schritt lernst du die Griffe – die Ausrüstung stellt der Verband.",
+      "Wir trainieren in unserer eigenen Schwinghalle in der CMFG Arena Sigirino. Schritt für Schritt lernst du die Griffe - die Ausrüstung stellt der Verband.",
     trainingFacts: [
-      { label: "Wann", value: "Jeden Donnerstag, 18:30–20:00" },
-      { label: "Für wen", value: "Jungschwinger (8–15 Jahre) und Aktive (16+)" },
+      { label: "Wann", value: "Jeden Donnerstag, 18:30-20:00" },
+      { label: "Für wen", value: "Jungschwinger (8-15 Jahre) und Aktive (16+)" },
       { label: "Teilnahme", value: "Kostenlos, Material vom TKSV gestellt" },
       { label: "Wo", value: "CMFG Arena, Via Ciossa 5, Sigirino" },
     ],
@@ -130,18 +132,29 @@ export const deDictionary: SiteDictionary = {
     clubHistoryLink: "Unsere Geschichte lesen",
     clubPartnersHeading: "Unterstützt von regionalen Unternehmen",
     clubPartnersLink: "Alle Partner und Kooperationen",
+    bannerLabel: "TKSV-Schwinghalle · CMFG Arena, Sigirino",
+    bannerTitle: "Das Sägemehl ist bereit. Komm diesen Donnerstag schnuppern.",
+    bannerBody:
+      "Keine Vorkenntnisse nötig, keine Gewichtsklassen - und die Schwinghosen stellen wir. Jungschwinger ab 8 Jahren und Aktive ab 16 Jahren trainieren kostenlos.",
+    bannerCta: "Infos zum Schnuppertraining",
+    bannerSecondaryCta: "Per E-Mail schreiben",
   },
   schwingen: {
     coverLabel: "Leitfaden Schwingen",
     coverTitle: "Im Sägemehlring, mitten in einer Tradition.",
     coverLead:
-      "Sechs illustrierte Kapitel über das Schwingen: von den alpinen Ursprüngen über Regeln und Hauptschwünge bis zu den Schwingfesten und Werten.",
+      "Von den alpinen Ursprüngen über Regeln und Hauptschwünge bis zu den Schwingfesten und Werten: alles, was den Schweizer Nationalsport ausmacht.",
     ticinoLink: "Und im Tessin? Entdecke die Geschichte des TKSV",
-    chaptersNavLabel: "Die sechs Kapitel",
-    openChapter: "Kapitel lesen",
-    previousChapter: "Vorheriges Kapitel",
-    nextChapter: "Nächstes Kapitel",
-    backToOverview: "Alle sechs Kapitel",
+    chaptersNavLabel: "Schwingen entdecken",
+    openChapter: "Mehr erfahren",
+    previousChapter: "Zurück",
+    nextChapter: "Weiter zu",
+    backToOverview: "Übersicht",
+    techniquesHeading: "Sechs Techniken Schritt für Schritt",
+    chapterCtaTitle: "Möchtest du das Gelesene live im Sägemehl ausprobieren?",
+    chapterCtaBody:
+      "Jeden Donnerstag von 18:30 bis 20:00 Uhr in der TKSV-Schwinghalle in Sigirino lernst du die ersten Griffe unter Anleitung unserer Leiter - kostenlos ab 8 Jahren.",
+    chapterCtaAction: "Trainings in Sigirino ansehen",
   },
   training: {
     label: "Training · Sigirino",
@@ -149,18 +162,19 @@ export const deDictionary: SiteDictionary = {
     lead: "In unserer eigenen Schwinghalle in der CMFG Arena Sigirino lernen wir Griffe, trainieren Gleichgewicht, Kraft und Koordination und wachsen gemeinsam im Sägemehlring.",
     scheduleHeading: "Praktische Angaben",
     detailsRows: [
-      { label: "Tag und Zeit", value: "Jeden Donnerstag, 18:30–20:00" },
-      { label: "Jungschwinger", value: "8–15 Jahre" },
+      { label: "Tag und Zeit", value: "Jeden Donnerstag, 18:30-20:00" },
+      { label: "Jungschwinger", value: "8-15 Jahre" },
       { label: "Aktivschwinger", value: "Ab 16 Jahren" },
-      { label: "Anlage", value: "Rund 60 m² Sägemehlplatz, Umkleideräume und Duschen" },
+      { label: "Anlage", value: "Rund 60 m² Sägemehlplatz, Umkleideräume und sanitäre Anlagen" },
       { label: "Material", value: "Schwinghosen und Ausrüstung vom TKSV gestellt" },
+      { label: "Mitbringen", value: "Lange Sporthosen, robustes T-Shirt und saubere Turnschuhe (keine Vorkenntnisse nötig)" },
       { label: "Teilnahme", value: "Kostenlos" },
     ],
     freeNote:
       "Für Schwinger ist das Training kostenlos. Wenn möglich, bitten wir eine verwandte oder befreundete Person, den Verband als Passivmitglied zu unterstützen.",
     emailCta: "Für ein Schnuppertraining schreiben",
     emailSubject: "Ich möchte Schwingen ausprobieren",
-    technicalContactLink: "Technischen Leiter Robin Crotta kontaktieren",
+    technicalContactLink: "Technischen Leiter kontaktieren",
     venueLabel: "Anreise",
     venueHeading: "CMFG Arena",
     venueBody:
@@ -172,6 +186,37 @@ export const deDictionary: SiteDictionary = {
     accessEnlargeLabel: "Zugangsplan vergrössern",
     parkingNote:
       "Ist die Tiefgarage voll, stehen weitere Parkplätze rund um das Gebäude oder gegenüber der Migros VOI zur Verfügung. Die mit VOI markierten Parkplätze dürfen nicht benutzt werden.",
+    faqLabel: "Häufige Fragen",
+    faqHeading: "Alles Wichtige vor deinem ersten Schnuppertraining.",
+    faqLead:
+      "Praktische Antworten für Eltern, Jugendliche und Erwachsene, die den ersten Schritt ins Sägemehl wagen möchten.",
+    faqs: [
+      {
+        question: "Braucht man Vorkenntnisse oder eine bestimmte Statur?",
+        answer:
+          "Nein. Im Schwingen gibt es keine Gewichtsklassen - entscheidend sind Gleichgewicht, Koordination und Technik. Wir beginnen Schritt für Schritt mit Grundlagen, sicherem Fallen und den ersten Griffen.",
+      },
+      {
+        question: "Was muss ich ins erste Training mitbringen?",
+        answer:
+          "Ein robustes T-Shirt (oder leichtes Sweatshirt), bequeme Sporthosen, eine Trinkflasche und Wechselkleidung. Die Schwinghosen aus Zwilch stellt der TKSV kostenlos zur Verfügung.",
+      },
+      {
+        question: "Ist das Training wirklich kostenlos?",
+        answer:
+          "Ja, für Jungschwinger (8-15 Jahre) und Aktive (ab 16 Jahren) ist das Training beim TKSV kostenlos. Wenn möglich, freuen wir uns über eine Passivmitgliedschaft ab 20 CHF pro Jahr durch Familie oder Freunde.",
+      },
+      {
+        question: "Muss ich mich vor dem Schnuppertraining anmelden?",
+        answer:
+          "Eine kurze Nachricht an info@lottasvizzera.ch oder an den Technischen Leiter Robin Crotta (+41 77 419 29 81) hilft uns, dich optimal zu empfangen und passende Schwinghosen bereitzulegen.",
+      },
+      {
+        question: "Wer kann mitmachen? Ist Schwingen für Kinder sicher?",
+        answer:
+          "Willkommen sind Jugendliche von 8 bis 15 Jahren sowie Aktive ab 16 Jahren. Der 60 m² grosse Sägemehlplatz dämpft Stürze zuverlässig, und unsere Leiter sind nach Jugend+Sport- und ESV-Standards ausgebildet.",
+      },
+    ],
   },
   events: {
     label: "Anlässe und Vorführungen",
@@ -200,7 +245,7 @@ export const deDictionary: SiteDictionary = {
     ],
     teamHeading: "Unser Team",
     teamBody:
-      "Jung- und Aktivschwinger trainieren jeden Donnerstag gemeinsam in der Schwinghalle Sigirino – vereint durch Technik, Einsatz und Kameradschaft.",
+      "Jung- und Aktivschwinger trainieren jeden Donnerstag gemeinsam in der Schwinghalle Sigirino - vereint durch Technik, Einsatz und Kameradschaft.",
     committeeLabel: "Die Menschen hinter dem Verband",
     committeeHeading: "Der Vorstand",
     committeeLead:
@@ -232,13 +277,14 @@ export const deDictionary: SiteDictionary = {
   documents: {
     label: "Dokumentenarchiv",
     title: "Das Vereinsleben des TKSV zum Nachlesen.",
-    lead: "Protokolle, Jahresberichte, Programme und Formulare nach Jahren geordnet im offiziellen Google-Drive-Archiv.",
+    lead: "Protokolle, Jahresberichte, Programme und Formulare nach Jahren geordnet im offiziellen Archiv des TKSV.",
     yearPrefix: "Dokumente",
     othersTitle: "Verschiedene Dokumente",
     othersDescription: "Statuten, Formulare und allgemeine Verbandsunterlagen.",
     openArchive: "Jahr öffnen",
-    openInDrive: "In Google Drive öffnen",
-    breadcrumbHome: "Dokumente",
+    breadcrumbHome: "Startseite",
+    breadcrumbSection: "Dokumente",
+    otherYearsHeading: "Ein anderes Jahr ansehen",
   },
   membership: {
     label: "Mitglied werden",
@@ -258,7 +304,7 @@ export const deDictionary: SiteDictionary = {
   contacts: {
     label: "Kontakt",
     title: "Wir sehen uns im Sägemehl.",
-    lead: "Möchtest du ein Probetraining besuchen, uns unterstützen oder einen Anlass organisieren? Schreib uns – wir verbinden dich direkt mit der richtigen Person.",
+    lead: "Möchtest du ein Probetraining besuchen, uns unterstützen oder einen Anlass organisieren? Schreib uns - wir verbinden dich direkt mit der richtigen Person.",
     directEmailLabel: "Allgemeine E-Mail",
     referentsHeading: "Ansprechpersonen nach Thema",
     referents: [
@@ -326,12 +372,13 @@ export const deDictionary: SiteDictionary = {
       city: "Ort *",
       birthDate: "Geburtsdatum (optional)",
       phone: "Telefon (optional)",
+      eventPhone: "Telefon *",
       email: "E-Mail *",
       eventName: "Name oder Art des Anlasses *",
       eventNamePlaceholder: "z. B. Dorffest, Messe, Schulsporttag",
       eventDate: "Datum des Anlasses *",
       eventTime: "Ungefähre Uhrzeit *",
-      eventTimePlaceholder: "z. B. 14:00–17:00",
+      eventTimePlaceholder: "z. B. 14:00-17:00",
       eventLocation: "Ort und Adresse *",
       eventDuration: "Gewünschte Dauer *",
       eventDurationPlaceholder: "z. B. 2 Stunden, halber Tag",
@@ -351,18 +398,10 @@ export const deDictionary: SiteDictionary = {
     },
   },
   embeds: {
-    mapsTitle: "Google Maps — CMFG Arena, Sigirino",
-    mapsDescription:
-      "Die interaktive Karte stammt von Google Maps und wird erst nach deiner ausdrücklichen Zustimmung geladen.",
-    mapsAccept: "Zustimmen und Karte laden",
-    mapsExternal: "Direkt in Google Maps öffnen",
-    driveTitle: "Dokumentenarchiv auf Google Drive",
-    driveDescription:
-      "Die Dateiliste stammt von Google Drive und wird erst nach deiner ausdrücklichen Zustimmung geladen.",
-    driveAccept: "Zustimmen und Dokumente laden",
-    driveExternal: "Direkt in Google Drive öffnen",
-    privacyNotePrefix: "Du kannst deine Auswahl jederzeit ändern unter ",
-    privacyLink: "Datenschutz",
+    mapsExternal: "Route in Google Maps öffnen",
+    mapsLoading: "Karte wird geladen...",
+    documentsExternal: "Dokumentenliste in neuem Tab öffnen",
+    documentsLoading: "Dokumente werden geladen...",
   },
   notFound: {
     title: "Seite nicht gefunden",

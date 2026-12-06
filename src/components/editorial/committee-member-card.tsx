@@ -40,7 +40,7 @@ export function CommitteeMemberCard({
         <h3 className="font-serif text-xl leading-snug text-foreground">
           {member.name}
         </h3>
-        <div className="flex flex-col gap-0.5 pt-1 text-sm">
+        <div className="flex flex-col gap-0.5 pt-1 text-base">
           {member.email
             ? (
                 <a
@@ -61,7 +61,7 @@ export function CommitteeMemberCard({
           {member.phone && (
             <a
               href={`tel:${member.phone.replace(/\s+/g, "")}`}
-              className="text-muted-foreground tabular-nums hover:text-foreground"
+              className="text-foreground/85 tabular-nums hover:text-foreground"
             >
               {member.phone}
             </a>
@@ -92,7 +92,7 @@ export function HonourMemberCard({ member, locale }: HonourMemberCardProps) {
       <div className="space-y-2 sm:col-span-8">
         <p className="type-label text-muted-foreground">{member.since[locale]}</p>
         <h3 className="type-h3 text-foreground">{member.name}</h3>
-        <p className="type-body text-foreground/90">{member.bio[locale]}</p>
+        <p className="type-body max-w-[62ch] text-foreground/90">{member.bio[locale]}</p>
       </div>
     </Card>
   );

@@ -34,7 +34,7 @@ Strategia completa di migrazione asset multimediali, preservazione delle risorse
   - `public/images/history/` (le 7 fotografie storiche usate; esclusa `storia-tappa-4.webp`)
   - `public/images/schwingen/` (le ~60 immagini dei 6 capitoli + `mappa-it.svg` / `mappa-de.svg` + loghi regionali `BKSV/ISV/NOSV/NWSV/SWSV`)
   - `public/documents/` (solo i 2 PDF operativi: `iscrizione-membri.pdf` e `partner-atls.pdf`; non copiare `fonts/`, `rapporto-annuale-2026.pdf`, `programma-2026.pdf`)
-- **Pre-ottimizzazione 1-shot con `sharp`:** ridimensionamento prima del commit (max `1920px` per Hero/feature, max `1400px` per gallerie/prese/storia, WebP q=82), portando il peso nel repo da ~58 MB a ~8–12 MB senza perdita visiva.
+- **Pre-ottimizzazione 1-shot con `sharp`:** ridimensionamento prima del commit (max `1920px` per Hero/feature, max `1400px` per gallerie/prese/storia, WebP q=82), portando il peso nel repo da ~58 MB a ~8-12 MB senza perdita visiva.
 - **Rimozione duplicati superati:** sostituire solo `CMFG_MAP.jpeg` (identico a `come-arrivare.webp`), il vecchio `cetra.png`, il vecchio logo con contorno e scartare il render 3D con manichino (`mat_schema.jpg` / `eventi.webp`).
 - **Contenuti utili del sito attuale integrati nei nuovi dati (`src/content/`):**
   - **Eventi:** misure tecniche reali del tappetone gonfiabile estratte dallo schema (*Diametro esterno 7 m · Area di lotta 5 m · Accesso 2,8 m*) in lista tabulare pulita + menzione di **scuole**, feste e fiere (IT/DE).

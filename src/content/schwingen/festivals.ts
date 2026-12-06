@@ -17,24 +17,24 @@ export const festivalsContent = {
     },
     phases: [
       {
-        title: { it: "Fase iniziale (1°–2° incontro)", de: "Anschwingen (1.–2. Gang)" },
+        title: { it: "Fase iniziale (1°-2° incontro)", de: "Anschwingen (1.-2. Gang)" },
         body: {
           it: "I primi due incontri aprono la gara.",
           de: "Die ersten beiden Gänge eröffnen den Wettkampf.",
         },
       },
       {
-        title: { it: "Fase di selezione (3°–4° incontro)", de: "Ausschwingen (3.–4. Gang)" },
+        title: { it: "Fase di selezione (3°-4° incontro)", de: "Ausschwingen (3.-4. Gang)" },
         body: {
           it: "Il terzo e il quarto incontro determinano l’accesso alla fase conclusiva.",
           de: "Der dritte und vierte Gang entscheiden über den Ausstich.",
         },
       },
       {
-        title: { it: "Fase conclusiva (5°–6° incontro)", de: "Ausstich (5.–6. Gang)" },
+        title: { it: "Fase conclusiva (5°-6° incontro)", de: "Ausstich (5.-6. Gang)" },
         body: {
           it: "Dopo il quarto incontro, chi ha abbastanza punti accede al quinto e al sesto. Generalmente occorre almeno una vittoria con buoni punteggi.",
-          de: "Nach dem vierten Gang erreichen die punktbesten Schwinger den fünften und sechsten Gang.",
+          de: "Nach dem vierten Gang erreichen die punktbesten Schwinger den fünften und sechsten Gang. In der Regel braucht es mindestens einen Sieg mit guten Noten.",
         },
       },
     ],
@@ -58,7 +58,7 @@ export const festivalsContent = {
       {
         title: { it: "Il rametto · Zweig", de: "Der Zweig" },
         body: {
-          it: "Premia i migliori giovani, generalmente il 30–40% dei partecipanti. Il primo rametto è un traguardo speciale nel loro percorso.",
+          it: "Premia i migliori giovani, generalmente il 30-40% dei partecipanti. Il primo rametto è un traguardo speciale nel loro percorso.",
           de: "Auszeichnung für die besten Jungschwinger — in der Regel 30 bis 40 % der Teilnehmenden. Der erste Zweig ist ein besonderer Meilenstein.",
         },
         image: "/images/schwingen/p05-zweig.webp",
@@ -70,7 +70,7 @@ export const festivalsContent = {
       {
         title: { it: "La corona · Kranz", de: "Der Kranz" },
         body: {
-          it: "È la distinzione degli attivi, assegnata a circa il 15–18% dei partecipanti. Chi la conquista diventa un lottatore coronato (Kranzschwinger).",
+          it: "È la distinzione degli attivi, assegnata a circa il 15-18% dei partecipanti. Chi la conquista diventa un lottatore coronato (Kranzschwinger).",
           de: "Die Auszeichnung der Aktiven, vergeben an rund 15 bis 18 % der Teilnehmenden. Wer sie gewinnt, trägt den Titel Kranzschwinger.",
         },
         image: "/images/schwingen/p05-corona.webp",

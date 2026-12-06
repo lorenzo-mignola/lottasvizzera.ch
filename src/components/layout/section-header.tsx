@@ -26,7 +26,7 @@ export function SectionHeader({
         : "type-h3";
 
   return (
-    <div className={cn("max-w-2xl space-y-4", className)}>
+    <div className={cn("max-w-3xl space-y-4", className)}>
       {label && (
         <p
           className={cn(
@@ -48,8 +48,8 @@ export function SectionHeader({
       {lead && (
         <p
           className={cn(
-            "type-lead",
-            inverted ? "text-primary-foreground/90" : "text-muted-foreground",
+            "type-lead max-w-[62ch]",
+            inverted ? "text-primary-foreground/90" : "text-foreground/90",
           )}
         >
           {lead}

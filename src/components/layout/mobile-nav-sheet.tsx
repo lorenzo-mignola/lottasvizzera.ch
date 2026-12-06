@@ -34,9 +34,7 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
 
   const primaryLinks = [
     {
-      label: locale === "it"
-        ? "Home"
-        : "Startseite",
+      label: nav.home,
       href: homeHref,
       exact: true,
     },
@@ -50,14 +48,9 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
       href: routePath(locale, "training"),
       exact: false,
     },
-    {
-      label: nav.events,
-      href: routePath(locale, "events"),
-      exact: false,
-    },
   ];
 
-  const clubLinks = [
+  const associationLinks = [
     {
       label: nav.associationOverview,
       href: routePath(locale, "association"),
@@ -69,6 +62,17 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
     {
       label: nav.partners,
       href: routePath(locale, "partners"),
+    },
+    {
+      label: nav.joinCta,
+      href: routePath(locale, "membership"),
+    },
+  ];
+
+  const secondaryLinks = [
+    {
+      label: nav.events,
+      href: routePath(locale, "events"),
     },
     {
       label: nav.documents,
@@ -106,9 +110,10 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
             <Image
               src="/images/brand/logo.png"
               alt={nav.homeAriaLabel}
-              width={64}
-              height={50}
-              className="h-11 w-auto object-contain"
+              width={495}
+              height={383}
+              unoptimized
+              className="h-13 w-auto object-contain"
             />
           </Link>
         </SheetHeader>
@@ -140,7 +145,29 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
 
           <p className="type-label mb-2 text-muted-foreground">{nav.association}</p>
           <ul className="flex flex-col">
-            {clubLinks.map((item) => {
+            {associationLinks.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "flex min-h-11 items-center text-base font-medium transition-colors hover:text-primary",
+                      active ? "text-primary" : "text-foreground",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <Separator className="my-5" />
+
+          <ul className="flex flex-col">
+            {secondaryLinks.map((item) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <li key={item.href}>
@@ -188,18 +215,33 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
               })}
             </div>
 
-            <Button
-              className="w-full"
-              nativeButton={false}
-              render={(
-                <Link
-                  href={routePath(locale, "membership")}
-                  onClick={() => setOpen(false)}
-                />
-              )}
-            >
-              {nav.joinCta}
-            </Button>
+            <div className="flex flex-col gap-2.5">
+              <Button
+                className="w-full"
+                nativeButton={false}
+                render={(
+                  <Link
+                    href={routePath(locale, "training")}
+                    onClick={() => setOpen(false)}
+                  />
+                )}
+              >
+                {nav.tryCta}
+              </Button>
+              <Button
+                variant="outline"
+                className="w-full"
+                nativeButton={false}
+                render={(
+                  <Link
+                    href={routePath(locale, "membership")}
+                    onClick={() => setOpen(false)}
+                  />
+                )}
+              >
+                {nav.joinCta}
+              </Button>
+            </div>
           </div>
         </nav>
       </SheetContent>

@@ -31,6 +31,7 @@ export interface SiteDictionary {
     menuButton: string;
     menuTitle: string;
     languageLabel: string;
+    home: string;
     schwingen: string;
     training: string;
     events: string;
@@ -40,6 +41,7 @@ export interface SiteDictionary {
     partners: string;
     documents: string;
     contacts: string;
+    tryCta: string;
     joinCta: string;
   };
   footer: {
@@ -88,6 +90,11 @@ export interface SiteDictionary {
     clubHistoryLink: string;
     clubPartnersHeading: string;
     clubPartnersLink: string;
+    bannerLabel: string;
+    bannerTitle: string;
+    bannerBody: string;
+    bannerCta: string;
+    bannerSecondaryCta: string;
   };
   schwingen: {
     coverLabel: string;
@@ -99,6 +106,10 @@ export interface SiteDictionary {
     previousChapter: string;
     nextChapter: string;
     backToOverview: string;
+    techniquesHeading: string;
+    chapterCtaTitle: string;
+    chapterCtaBody: string;
+    chapterCtaAction: string;
   };
   training: {
     label: string;
@@ -118,6 +129,10 @@ export interface SiteDictionary {
     accessBody: string;
     accessEnlargeLabel: string;
     parkingNote: string;
+    faqLabel: string;
+    faqHeading: string;
+    faqLead: string;
+    faqs: Array<{ question: string; answer: string }>;
   };
   events: {
     label: string;
@@ -171,8 +186,9 @@ export interface SiteDictionary {
     othersTitle: string;
     othersDescription: string;
     openArchive: string;
-    openInDrive: string;
     breadcrumbHome: string;
+    breadcrumbSection: string;
+    otherYearsHeading: string;
   };
   membership: {
     label: string;
@@ -230,6 +246,7 @@ export interface SiteDictionary {
       city: string;
       birthDate: string;
       phone: string;
+      eventPhone: string;
       email: string;
       eventName: string;
       eventNamePlaceholder: string;
@@ -254,16 +271,10 @@ export interface SiteDictionary {
     };
   };
   embeds: {
-    mapsTitle: string;
-    mapsDescription: string;
-    mapsAccept: string;
     mapsExternal: string;
-    driveTitle: string;
-    driveDescription: string;
-    driveAccept: string;
-    driveExternal: string;
-    privacyNotePrefix: string;
-    privacyLink: string;
+    mapsLoading: string;
+    documentsExternal: string;
+    documentsLoading: string;
   };
   notFound: {
     title: string;

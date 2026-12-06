@@ -34,6 +34,7 @@ export function PhotoFrame({
     <div
       className={cn(
         "relative w-full overflow-hidden bg-secondary",
+        zoomable && "m-zoom",
         ratioClasses[ratio],
         className,
       )}
@@ -47,7 +48,6 @@ export function PhotoFrame({
         className={cn(
           "object-cover",
           objectPosition,
-          zoomable && "m-zoom",
         )}
       />
     </div>

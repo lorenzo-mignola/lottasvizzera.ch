@@ -4,8 +4,9 @@ import type { Locale } from "@/types/locale";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
-import { ExternalEmbedConsent } from "@/components/embeds/external-embed-consent";
+import { ExternalFrame } from "@/components/embeds/external-frame";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -23,10 +24,11 @@ import {
 } from "@/content/documents";
 import { getDictionary } from "@/content/ui";
 import {
-  buildAlternates,
   documentYearPath,
   routePath,
 } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import { isLocale, locales } from "@/types/locale";
 
 export function generateStaticParams() {
@@ -48,26 +50,22 @@ export async function generateMetadata({
   if (!isLocale(lang) || !isDocumentYear(year)) {
     return {};
   }
-  const dict = getDictionary(lang);
-  const title = `${dict.documents.title} ${year} · ${lang === "it"
-    ? "ATLS"
-    : "TKSV"}`;
-  return {
+  const title
+    = lang === "it"
+      ? `Documenti ${year} · Archivio ufficiale ATLS`
+      : `Dokumente ${year} · Offizielles Archiv TKSV`;
+  const description
+    = lang === "it"
+      ? `Consulta verbali, rapporti, programmi e documenti ufficiali dell'anno ${year} dell'Associazione Ticinese di Lotta Svizzera (ATLS).`
+      : `Protokolle, Berichte, Programme und offizielle Dokumente des Jahres ${year} des Tessiner Kantonal-Schwingerverbands (TKSV).`;
+
+  return buildPageMetadata({
+    locale: lang,
     title,
-    description: dict.meta.documentsDescription,
-    alternates: buildAlternates(
-      lang,
-      documentYearPath("it", year),
-      documentYearPath("de", year),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title,
-      description: dict.meta.documentsDescription,
-    },
-  };
+    description,
+    itPath: documentYearPath("it", year),
+    dePath: documentYearPath("de", year),
+  });
 }
 
 export default async function DocumentsYearPage({
@@ -84,8 +82,25 @@ export default async function DocumentsYearPage({
   const { documents, embeds } = dict;
   const folderId = documentFoldersByYear[year][lang];
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: documents.breadcrumbSection,
+      path: routePath(lang, "documents"),
+    },
+    {
+      name: year,
+      path: documentYearPath(lang, year),
+    },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
+
       <InnerHero
         label={documents.label}
         title={`${documents.yearPrefix} ${year}`}
@@ -104,7 +119,7 @@ export default async function DocumentsYearPage({
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink render={<Link href={routePath(lang, "documents")} />}>
-                  {documents.title}
+                  {documents.breadcrumbSection}
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -114,20 +129,49 @@ export default async function DocumentsYearPage({
             </BreadcrumbList>
           </Breadcrumb>
 
-          <ExternalEmbedConsent
-            locale={lang}
-            provider="drive"
+          <ExternalFrame
             iframeSrc={getDriveEmbedUrl(folderId)}
-            iframeTitle={`${documents.title} ${year}`}
+            iframeTitle={`${documents.yearPrefix} ${year}`}
             externalUrl={getDriveFolderUrl(folderId)}
-            title={embeds.driveTitle}
-            description={embeds.driveDescription}
-            acceptLabel={embeds.driveAccept}
-            externalLabel={embeds.driveExternal}
-            privacyNotePrefix={embeds.privacyNotePrefix}
-            privacyLinkLabel={embeds.privacyLink}
-            heightClass="h-[560px]"
+            externalLabel={embeds.documentsExternal}
+            loadingLabel={embeds.documentsLoading}
+            heightClass="h-[600px]"
           />
+
+          <nav
+            aria-label={documents.otherYearsHeading}
+            className="space-y-3 border-t border-border pt-8"
+          >
+            <p className="type-label text-muted-foreground">
+              {documents.otherYearsHeading}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {documentYears.map((y) => {
+                const active = y === year;
+                return (
+                  <Link
+                    key={y}
+                    href={documentYearPath(lang, y)}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "inline-flex min-h-11 items-center border px-4 text-[0.9375rem] font-medium tabular-nums transition-colors",
+                      active
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-card text-foreground hover:border-foreground hover:text-primary",
+                    )}
+                  >
+                    {y}
+                  </Link>
+                );
+              })}
+              <Link
+                href={routePath(lang, "documentsOthers")}
+                className="inline-flex min-h-11 items-center border border-border bg-secondary px-4 text-[0.9375rem] font-medium text-foreground transition-colors hover:border-foreground hover:text-primary"
+              >
+                {documents.othersTitle}
+              </Link>
+            </div>
+          </nav>
         </div>
       </SectionShell>
     </>

@@ -35,6 +35,7 @@ export function SectionShell({
   return (
     <section
       id={id}
+      data-surface={surface}
       className={cn(surfaceClasses[surface], spacingClasses[spacing], className)}
     >
       <div className={cn("wrap", innerClassName)}>{children}</div>

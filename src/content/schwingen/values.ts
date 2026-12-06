@@ -74,12 +74,12 @@ export const valuesContent = {
     },
     body: {
       it: "Allenatori volontari, famiglie, membri passivi e partner finanziano palestre, trasferte, feste e materiale. Il sostegno annuale della comunità rende lo sport accessibile ai giovani. In ATLS la pratica della lotta svizzera è gratuita. I club organizzano il volontariato e creano relazioni fra generazioni e vita sociale, oltre agli allenamenti.",
-      de: "Ehrenamtliche Trainer, Familien, Passivmitglieder und Partner finanzieren Schwingkeller, Reisen, Feste und Material. Dank dieser jährlichen Unterstützung bleibt der Sport für Kinder und Jugendliche zugänglich — bei der ATLS ist das Training kostenlos.",
+      de: "Ehrenamtliche Trainer, Familien, Passivmitglieder und Partner finanzieren Schwinghallen, Reisen, Feste und Material. Dank dieser jährlichen Unterstützung bleibt der Sport für Kinder und Jugendliche zugänglich — beim TKSV ist das Training kostenlos. Die Klubs fördern das Freiwilligenwesen und pflegen den Zusammenhalt zwischen den Generationen auch ausserhalb des Trainings.",
     },
     image: "/images/site/squadra.webp",
     imageAlt: {
       it: "Gruppo di giovani lottatori e monitori dell’ATLS in palestra",
-      de: "Jungschwinger und Leiter der ATLS gemeinsam im Schwingkeller",
+      de: "Jungschwinger und Leiter des TKSV gemeinsam in der Schwinghalle",
     },
   },
   gabentempel: {

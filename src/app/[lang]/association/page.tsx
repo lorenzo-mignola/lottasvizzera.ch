@@ -10,10 +10,12 @@ import { InnerHero } from "@/components/editorial/page-hero";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { committeeMembers, honourMembers } from "@/content/committee";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -26,22 +28,20 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.associationTitle,
     description: dict.meta.associationDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "association"),
-      routePath("de", "association"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.associationTitle,
-      description: dict.meta.associationDescription,
+    itPath: routePath("it", "association"),
+    dePath: routePath("de", "association"),
+    image: {
+      url: "/images/site/squadra.webp",
+      alt:
+        lang === "it"
+          ? "Squadra e monitori dell'Associazione Ticinese di Lotta Svizzera"
+          : "Mannschaft und Leiter des Tessiner Kantonal-Schwingerverbands",
     },
-  };
+  });
 }
 
 export default async function AssociationPage({
@@ -57,29 +57,49 @@ export default async function AssociationPage({
   const dict = getDictionary(lang);
   const { association } = dict;
 
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: dict.nav.associationOverview,
+      path: routePath(lang, "association"),
+    },
+  ]);
+
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
       <InnerHero
         label={association.label}
         title={association.title}
         lead={association.lead}
         actions={(
-          <Button
-            variant="outline"
-            nativeButton={false}
-            render={<Link href={routePath(lang, "history")} />}
-          >
-            <span>{association.historyCta}</span>
-            <ArrowRight data-icon="inline-end" />
-          </Button>
+          <>
+            <Button
+              nativeButton={false}
+              render={<Link href={routePath(lang, "membership")} />}
+            >
+              {dict.nav.joinCta}
+            </Button>
+            <Button
+              variant="outline"
+              nativeButton={false}
+              render={<Link href={routePath(lang, "history")} />}
+            >
+              <span>{association.historyCta}</span>
+              <ArrowRight className="m-arrow" data-icon="inline-end" />
+            </Button>
+          </>
         )}
       />
 
       <SectionShell surface="paper">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="space-y-5 lg:col-span-6">
             {association.bodyParagraphs.map(paragraph => (
-              <p key={paragraph} className="type-body text-foreground/90">
+              <p key={paragraph} className="type-body max-w-[62ch] text-foreground/90">
                 {paragraph}
               </p>
             ))}
@@ -88,7 +108,7 @@ export default async function AssociationPage({
               <h2 className="type-h3 text-foreground">
                 {association.teamHeading}
               </h2>
-              <p className="mt-2 type-body text-muted-foreground">
+              <p className="mt-2 type-body max-w-[62ch] text-foreground/90">
                 {association.teamBody}
               </p>
             </div>

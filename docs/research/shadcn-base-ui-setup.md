@@ -29,7 +29,7 @@ Eseguendo `npx shadcn@latest info --json` sul repository attuale:
 Dalla tabella ufficiale degli stili in `.agents/skills/shadcn/design-system.md`, esistono 8 preset nominati (`vega`, `nova`, `maia`, `lyra`, `mira`, `luma`, `rhea`, `sera`). Per il nostro design editoriale ATLS spiccano due candidati:
 
 - **`sera` (Raccomandato):** *"Editorial and typographic — Serif display type, editorial pacing, magazine-like hierarchy."* È il preset ufficiale di shadcn pensato esattamente per siti con titoli serif e ritmo editoriale.
-- **`lyra` (Alternativa geometrica):** *"Boxy and sharp — 0–4px radius, hard edges."* Utile se si preferisce partire da controlli squadrati a 0–4px (la bozza usa `border-radius: 3px` su bottoni/badge e `0` sui campi form) e sovrascrivere la tipografia in `globals.css`.
+- **`lyra` (Alternativa geometrica):** *"Boxy and sharp — 0-4px radius, hard edges."* Utile se si preferisce partire da controlli squadrati a 0-4px (la bozza usa `border-radius: 3px` su bottoni/badge e `0` sui campi form) e sovrascrivere la tipografia in `globals.css`.
 
 Poiché i token colore, font e radius verranno comunque personalizzati in `src/app/globals.css`, il comando di inizializzazione consigliato è:
 

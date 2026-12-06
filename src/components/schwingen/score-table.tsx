@@ -16,7 +16,7 @@ export function ScoreTable({ rows, locale, columns }: ScoreTableProps) {
     <div className="overflow-x-auto border border-border bg-card">
       <table className="w-full border-collapse text-left">
         <thead>
-          <tr className="border-b border-border bg-secondary/60 text-sm font-medium text-muted-foreground">
+          <tr className="border-b border-border bg-secondary/60 text-sm font-medium text-foreground/80">
             <th scope="col" className="px-5 py-3.5">
               {columns.score}
             </th>
@@ -42,7 +42,7 @@ export function ScoreTable({ rows, locale, columns }: ScoreTableProps) {
               <td className="px-5 py-4 font-medium text-foreground">
                 {row.label[locale]}
               </td>
-              <td className="px-5 py-4 text-muted-foreground">
+              <td className="px-5 py-4 text-foreground/90">
                 {row.description[locale]}
               </td>
             </tr>

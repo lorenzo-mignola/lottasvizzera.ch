@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { TimelineList } from "@/components/editorial/timeline-list";
 import { SectionShell } from "@/components/layout/section-shell";
+import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { historyMilestones } from "@/content/history";
 import { getDictionary } from "@/content/ui";
-import { buildAlternates, routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -21,22 +23,20 @@ export async function generateMetadata({
     return {};
   }
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
     title: dict.meta.historyTitle,
     description: dict.meta.historyDescription,
-    alternates: buildAlternates(
-      lang,
-      routePath("it", "history"),
-      routePath("de", "history"),
-    ),
-    openGraph: {
-      locale: lang === "it"
-        ? "it_CH"
-        : "de_CH",
-      title: dict.meta.historyTitle,
-      description: dict.meta.historyDescription,
+    itPath: routePath("it", "history"),
+    dePath: routePath("de", "history"),
+    image: {
+      url: "/images/history/storia-tappa-7.webp",
+      alt:
+        lang === "it"
+          ? "Seconda Festa cantonale ticinese di lotta svizzera a Biasca nel 2025"
+          : "Zweites Tessiner Kantonalschwingfest in Biasca 2025",
     },
-  };
+  });
 }
 
 export default async function HistoryPage({
@@ -59,11 +59,22 @@ export default async function HistoryPage({
     paragraphs: [m.body[lang]],
     image: m.image,
     imageAlt: m.alt[lang],
-    isLogo: m.isLogo,
   }));
+
+  const breadcrumbLd = buildBreadcrumbJsonLd([
+    {
+      name: dict.documents.breadcrumbHome,
+      path: routePath(lang, "home"),
+    },
+    {
+      name: dict.nav.history,
+      path: routePath(lang, "history"),
+    },
+  ]);
 
   return (
     <>
+      <JsonLd data={breadcrumbLd} />
       <InnerHero
         label={history.label}
         title={history.title}
@@ -75,7 +86,7 @@ export default async function HistoryPage({
             render={<Link href={routePath(lang, "schwingen")} />}
           >
             <span>{history.schwingenCta}</span>
-            <ArrowRight data-icon="inline-end" />
+            <ArrowRight className="m-arrow" data-icon="inline-end" />
           </Button>
         )}
       />

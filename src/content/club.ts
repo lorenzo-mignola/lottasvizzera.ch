@@ -40,8 +40,8 @@ export const clubInfo = {
   partnerDossierPdfUrl: "/documents/partner-atls.pdf",
   training: {
     day: { it: "Ogni giovedì", de: "Jeden Donnerstag" } satisfies LocalizedText,
-    time: "18:30–20:00",
-    youthAge: { it: "8–15 anni", de: "8–15 Jahre" } satisfies LocalizedText,
+    time: "18:30-20:00",
+    youthAge: { it: "8-15 anni", de: "8-15 Jahre" } satisfies LocalizedText,
     activeAge: { it: "16 anni e oltre", de: "Ab 16 Jahren" } satisfies LocalizedText,
     sawdustArea: { it: "Circa 60 m² di segatura", de: "Rund 60 m² Sägemehlplatz" } satisfies LocalizedText,
     facilities: {

@@ -6,6 +6,8 @@ export interface ChapterMeta {
   order: number;
   title: LocalizedText;
   shortTitle: LocalizedText;
+  seoTitle: LocalizedText;
+  seoDescription: LocalizedText;
   subtitle: LocalizedText;
   summary: LocalizedText;
   coverImage: string;
