@@ -65,6 +65,7 @@ export async function generateMetadata({
     description,
     itPath: documentYearPath("it", year),
     dePath: documentYearPath("de", year),
+    noIndex: true,
   });
 }
 

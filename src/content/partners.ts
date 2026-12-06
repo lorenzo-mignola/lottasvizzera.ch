@@ -7,7 +7,7 @@ export interface PartnerItem {
   logo: string;
   logoWidth: number;
   logoHeight: number;
-  logoSurface: "dark" | "white" | "blue";
+  logoSurface: "dark" | "white";
   url: string;
   description: LocalizedText;
 }
@@ -23,7 +23,7 @@ export const partners: PartnerItem[] = [
     logoSurface: "white",
     url: "https://cetra.ch/",
     description: {
-      it: "Sponsor principale dell'ATLS: sostiene in modo decisivo l'attività sportiva, la palestra e la crescita dei giovani lottatori in Ticino.",
+      it: "Sponsor principale dell’ATLS: sostiene in modo decisivo l’attività sportiva, la palestra e la crescita dei giovani lottatori in Ticino.",
       de: "Hauptsponsor des TKSV: unterstützt massgeblich den Trainingsbetrieb, die Schwinghalle und die Nachwuchsförderung im Tessin.",
     },
   },
@@ -48,7 +48,7 @@ export const partners: PartnerItem[] = [
     logo: "/images/partners/podoli-angelo-lini.png",
     logoWidth: 144,
     logoHeight: 88,
-    logoSurface: "blue",
+    logoSurface: "white",
     url: "https://www.local.ch/it/d/biasca/6710/podologo/podologo-infermiere-podoli-di-angelo-lini-a18k-0_wbjNTjrFGbGKP2Q",
     description: {
       it: "Ambulatorio infermieristico e podologico · Biasca",

@@ -92,7 +92,7 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
             variant="outline"
             size="icon"
             aria-label={nav.menuButton}
-            className="lg:hidden"
+            className="xl:hidden"
           />
         )}
       >
@@ -112,7 +112,7 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
               alt={nav.homeAriaLabel}
               width={495}
               height={383}
-              unoptimized
+              sizes="68px"
               className="h-13 w-auto object-contain"
             />
           </Link>
@@ -188,7 +188,7 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
 
           <Separator className="my-5" />
 
-          <div className="space-y-4">
+          <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2">
               {locales.map((target) => {
                 const href = switchLocalePath(pathname, target);
@@ -196,12 +196,19 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
                 return (
                   <Button
                     key={target}
-                    variant={active ? "default" : "outline"}
+                    variant={active ? "secondary" : "outline"}
                     size="sm"
                     nativeButton={false}
+                    className={cn(
+                      active && "border-primary text-primary",
+                    )}
                     render={(
                       <Link
                         href={href}
+                        hrefLang={target === "it"
+                          ? "it-CH"
+                          : "de-CH"}
+                        aria-current={active ? "true" : undefined}
                         onClick={() => {
                           writeClientCookie(LANG_COOKIE_NAME, target);
                           setOpen(false);

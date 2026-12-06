@@ -97,7 +97,7 @@ export default function DesignSystemPage() {
             </div>
             <div>
               <p className="type-label text-muted-foreground">type-display-moment · Newsreader 400</p>
-              <p className="type-display-moment">Via Ciossa, Sigirino</p>
+              <p className="type-display-moment">Via Ciossa 5, Sigirino</p>
             </div>
             <div>
               <p className="type-label text-muted-foreground">type-h2 · Newsreader 400</p>

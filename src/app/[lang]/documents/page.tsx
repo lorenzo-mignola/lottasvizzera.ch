@@ -67,52 +67,50 @@ export default async function DocumentsIndexPage({
       />
 
       <SectionShell surface="paper">
-        <div className="space-y-10">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {documentYears.map(year => (
-              <Link
-                key={year}
-                href={documentYearPath(lang, year)}
-                className="m-card-link group flex items-center justify-between border border-border bg-card p-6"
-              >
-                <div className="space-y-1">
-                  <p className="type-label text-muted-foreground">
-                    {documents.yearPrefix}
-                  </p>
-                  <p className="type-stat text-foreground group-hover:text-primary">
-                    {year}
-                  </p>
-                </div>
-                <ArrowRight
-                  className="m-arrow size-5 text-muted-foreground group-hover:text-primary"
-                  aria-hidden="true"
-                />
-              </Link>
-            ))}
-
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {documentYears.map(year => (
             <Link
-              href={routePath(lang, "documentsOthers")}
-              className="m-card-link group flex items-center justify-between border border-border bg-secondary p-6 sm:col-span-2 lg:col-span-3"
+              key={year}
+              href={documentYearPath(lang, year)}
+              className="m-card-link group flex items-center justify-between border border-border bg-card p-6"
             >
-              <div className="flex items-start gap-4">
-                <div className="flex size-11 shrink-0 items-center justify-center border border-border bg-card text-primary">
-                  <FolderOpen className="size-5" aria-hidden="true" />
-                </div>
-                <div className="space-y-1">
-                  <h2 className="font-serif text-2xl text-foreground group-hover:text-primary">
-                    {documents.othersTitle}
-                  </h2>
-                  <p className="type-body text-foreground/90">
-                    {documents.othersDescription}
-                  </p>
-                </div>
+              <div className="flex flex-col gap-1">
+                <p className="type-label text-muted-foreground">
+                  {documents.yearPrefix}
+                </p>
+                <p className="type-stat text-foreground group-hover:text-primary">
+                  {year}
+                </p>
               </div>
               <ArrowRight
-                className="m-arrow size-5 shrink-0 text-muted-foreground group-hover:text-primary"
+                className="m-arrow size-5 text-muted-foreground group-hover:text-primary"
                 aria-hidden="true"
               />
             </Link>
-          </div>
+          ))}
+
+          <Link
+            href={routePath(lang, "documentsOthers")}
+            className="m-card-link group flex items-center justify-between gap-4 border border-border bg-secondary p-6"
+          >
+            <div className="flex items-start gap-4">
+              <div className="flex size-11 shrink-0 items-center justify-center border border-border bg-card text-primary">
+                <FolderOpen className="size-5" aria-hidden="true" />
+              </div>
+              <div className="flex flex-col gap-1">
+                <h2 className="font-serif text-xl leading-snug text-foreground group-hover:text-primary">
+                  {documents.othersTitle}
+                </h2>
+                <p className="type-small text-foreground">
+                  {documents.othersDescription}
+                </p>
+              </div>
+            </div>
+            <ArrowRight
+              className="m-arrow size-5 shrink-0 text-muted-foreground group-hover:text-primary"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
       </SectionShell>
     </>

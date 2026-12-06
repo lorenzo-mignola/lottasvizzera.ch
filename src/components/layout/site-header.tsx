@@ -35,7 +35,7 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
             alt={nav.homeAriaLabel}
             width={495}
             height={383}
-            unoptimized
+            sizes="(min-width: 1024px) 84px, 64px"
             className="h-12 w-auto object-contain lg:h-16"
             priority
           />
@@ -44,7 +44,7 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
         <DesktopNavLinks locale={locale} nav={nav} />
 
         <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-2 lg:flex">
+          <div className="hidden items-center gap-2 xl:flex">
             <LanguageSwitcher locale={locale} ariaLabel={nav.languageLabel} />
             <Button
               nativeButton={false}

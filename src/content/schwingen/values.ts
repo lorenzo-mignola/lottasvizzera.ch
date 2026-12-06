@@ -56,7 +56,7 @@ export const valuesContent = {
       title: { it: "Integrità", de: "Integrität" },
       body: {
         it: "Agire con lealtà, sul campo e nella vita associativa.",
-        de: "Fair und aufrichtig handeln — im Ring wie im Verein.",
+        de: "Fair und aufrichtig handeln, im Ring wie im Verein.",
       },
     },
     {
@@ -74,7 +74,7 @@ export const valuesContent = {
     },
     body: {
       it: "Allenatori volontari, famiglie, membri passivi e partner finanziano palestre, trasferte, feste e materiale. Il sostegno annuale della comunità rende lo sport accessibile ai giovani. In ATLS la pratica della lotta svizzera è gratuita. I club organizzano il volontariato e creano relazioni fra generazioni e vita sociale, oltre agli allenamenti.",
-      de: "Ehrenamtliche Trainer, Familien, Passivmitglieder und Partner finanzieren Schwinghallen, Reisen, Feste und Material. Dank dieser jährlichen Unterstützung bleibt der Sport für Kinder und Jugendliche zugänglich — beim TKSV ist das Training kostenlos. Die Klubs fördern das Freiwilligenwesen und pflegen den Zusammenhalt zwischen den Generationen auch ausserhalb des Trainings.",
+      de: "Ehrenamtliche Trainer, Familien, Passivmitglieder und Partner finanzieren Schwinghallen, Reisen, Feste und Material. Dank dieser jährlichen Unterstützung bleibt der Sport für Kinder und Jugendliche zugänglich: Beim TKSV ist das Training kostenlos. Die Klubs fördern das Freiwilligenwesen und pflegen den Zusammenhalt zwischen den Generationen auch ausserhalb des Trainings.",
     },
     image: "/images/site/squadra.webp",
     imageAlt: {
@@ -89,12 +89,12 @@ export const valuesContent = {
     },
     body: {
       it: "Nelle feste alpine si lottava per stoffa, formaggio, farina, campane e animali: beni concreti per la vita quotidiana. Il Gabentempel, il «Tempio dei premi», conserva questa tradizione. Nei grandi eventi il premio principale può essere un toro, il Siegermuni.",
-      de: "An den frühen Alpfesten schwang man um Tuch, Käse, Mehl, Treicheln oder Nutztiere — praktische Gaben für den Alltag. Der Gabentempel bewahrt diese Tradition; an grossen Festen steht ein Stier, der Siegermuni, an der Spitze.",
+      de: "An den frühen Alpfesten schwang man um Tuch, Käse, Mehl, Treicheln oder Nutztiere, praktische Gaben für den Alltag. Der Gabentempel bewahrt diese Tradition; an grossen Festen steht ein Stier, der Siegermuni, an der Spitze.",
     },
     gratitudeTitle: { it: "Gratitudine", de: "Dankbarkeit" },
     gratitudeBody: {
       it: "Agricoltori, artigiani, aziende e sostenitori offrono i doni del Tempio dei premi. Il lottatore che sceglie un premio ringrazia per lettera il suo donatore: il legame con chi sostiene la festa continua anche dopo la gara.",
-      de: "Bauern, Handwerker, Betriebe und Gönner stiften die Gaben. Wer sich am Ende einen Preis aussucht, bedankt sich schriftlich beim Spender — die Verbundenheit hält über den Festtag hinaus.",
+      de: "Bauern, Handwerker, Betriebe und Gönner stiften die Gaben. Wer sich am Ende einen Preis aussucht, bedankt sich schriftlich beim Spender: Die Verbundenheit hält über den Festtag hinaus.",
     },
     images: [
       {
@@ -120,7 +120,7 @@ export const valuesContent = {
     },
     body: {
       it: "Nel campo di gara e sugli abiti dei lottatori durante il combattimento la pubblicità è vietata, compresi i marchi d’abbigliamento. Le infrazioni possono essere sanzionate. Anche i capi ufficiali delle associazioni rispettano superfici pubblicitarie massime. Sponsor e donatori restano essenziali, ma immagine pulita, neutralità e sport vengono prima.",
-      de: "Auf dem Schwingplatz und auf der Wettkampfkleidung ist Werbung während des Gangs untersagt — einschliesslich sichtbarer Kleidermarken. Auch offizielle Verbandsbekleidung unterliegt strengen Werbeflächen-Grenzen. Sponsoren und Gönner sind unverzichtbar, aber das unverfälschte Bild des Sports steht an erster Stelle.",
+      de: "Auf dem Schwingplatz und auf der Wettkampfkleidung ist Werbung während des Gangs untersagt, einschliesslich sichtbarer Kleidermarken. Auch offizielle Verbandsbekleidung unterliegt strengen Werbeflächen-Grenzen. Sponsoren und Gönner sind unverzichtbar, aber das unverfälschte Bild des Sports steht an erster Stelle.",
     },
     image: "/images/schwingen/p06-gara.webp",
     imageAlt: {
@@ -131,7 +131,7 @@ export const valuesContent = {
   crown: {
     title: {
       it: "La corona, un simbolo che resta",
-      de: "Der Kranz — ein bleibendes Zeichen",
+      de: "Der Kranz, ein bleibendes Zeichen",
     },
     body: {
       it: "Il vincitore della Festa federale viene incoronato re della lotta svizzera. Il titolo rimane suo per tutta la vita, mentre la corona federale distingue i migliori classificati della festa.",

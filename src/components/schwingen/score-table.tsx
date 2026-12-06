@@ -16,7 +16,7 @@ export function ScoreTable({ rows, locale, columns }: ScoreTableProps) {
     <div className="overflow-x-auto border border-border bg-card">
       <table className="w-full border-collapse text-left">
         <thead>
-          <tr className="border-b border-border bg-secondary/60 text-sm font-medium text-foreground/80">
+          <tr className="border-b border-border bg-secondary text-sm font-medium text-foreground">
             <th scope="col" className="px-5 py-3.5">
               {columns.score}
             </th>

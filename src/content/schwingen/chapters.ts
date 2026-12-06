@@ -17,7 +17,7 @@ export const schwingenChapters: ChapterMeta[] = [
       de: "Ursprung und Geschichte des Schwingens · TKSV",
     },
     seoDescription: {
-      it: "Dalla cattedrale di Losanna e Unspunnen 1805 alla nascita dell'ESV nel 1895 e al boom mediatico di oggi: la storia dello sport nazionale svizzero.",
+      it: "Dalla cattedrale di Losanna e Unspunnen 1805 alla nascita dell’ESV nel 1895 e al boom mediatico di oggi: la storia dello sport nazionale svizzero.",
       de: "Von der Kathedrale Lausanne und Unspunnen 1805 über die Gründung des ESV 1895 bis zum modernen Medienboom: die Geschichte des Schwingens.",
     },
     subtitle: {
@@ -50,7 +50,7 @@ export const schwingenChapters: ChapterMeta[] = [
       de: "Schwingen Regeln, Noten und Bekleidung · TKSV",
     },
     seoDescription: {
-      it: "Come si vince nella lotta svizzera: Schwinghosen, cerchio di segatura da 12 m, presa iniziale, tabella punteggi da 8.50 a 10.00 e contatto valido delle scapole.",
+      it: "Come si vince nella lotta svizzera: Schwinghosen, cerchio di segatura da 12 m, presa iniziale, punteggi da 8.50 a 10.00 e contatto valido delle scapole.",
       de: "Wie man im Schwingen gewinnt: Schwinghosen, 12-Meter-Sägemehlring, Anfangsgriff, Notentabelle von 8.50 bis 10.00 und gültiger Rückenkontakt.",
     },
     subtitle: {
@@ -116,7 +116,7 @@ export const schwingenChapters: ChapterMeta[] = [
       de: "ESV, ISV und die fünf Teilverbände im Schwingen · TKSV",
     },
     seoDescription: {
-      it: "Come è organizzata la lotta svizzera: l'ESV, i cinque Teilverbände (BKSV, ISV, NOSV, NWSV, SWSV), i 133 club e il ruolo del Canton Ticino nell'ISV.",
+      it: "Come è organizzata la lotta svizzera: l’ESV, i cinque Teilverbände (BKSV, ISV, NOSV, NWSV, SWSV), i 133 club e il ruolo del Canton Ticino nell’ISV.",
       de: "So ist das Schwingen organisiert: der ESV, die fünf Teilverbände (BKSV, ISV, NOSV, NWSV, SWSV), 133 Schwingklubs und das Tessin im ISV.",
     },
     subtitle: {
@@ -146,7 +146,7 @@ export const schwingenChapters: ChapterMeta[] = [
     },
     seoTitle: {
       it: "Feste di lotta svizzera: ESAF, Unspunnen, Kilchberg · ATLS",
-      de: "Schwingfeste in der Schweiz: ESAF, Unspunnen & Kilchberg · TKSV",
+      de: "Schwingfeste Schweiz: ESAF, Unspunnen & Kilchberg · TKSV",
     },
     seoDescription: {
       it: "Dalle feste di rango alle cantonali ticinesi fino a ESAF, Unspunnen e Kilchberg: svolgimento dei sei incontri, rametto (Zweig) e corona (Kranz).",

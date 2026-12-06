@@ -1,6 +1,5 @@
 export interface SiteDictionary {
   meta: {
-    siteTitle: string;
     homeTitle: string;
     homeDescription: string;
     schwingenTitle: string;
@@ -77,24 +76,18 @@ export interface SiteDictionary {
     trainingLead: string;
     trainingFacts: Array<{ label: string; value: string }>;
     trainingCta: string;
+    trainingEmailCta: string;
     eventsLabel: string;
     eventsTitle: string;
     eventsLead: string;
-    eventsPoints: string[];
     eventsCta: string;
     clubLabel: string;
     clubTitle: string;
     clubLead: string;
-    clubFactsSummary: string;
     clubAssociationLink: string;
     clubHistoryLink: string;
     clubPartnersHeading: string;
     clubPartnersLink: string;
-    bannerLabel: string;
-    bannerTitle: string;
-    bannerBody: string;
-    bannerCta: string;
-    bannerSecondaryCta: string;
   };
   schwingen: {
     coverLabel: string;
@@ -124,7 +117,6 @@ export interface SiteDictionary {
     venueLabel: string;
     venueHeading: string;
     venueBody: string;
-    mapsCta: string;
     accessHeading: string;
     accessBody: string;
     accessEnlargeLabel: string;
@@ -150,6 +142,7 @@ export interface SiteDictionary {
     title: string;
     lead: string;
     bodyParagraphs: string[];
+    milestonesSummary: string;
     teamHeading: string;
     teamBody: string;
     committeeLabel: string;
@@ -185,7 +178,6 @@ export interface SiteDictionary {
     yearPrefix: string;
     othersTitle: string;
     othersDescription: string;
-    openArchive: string;
     breadcrumbHome: string;
     breadcrumbSection: string;
     otherYearsHeading: string;
@@ -209,7 +201,14 @@ export interface SiteDictionary {
     lead: string;
     directEmailLabel: string;
     referentsHeading: string;
-    referents: Array<{ topic: string; person: string; detail: string; href: string }>;
+    referents: Array<{
+      topic: string;
+      person: string;
+      role: string;
+      email: string;
+      emailHref: string;
+      phone?: string;
+    }>;
     allCommitteeCta: string;
     venueHeading: string;
     venueCta: string;

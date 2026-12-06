@@ -217,6 +217,10 @@
   outline-color: var(--surface-brand-foreground);
 }
 
+[data-surface="brand"] [data-slot="card"] :is(a[href], button, [role="button"]):focus-visible {
+  outline-color: var(--ring);
+}
+
 /* Shared container (.wrap) enforcing equal left & right edges */
 .wrap {
   width: min(100% - 40px, 1360px);

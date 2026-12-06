@@ -290,7 +290,9 @@ export function buildAlternates(
     canonical,
     languages: {
       "it-CH": itPath,
+      "it": itPath,
       "de-CH": dePath,
+      "de": dePath,
       "x-default": itPath,
     },
   };

@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Schibsted_Grotesk } from "next/font/google";
 import { SITE_URL } from "@/lib/routes";
-import "./globals.css";
 
-const newsreader = Newsreader({
+export const newsreader = Newsreader({
   subsets: ["latin", "latin-ext"],
   weight: ["400"],
   style: ["normal", "italic"],
@@ -11,7 +10,7 @@ const newsreader = Newsreader({
   variable: "--font-newsreader",
 });
 
-const schibsted = Schibsted_Grotesk({
+export const schibsted = Schibsted_Grotesk({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500"],
   style: ["normal", "italic"],
@@ -19,10 +18,12 @@ const schibsted = Schibsted_Grotesk({
   variable: "--font-schibsted",
 });
 
-export const metadata: Metadata = {
+export const rootFontVariables = `${newsreader.variable} ${schibsted.variable}`;
+
+export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Lotta svizzera in Ticino (Schwingen) · ATLS",
+    default: "Associazione Ticinese di Lotta Svizzera (ATLS) · Schwingen",
     template: "%s",
   },
   description:
@@ -44,27 +45,9 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
+export const baseViewport: Viewport = {
   themeColor: "#f6f1e6",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
 };
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html
-      lang="it-CH"
-      suppressHydrationWarning
-      className={`${newsreader.variable} ${schibsted.variable}`}
-    >
-      <body className="flex min-h-screen flex-col bg-background text-foreground">
-        {children}
-      </body>
-    </html>
-  );
-}

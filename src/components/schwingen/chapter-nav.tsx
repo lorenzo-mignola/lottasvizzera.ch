@@ -21,7 +21,7 @@ export function ChapterNav({
   return (
     <nav
       aria-label={ariaLabel}
-      className="border-b border-border bg-secondary/70"
+      className="border-b border-border bg-secondary"
     >
       <div className="wrap overflow-x-auto">
         <ul className="flex min-w-max items-center gap-1 py-2">

@@ -11,7 +11,11 @@ import { Card } from "@/components/ui/card";
 import { clubInfo } from "@/content/club";
 import { getDictionary } from "@/content/ui";
 import { routePath } from "@/lib/routes";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -64,9 +68,18 @@ export default async function ContactsPage({
     },
   ]);
 
+  const contactPageLd = buildWebPageJsonLd({
+    type: "ContactPage",
+    locale: lang,
+    name: dict.meta.contactsTitle,
+    description: dict.meta.contactsDescription,
+    path: routePath(lang, "contacts"),
+  });
+
   return (
     <>
       <JsonLd data={breadcrumbLd} />
+      <JsonLd data={contactPageLd} />
       <InnerHero
         label={contacts.label}
         title={contacts.title}
@@ -95,20 +108,35 @@ export default async function ContactsPage({
 
               <dl className="divide-y divide-border border-t border-b border-border">
                 {contacts.referents.map(ref => (
-                  <div key={ref.topic} className="space-y-1 py-4">
+                  <div key={ref.topic} className="flex flex-col gap-1.5 py-4">
                     <dt className="type-label text-muted-foreground">
                       {ref.topic}
                     </dt>
-                    <dd className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-serif text-xl text-foreground">
-                        {ref.person}
-                      </span>
-                      <a
-                        href={ref.href}
-                        className="text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
-                      >
-                        {ref.detail}
-                      </a>
+                    <dd className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                      <div className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="font-serif text-xl text-foreground">
+                          {ref.person}
+                        </span>
+                        <span className="type-small text-muted-foreground">
+                          {ref.role}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 sm:justify-end">
+                        <a
+                          href={ref.emailHref}
+                          className="text-base font-medium text-primary underline underline-offset-4 hover:text-primary-hover"
+                        >
+                          {ref.email}
+                        </a>
+                        {ref.phone && (
+                          <a
+                            href={`tel:${ref.phone.replace(/\s+/g, "")}`}
+                            className="text-base text-foreground underline decoration-foreground/30 underline-offset-4 tabular-nums hover:text-primary hover:decoration-primary"
+                          >
+                            {ref.phone}
+                          </a>
+                        )}
+                      </div>
                     </dd>
                   </div>
                 ))}

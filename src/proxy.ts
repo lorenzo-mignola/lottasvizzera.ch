@@ -74,7 +74,8 @@ function redirectLegacyPages(req: NextRequest): NextResponse | null {
     return null;
   }
 
-  const locale = detectLocale(req);
+  // Deterministic permanent redirect to canonical default locale (matches x-default: /it)
+  const locale = defaultLocale;
   const parts = pathname.split("/").filter(Boolean); // ["pages", ...]
   const section = parts[1];
 
@@ -135,7 +136,7 @@ export function proxy(req: NextRequest) {
   if (pathname === "/") {
     const locale = detectLocale(req);
     const res = NextResponse.redirect(new URL(`/${locale}`, req.url), 307);
-    res.headers.set("Vary", "Accept-Language");
+    res.headers.set("Vary", "Accept-Language, Cookie");
     return res;
   }
 
@@ -145,6 +146,7 @@ export function proxy(req: NextRequest) {
   // 3. Paths starting with /it or /de:
   //    a) redirect non-canonical internal paths (e.g. /it/training -> /it/allenamenti) with 308
   //    b) rewrite localized public slugs to internal App Router paths
+  //    c) attach HTTP Content-Language header for crawlers (Bing, Google, proxies)
   if (first && isLocale(first)) {
     const rest = segments.slice(1);
     const canonicalTarget = resolveCanonicalRedirect(first, rest);
@@ -154,13 +156,20 @@ export function proxy(req: NextRequest) {
       return NextResponse.redirect(url, 308);
     }
 
+    const contentLanguage = first === "de"
+      ? "de-CH"
+      : "it-CH";
     const rewriteTarget = resolveInternalRewrite(first, rest);
     if (rewriteTarget) {
       const url = req.nextUrl.clone();
       url.pathname = rewriteTarget;
-      return NextResponse.rewrite(url);
+      const res = NextResponse.rewrite(url);
+      res.headers.set("Content-Language", contentLanguage);
+      return res;
     }
-    return NextResponse.next();
+    const res = NextResponse.next();
+    res.headers.set("Content-Language", contentLanguage);
+    return res;
   }
 
   return NextResponse.next();

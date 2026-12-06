@@ -133,12 +133,13 @@ function RulesChapter({ locale }: { locale: Locale }) {
     <>
       <SectionShell surface="paper">
         <div className="grid gap-8 md:grid-cols-2">
-          {rulesContent.basics.map(item => (
+          {rulesContent.basics.map((item, idx) => (
             <Card key={item.image} className="overflow-hidden p-0">
               <PhotoFrame
                 src={item.image}
                 alt={item.imageAlt[locale]}
                 ratio="3/2"
+                priority={idx < 2}
                 sizes="(min-width: 768px) 48vw, 100vw"
               />
               <div className="space-y-2 p-6">
@@ -226,7 +227,7 @@ function RulesChapter({ locale }: { locale: Locale }) {
                 description: rulesContent.scoring.columns.description[locale],
               }}
             />
-            <div className="border border-border bg-secondary/50 p-5">
+            <div className="border border-border bg-secondary p-5">
               <p className="font-serif text-xl text-foreground">
                 {rulesContent.scoring.penaltyTitle[locale]}
               </p>
@@ -446,7 +447,7 @@ function FestivalsChapter({ locale }: { locale: Locale }) {
             <p className="border-l-2 border-primary pl-4 type-body text-foreground/90">
               {festivalsContent.dayFlow.finalNote[locale]}
             </p>
-            <div className="border border-border bg-secondary/50 p-5">
+            <div className="border border-border bg-secondary p-5">
               <p className="font-serif text-xl text-foreground">
                 {festivalsContent.dayFlow.categoriesTitle[locale]}
               </p>
@@ -597,9 +598,13 @@ function FestivalsChapter({ locale }: { locale: Locale }) {
                   href={clubInfo.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-primary underline underline-offset-4 hover:text-primary/80"
+                  className="inline-flex items-center gap-1 text-primary underline underline-offset-4 hover:text-primary-hover"
                 >
-                  <span>Instagram ATLS</span>
+                  <span>
+                    Instagram
+                    {" "}
+                    {clubInfo.acronym[locale]}
+                  </span>
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
               </div>
@@ -790,7 +795,7 @@ export default async function SchwingenChapterPage({
 
   const articleLd = buildArticleJsonLd({
     locale: lang,
-    title: meta.seoTitle[lang],
+    title: meta.seoTitle[lang].replace(/\s*·\s*(?:ATLS|TKSV)$/, ""),
     description: meta.seoDescription[lang],
     path: chapterPath(lang, key),
     image: meta.coverImage,

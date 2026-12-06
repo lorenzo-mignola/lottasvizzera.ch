@@ -80,7 +80,7 @@ export const rulesContent = {
         title: { it: "Controllo e saluto", de: "Kontrolle und Handschlag" },
         body: {
           it: "Prima del saluto l’arbitro controlla i pantaloni: la cintura deve offrire una presa sicura e non essere troppo larga o troppo stretta. I lottatori si salutano sempre con una stretta di mano.",
-          de: "Vor dem Handschlag prüft der Kampfrichter die Hosen: Der Gurt muss einen sicheren Griff bieten — weder zu weit noch zu eng. Die Schwinger begrüssen sich immer mit einem Handschlag.",
+          de: "Vor dem Handschlag prüft der Kampfrichter die Hosen: Der Gurt muss einen sicheren Griff bieten, weder zu weit noch zu eng. Die Schwinger begrüssen sich immer mit einem Handschlag.",
         },
         image: "/images/schwingen/p02-presa-1.webp",
         imageAlt: {
@@ -146,7 +146,7 @@ export const rulesContent = {
     ],
     closingNote: {
       it: "Alla fine i lottatori si stringono nuovamente la mano. Il vincitore deve pulire la segatura dalla schiena dell’avversario sconfitto: è un gesto obbligatorio di rispetto.",
-      de: "Am Ende reichen sich die Schwinger erneut die Hand. Der Sieger wischt dem unterlegenen Gegner das Sägemehl vom Rücken — eine verbindliche Geste des Respekts.",
+      de: "Am Ende reichen sich die Schwinger erneut die Hand. Der Sieger wischt dem unterlegenen Gegner das Sägemehl vom Rücken: eine verbindliche Geste des Respekts.",
     },
   },
   scoring: {
@@ -223,7 +223,7 @@ export const rulesContent = {
     penaltyTitle: { it: "La penalizzazione", de: "Verwarnung und Punktabzug" },
     penaltyBody: {
       it: "Pantaloni troppo larghi rendono difficile la presa dell’avversario; troppo stretti impediscono di inserire bene la mano e possono provocare dolore. L’arbitro dà un avvertimento: alla seconda infrazione nella giornata vengono sottratti 0,25 punti.",
-      de: "Zu weite Hosen erschweren dem Gegner den Griff; zu enge Hosen verhindern ein sauberes Zugreifen und können schmerzhaft sein. Der Kampfrichter spricht eine Verwarnung aus — beim zweiten Verstoss am selben Tag werden 0,25 Punkte abgezogen.",
+      de: "Zu weite Hosen erschweren dem Gegner den Griff; zu enge Hosen verhindern ein sauberes Zugreifen und können schmerzhaft sein. Der Kampfrichter spricht eine Verwarnung aus; beim zweiten Verstoss am selben Tag werden 0.25 Punkte abgezogen.",
     },
   },
   backContact: {

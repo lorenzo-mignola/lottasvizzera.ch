@@ -28,6 +28,7 @@ export function buildPageMetadata(options: {
   dePath: string;
   image?: OgImageInput;
   type?: "website" | "article";
+  noIndex?: boolean;
 }): Metadata {
   const {
     locale,
@@ -37,6 +38,7 @@ export function buildPageMetadata(options: {
     dePath,
     image,
     type = "website",
+    noIndex = false,
   } = options;
 
   const canonicalPath = locale === "it"
@@ -52,7 +54,19 @@ export function buildPageMetadata(options: {
   return {
     title,
     description,
-    alternates: buildAlternates(locale, itPath, dePath),
+    ...(noIndex
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+          alternates: {
+            canonical: canonicalPath,
+          },
+        }
+      : {
+          alternates: buildAlternates(locale, itPath, dePath),
+        }),
     openGraph: {
       type,
       locale: locale === "it"
@@ -116,10 +130,27 @@ export function buildOrganizationJsonLd(locale: Locale) {
           ? "Associazione che promuove la lotta svizzera (Schwingen) nel Canton Ticino con allenamenti gratuiti a Sigirino, eventi dimostrativi e feste cantonali."
           : "Verband zur Förderung des Schwingens im Kanton Tessin mit kostenlosem Training in Sigirino, Vorführungen und Kantonalschwingfesten.",
         "url": `${SITE_URL}/${locale}`,
-        "logo": `${SITE_URL}/images/brand/logo.png`,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${SITE_URL}/images/brand/logo.png`,
+          "width": 495,
+          "height": 383,
+        },
         "image": `${SITE_URL}/images/site/og-share.jpg`,
         "sport": isIt ? "Lotta svizzera (Schwingen)" : "Schwingen",
+        "knowsAbout": [
+          "Lotta svizzera",
+          "Schwingen",
+          "Eidgenössischer Schwingerverband (ESV)",
+          "Innerschweizer Schwingerverband (ISV)",
+        ],
         "email": clubInfo.email,
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": clubInfo.email,
+          "availableLanguage": ["Italian", "German"],
+        },
         "foundingDate": "2012-08-13",
         "areaServed": {
           "@type": "AdministrativeArea",
@@ -153,7 +184,11 @@ export function buildOrganizationJsonLd(locale: Locale) {
           : "Eigene Schwinghalle mit rund 60 m² Sägemehlplatz, Umkleideräumen und sanitären Anlagen.",
         "url": `${SITE_URL}/${isIt ? "it/allenamenti" : "de/training"}`,
         "image": `${SITE_URL}/images/site/palestra.webp`,
+        "hasMap": clubInfo.training.venue.googleMapsSearchUrl,
         "isAccessibleForFree": true,
+        "parentOrganization": {
+          "@id": `${SITE_URL}/#organization`,
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": clubInfo.training.venue.street,
@@ -161,6 +196,11 @@ export function buildOrganizationJsonLd(locale: Locale) {
           "addressLocality": "Sigirino",
           "addressRegion": "TI",
           "addressCountry": "CH",
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 46.0774,
+          "longitude": 8.9143,
         },
         "openingHoursSpecification": [
           {
@@ -200,6 +240,8 @@ export function buildBreadcrumbJsonLd(
   };
 }
 
+export const CONTENT_LAST_MODIFIED_ISO = "2026-12-06";
+
 export function buildArticleJsonLd(options: {
   locale: Locale;
   title: string;
@@ -207,16 +249,26 @@ export function buildArticleJsonLd(options: {
   path: string;
   image: string;
   section: string;
+  datePublished?: string;
+  dateModified?: string;
 }) {
+  const isIt = options.locale === "it";
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": options.title,
     "description": options.description,
-    "inLanguage": options.locale === "it"
+    "url": `${SITE_URL}${options.path}`,
+    "inLanguage": isIt
       ? "it-CH"
       : "de-CH",
     "articleSection": options.section,
+    "about": {
+      "@type": "Thing",
+      "name": isIt ? "Lotta svizzera (Schwingen)" : "Schwingen",
+    },
+    "datePublished": options.datePublished ?? "2026-04-01",
+    "dateModified": options.dateModified ?? CONTENT_LAST_MODIFIED_ISO,
     "image": `${SITE_URL}${options.image}`,
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -226,6 +278,69 @@ export function buildArticleJsonLd(options: {
       "@id": `${SITE_URL}/#organization`,
     },
     "publisher": {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
+}
+
+export function buildCollectionJsonLd(options: {
+  locale: Locale;
+  name: string;
+  description: string;
+  path: string;
+  items: Array<{ name: string; description: string; path: string }>;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": options.name,
+    "description": options.description,
+    "url": `${SITE_URL}${options.path}`,
+    "inLanguage": options.locale === "it"
+      ? "it-CH"
+      : "de-CH",
+    "isPartOf": {
+      "@id": `${SITE_URL}/#website`,
+    },
+    "about": {
+      "@type": "Thing",
+      "name": options.locale === "it"
+        ? "Lotta svizzera (Schwingen)"
+        : "Schwingen",
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": options.items.map((item, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "name": item.name,
+        "description": item.description,
+        "url": `${SITE_URL}${item.path}`,
+      })),
+    },
+  };
+}
+
+export function buildWebPageJsonLd(options: {
+  type: "AboutPage" | "ContactPage";
+  locale: Locale;
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": options.type,
+    "name": options.name,
+    "description": options.description,
+    "url": `${SITE_URL}${options.path}`,
+    "inLanguage": options.locale === "it"
+      ? "it-CH"
+      : "de-CH",
+    "isPartOf": {
+      "@id": `${SITE_URL}/#website`,
+    },
+    "mainEntity": {
       "@id": `${SITE_URL}/#organization`,
     },
   };

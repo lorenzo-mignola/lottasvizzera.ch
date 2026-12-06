@@ -28,7 +28,12 @@ export const membershipPayloadSchema = z
     kind: z.literal("membership"),
     locale: localeSchema,
     memberType: z.enum(["passive", "supporter"]),
-    quota: z.coerce.number().int().min(20).max(100000),
+    quota: z.preprocess(
+      value => (typeof value === "string" && value.trim() === ""
+        ? Number.NaN
+        : Number(value)),
+      z.number({ error: "required" }),
+    ),
     firstName: requiredLine(120),
     lastName: requiredLine(120),
     street: requiredLine(180),
@@ -47,6 +52,16 @@ export const membershipPayloadSchema = z
     const minQuota = data.memberType === "supporter"
       ? 50
       : 20;
+    if (!Number.isFinite(data.quota) || !Number.isInteger(data.quota) || data.quota > 100000) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["quota"],
+        message: data.memberType === "supporter"
+          ? "invalidQuotaSupporter"
+          : "invalidQuotaPassive",
+      });
+      return;
+    }
     if (data.quota < minQuota) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,

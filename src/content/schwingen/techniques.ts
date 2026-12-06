@@ -11,8 +11,8 @@ export const techniquesContent = {
   },
   overviewParagraphs: [
     {
-      it: "Il repertorio ufficiale comprende 48 mosse. Il manuale ESV illustra 124 esecuzioni fotografiche, considerando attacchi, difese, combinazioni e varianti.",
-      de: "Das offizielle Repertoire umfasst 48 Schwünge. Das ESV-Lehrbuch zeigt 124 fotografische Ausführungen mit Angriffen, Kontern, Kombinationen und Varianten.",
+      it: "Le sequenze del manuale federale raccolgono attacchi diretti, contromosse, combinazioni e varianti nate dalla pratica nel cerchio di segatura.",
+      de: "Die Bildreihen des Verbandslehrbuchs dokumentieren direkte Angriffe, Konter, Kombinationen und Varianten aus der Praxis im Sägemehlring.",
     },
     {
       it: "Un lottatore non deve padroneggiarle tutte: solitamente si specializza in quattro o cinque tecniche principali, che perfeziona in diverse varianti. Il suo repertorio deve permettergli di attaccare a destra, a sinistra, in avanti e all’indietro, adattandosi alla posizione e ai movimenti dell’avversario.",
@@ -197,7 +197,7 @@ export const techniquesContent = {
           step: 1,
           text: {
             it: "La destra cambia presa al pantalone; la sinistra passa sul dorso: doppia presa ai pantaloni.",
-            de: "Die rechte Hand wechselt den Hosengriff, die linke greift über den Rücken — doppelter Hosengriff.",
+            de: "Die rechte Hand wechselt den Hosengriff, die linke greift über den Rücken: doppelter Hosengriff.",
           },
           image: "/images/schwingen/p03-brienzer-1.webp",
           imageAlt: { it: "Brienzer in avanti, fase 1", de: "Brienzer vorwärts, Schritt 1" },

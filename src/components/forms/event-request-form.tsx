@@ -382,10 +382,11 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
               className="block cursor-pointer text-base leading-relaxed font-normal text-foreground"
             >
               {copy.consentPrefix}
-              {" "}
               <Link
                 href={routePath(locale, "privacy")}
-                className="text-primary underline underline-offset-4 hover:text-primary/80"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline underline-offset-4 hover:text-primary-hover"
               >
                 {copy.privacyLinkLabel}
               </Link>
@@ -397,6 +398,12 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
           )}
         </Field>
       </FieldGroup>
+
+      {Object.keys(errors).length > 0 && (
+        <Alert role="alert" variant="destructive">
+          <AlertDescription>{copy.validationSummary}</AlertDescription>
+        </Alert>
+      )}
 
       {status === "error" && fallbackMail && (
         <FormFallbackAlert

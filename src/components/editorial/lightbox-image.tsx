@@ -21,6 +21,7 @@ interface LightboxImageProps {
   closeLabel?: string;
   aspectClass?: string;
   unoptimized?: boolean;
+  priority?: boolean;
   className?: string;
 }
 
@@ -29,9 +30,10 @@ export function LightboxImage({
   alt,
   title,
   enlargeLabel,
-  closeLabel = "Close",
+  closeLabel = "Chiudi",
   aspectClass = "aspect-[16/10]",
   unoptimized = false,
+  priority = false,
   className,
 }: LightboxImageProps) {
   return (
@@ -48,6 +50,7 @@ export function LightboxImage({
             src={src}
             alt={alt}
             fill
+            priority={priority}
             unoptimized={unoptimized}
             sizes="(min-width: 1024px) 75vw, 100vw"
             className="object-contain p-3 sm:p-4"

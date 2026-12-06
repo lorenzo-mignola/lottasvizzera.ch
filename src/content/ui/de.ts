@@ -2,8 +2,7 @@ import type { SiteDictionary } from "./types";
 
 export const deDictionary: SiteDictionary = {
   meta: {
-    siteTitle: "TKSV",
-    homeTitle: "Schwingen im Tessin · TKSV — Training, Anlässe & Verein",
+    homeTitle: "Schwingen im Tessin · TKSV – Training, Anlässe & Verein",
     homeDescription:
       "Entdecke das Schwingen im Tessin: illustrierter Leitfaden zu Regeln und Schwüngen, kostenloses Training jeden Donnerstag in Sigirino, Anlässe und der TKSV.",
     schwingenTitle: "Was ist Schwingen? Regeln, Griffe, Feste & Werte · TKSV",
@@ -33,9 +32,9 @@ export const deDictionary: SiteDictionary = {
     contactsTitle: "Kontakt TKSV · Training, Mitgliedschaft & Anlässe",
     contactsDescription:
       "Schreibe dem TKSV oder kontaktiere direkt unsere Ansprechpersonen für ein Schnuppertraining in Sigirino, Mitgliedschaft, Anlässe und Partner.",
-    privacyTitle: "Datenschutz · TKSV",
+    privacyTitle: "Datenschutzerklärung und Cookies · TKSV",
     privacyDescription:
-      "Informationen zur Verarbeitung von Formulardaten beim TKSV und zu eingebetteten Inhalten auf lottasvizzera.ch.",
+      "Wie der Tessiner Kantonal-Schwingerverband (TKSV) Formulardaten verarbeitet und wie eingebettete Dienste auf lottasvizzera.ch funktionieren.",
   },
   nav: {
     skipToContent: "Zum Inhalt springen",
@@ -75,7 +74,7 @@ export const deDictionary: SiteDictionary = {
   },
   home: {
     heroLabel: "Tessiner Kantonal-Schwingerverband",
-    heroTitle: "Schwingen - auch im Tessin.",
+    heroTitle: "Schwingen – auch im Tessin.",
     heroLead:
       "Sägemehl unter den Füssen, Technik in jedem Griff und Respekt in jedem Handschlag. Entdecke den Schweizer Nationalsport und probiere ihn selbst aus.",
     heroFact: "Kostenloses Training jeden Donnerstag, 18:30-20:00 in der CMFG Arena Sigirino.",
@@ -104,7 +103,7 @@ export const deDictionary: SiteDictionary = {
     trainingLabel: "Im Tessin ausprobieren",
     trainingTitle: "Der erste Schritt führt ins Sägemehl.",
     trainingLead:
-      "Wir trainieren in unserer eigenen Schwinghalle in der CMFG Arena Sigirino. Schritt für Schritt lernst du die Griffe - die Ausrüstung stellt der Verband.",
+      "Wir trainieren in unserer eigenen Schwinghalle in der CMFG Arena Sigirino. Schritt für Schritt lernst du die Griffe; die Ausrüstung stellt der Verband.",
     trainingFacts: [
       { label: "Wann", value: "Jeden Donnerstag, 18:30-20:00" },
       { label: "Für wen", value: "Jungschwinger (8-15 Jahre) und Aktive (16+)" },
@@ -112,39 +111,27 @@ export const deDictionary: SiteDictionary = {
       { label: "Wo", value: "CMFG Arena, Via Ciossa 5, Sigirino" },
     ],
     trainingCta: "Zeiten, Halle und Anreise",
+    trainingEmailCta: "Per E-Mail schreiben",
     eventsLabel: "In der Region",
     eventsTitle: "Wir bringen das Schwingen an deinen Anlass oder in die Schule.",
     eventsLead:
       "Mit unserer 7-Meter-Schwingmatte zeigen wir Vorführungen und begleiten Schnupperangebote an Schulen, Dorffesten, Messen und Sporttagen.",
-    eventsPoints: [
-      "Live-Vorführungen mit unseren Schwingern",
-      "Sicheres Schnupperschwingen für Kinder, Jugendliche und Erwachsene",
-      "Einsätze an Schulen, Dorffesten und Messen im Tessin",
-    ],
     eventsCta: "Anlässe ansehen und anfragen",
     clubLabel: "Wer den Sport im Tessin trägt",
     clubTitle: "Der Tessiner Kantonal-Schwingerverband.",
     clubLead:
       "2012 gegründet und dem ISV sowie dem ESV angeschlossen, vereint der TKSV 10 Aktivschwinger, 7 Jungschwinger, 7 Vorstandsmitglieder und 287 Passivmitglieder.",
-    clubFactsSummary:
-      "Vom Neubeginn in Tenero über zwei Tessiner Kantonalschwingfeste bis zur eigenen Schwinghalle in Sigirino 2026.",
     clubAssociationLink: "Verein und Vorstand kennenlernen",
     clubHistoryLink: "Unsere Geschichte lesen",
-    clubPartnersHeading: "Unterstützt von regionalen Unternehmen",
+    clubPartnersHeading: "Unterstützt von regionalen Unternehmen.",
     clubPartnersLink: "Alle Partner und Kooperationen",
-    bannerLabel: "TKSV-Schwinghalle · CMFG Arena, Sigirino",
-    bannerTitle: "Das Sägemehl ist bereit. Komm diesen Donnerstag schnuppern.",
-    bannerBody:
-      "Keine Vorkenntnisse nötig, keine Gewichtsklassen - und die Schwinghosen stellen wir. Jungschwinger ab 8 Jahren und Aktive ab 16 Jahren trainieren kostenlos.",
-    bannerCta: "Infos zum Schnuppertraining",
-    bannerSecondaryCta: "Per E-Mail schreiben",
   },
   schwingen: {
     coverLabel: "Leitfaden Schwingen",
     coverTitle: "Im Sägemehlring, mitten in einer Tradition.",
     coverLead:
       "Von den alpinen Ursprüngen über Regeln und Hauptschwünge bis zu den Schwingfesten und Werten: alles, was den Schweizer Nationalsport ausmacht.",
-    ticinoLink: "Und im Tessin? Entdecke die Geschichte des TKSV",
+    ticinoLink: "Geschichte im Tessin lesen",
     chaptersNavLabel: "Schwingen entdecken",
     openChapter: "Mehr erfahren",
     previousChapter: "Zurück",
@@ -153,7 +140,7 @@ export const deDictionary: SiteDictionary = {
     techniquesHeading: "Sechs Techniken Schritt für Schritt",
     chapterCtaTitle: "Möchtest du das Gelesene live im Sägemehl ausprobieren?",
     chapterCtaBody:
-      "Jeden Donnerstag von 18:30 bis 20:00 Uhr in der TKSV-Schwinghalle in Sigirino lernst du die ersten Griffe unter Anleitung unserer Leiter - kostenlos ab 8 Jahren.",
+      "Jeden Donnerstag von 18:30 bis 20:00 Uhr in der TKSV-Schwinghalle in Sigirino lernst du die ersten Griffe unter Anleitung unserer Leiter, kostenlos ab 8 Jahren.",
     chapterCtaAction: "Trainings in Sigirino ansehen",
   },
   training: {
@@ -167,7 +154,7 @@ export const deDictionary: SiteDictionary = {
       { label: "Aktivschwinger", value: "Ab 16 Jahren" },
       { label: "Anlage", value: "Rund 60 m² Sägemehlplatz, Umkleideräume und sanitäre Anlagen" },
       { label: "Material", value: "Schwinghosen und Ausrüstung vom TKSV gestellt" },
-      { label: "Mitbringen", value: "Lange Sporthosen, robustes T-Shirt und saubere Turnschuhe (keine Vorkenntnisse nötig)" },
+      { label: "Mitbringen", value: "Lange Sporthosen, robustes T-Shirt, saubere Turnschuhe, Trinkflasche und Wechselkleidung (keine Vorkenntnisse nötig)" },
       { label: "Teilnahme", value: "Kostenlos" },
     ],
     freeNote:
@@ -179,7 +166,6 @@ export const deDictionary: SiteDictionary = {
     venueHeading: "CMFG Arena",
     venueBody:
       "Die TKSV-Schwinghalle befindet sich im Erdgeschoss der CMFG Arena in Sigirino (Monteceneri) und ist mit Auto oder ÖV gut erreichbar.",
-    mapsCta: "Route in Google Maps öffnen",
     accessHeading: "Vom Parkplatz zur Schwinghalle",
     accessBody:
       "Vom Haupteingang im Erdgeschoss dem Korridor bis zur Schwinghalle folgen. Die Zufahrt zur Tiefgarage befindet sich im Untergeschoss (-1).",
@@ -194,12 +180,12 @@ export const deDictionary: SiteDictionary = {
       {
         question: "Braucht man Vorkenntnisse oder eine bestimmte Statur?",
         answer:
-          "Nein. Im Schwingen gibt es keine Gewichtsklassen - entscheidend sind Gleichgewicht, Koordination und Technik. Wir beginnen Schritt für Schritt mit Grundlagen, sicherem Fallen und den ersten Griffen.",
+          "Nein. Im Schwingen gibt es keine Gewichtsklassen; entscheidend sind Gleichgewicht, Koordination und Technik. Wir beginnen Schritt für Schritt mit Grundlagen, sicherem Fallen und den ersten Griffen.",
       },
       {
         question: "Was muss ich ins erste Training mitbringen?",
         answer:
-          "Ein robustes T-Shirt (oder leichtes Sweatshirt), bequeme Sporthosen, eine Trinkflasche und Wechselkleidung. Die Schwinghosen aus Zwilch stellt der TKSV kostenlos zur Verfügung.",
+          "Lange Sporthosen, ein robustes T-Shirt (oder leichtes Sweatshirt), saubere Turnschuhe, eine Trinkflasche und Wechselkleidung. Die Schwinghosen aus Zwilch stellt der TKSV kostenlos zur Verfügung.",
       },
       {
         question: "Ist das Training wirklich kostenlos?",
@@ -243,9 +229,11 @@ export const deDictionary: SiteDictionary = {
       "Am 13. August 2012 gegründet, pflegt der Tessiner Kantonal-Schwingerverband den Sportbetrieb und die Verbundenheit mit der Region. Wir gehören dem Innerschweizer Schwingerverband (ISV) und dem Eidgenössischen Schwingerverband (ESV) an.",
       "Heute zählen wir 10 Aktivschwinger, 7 Jungschwinger, 7 Vorstandsmitglieder, 2 Ehrenmitglieder und 287 Passivmitglieder.",
     ],
+    milestonesSummary:
+      "Vom Neubeginn in Tenero über zwei Tessiner Kantonalschwingfeste bis zur eigenen Schwinghalle in Sigirino 2026.",
     teamHeading: "Unser Team",
     teamBody:
-      "Jung- und Aktivschwinger trainieren jeden Donnerstag gemeinsam in der Schwinghalle Sigirino - vereint durch Technik, Einsatz und Kameradschaft.",
+      "Jung- und Aktivschwinger trainieren jeden Donnerstag gemeinsam in der Schwinghalle Sigirino, vereint durch Technik, Einsatz und Kameradschaft.",
     committeeLabel: "Die Menschen hinter dem Verband",
     committeeHeading: "Der Vorstand",
     committeeLead:
@@ -266,12 +254,12 @@ export const deDictionary: SiteDictionary = {
     lead: "Unsere Partner gehören zum Vereinsleben. Ihr Beitrag ermöglicht die Nachwuchsförderung, den Betrieb der Halle und die Verbreitung des Schwingens im Tessin.",
     mainSponsorsHeading: "Hauptsponsor",
     visitWebsite: "Website besuchen",
-    supportersHeading: "Unterstützer",
+    supportersHeading: "Unterstützende Unternehmen",
     becomePartnerLabel: "Gemeinsam etwas aufbauen",
     becomePartnerHeading: "Werde unser Partner",
     becomePartnerBody:
       "Hilf uns, den Nachwuchs zu fördern und dem Schwingen im Tessin eine Zukunft zu geben. Vom Training über Schwingfeste bis zu Anlässen finden wir eine passende Partnerschaft.",
-    dossierCta: "Partner-Dossier herunterladen (PDF)",
+    dossierCta: "Partner-Dossier herunterladen (PDF, IT)",
     contactLabel: "Ansprechpartner für Partner",
   },
   documents: {
@@ -281,7 +269,6 @@ export const deDictionary: SiteDictionary = {
     yearPrefix: "Dokumente",
     othersTitle: "Verschiedene Dokumente",
     othersDescription: "Statuten, Formulare und allgemeine Verbandsunterlagen.",
-    openArchive: "Jahr öffnen",
     breadcrumbHome: "Startseite",
     breadcrumbSection: "Dokumente",
     otherYearsHeading: "Ein anderes Jahr ansehen",
@@ -298,39 +285,46 @@ export const deDictionary: SiteDictionary = {
     contactLabel: "Deine Ansprechperson",
     contactRole: "Caterina Lamoni Grogg · Sekretärin",
     pdfHintPrefix: "Möchtest du lieber das Papierformular ausfüllen? ",
-    pdfLinkLabel: "Original-PDF herunterladen",
+    pdfLinkLabel: "Original-PDF herunterladen (IT)",
     pdfHintSuffix: " und an das Sekretariat senden.",
   },
   contacts: {
     label: "Kontakt",
-    title: "Wir sehen uns im Sägemehl.",
-    lead: "Möchtest du ein Probetraining besuchen, uns unterstützen oder einen Anlass organisieren? Schreib uns - wir verbinden dich direkt mit der richtigen Person.",
+    title: "Schreib uns oder komm vorbei.",
+    lead: "Möchtest du ein Probetraining besuchen, uns unterstützen oder einen Anlass organisieren? Schreib uns: Wir verbinden dich direkt mit der richtigen Person.",
     directEmailLabel: "Allgemeine E-Mail",
     referentsHeading: "Ansprechpersonen nach Thema",
     referents: [
       {
         topic: "Training und Schnuppern",
         person: "Robin Crotta",
-        detail: "Technischer Leiter · +41 77 419 29 81",
-        href: "mailto:robcrotta@gmail.com",
+        role: "Technischer Leiter",
+        email: "robcrotta@gmail.com",
+        emailHref: "mailto:robcrotta@gmail.com",
+        phone: "+41 77 419 29 81",
       },
       {
         topic: "Mitgliedschaft und Sekretariat",
         person: "Caterina Lamoni Grogg",
-        detail: "Sekretärin · info@lottasvizzera.ch",
-        href: "mailto:info@lottasvizzera.ch?subject=F%C3%BCr%20Caterina%20Lamoni%20Grogg",
+        role: "Sekretärin",
+        email: "info@lottasvizzera.ch",
+        emailHref: "mailto:info@lottasvizzera.ch?subject=F%C3%BCr%20Caterina%20Lamoni%20Grogg",
       },
       {
         topic: "Partner und Sponsoring",
         person: "Boris Baroni",
-        detail: "Entwicklung und Partner · sviluppo@lottasvizzera.ch",
-        href: "mailto:sviluppo@lottasvizzera.ch",
+        role: "Entwicklung und Partner",
+        email: "sviluppo@lottasvizzera.ch",
+        emailHref: "mailto:sviluppo@lottasvizzera.ch",
+        phone: "+41 76 305 95 76",
       },
       {
         topic: "Präsidium",
         person: "Loris Di Pietro",
-        detail: "Präsident · +41 78 896 16 02",
-        href: "mailto:dipietro.loris@gmail.com",
+        role: "Präsident",
+        email: "dipietro.loris@gmail.com",
+        emailHref: "mailto:dipietro.loris@gmail.com",
+        phone: "+41 78 896 16 02",
       },
     ],
     allCommitteeCta: "Gesamten Vorstand ansehen",

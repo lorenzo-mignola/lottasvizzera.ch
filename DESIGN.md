@@ -1,6 +1,6 @@
 # ATLS / TKSV — Design System & Brand Guidelines
 
-> **Associazione Ticinese di Lotta Svizzera · Tessiner Kantonaler Schwingerverband**  
+> **Associazione Ticinese di Lotta Svizzera · Tessiner Kantonal-Schwingerverband**  
 > Documento canonico di identità visiva per il sito web (`lottasvizzera.ch`, Next.js + shadcn/ui Base UI) e base operativa per la creazione di **volantini, locandine, presentazioni e post social** (IT / DE).
 
 ---
@@ -79,7 +79,7 @@ Due sole famiglie variable font open-source (**SIL OFL 1.1**), self-hosted via `
 
 ## 4. Griglia, geometria e componenti Web (shadcn/ui Base UI)
 
-- **Container unico (`.wrap`):** `max-w-[1280px]` centrato, padding laterale `80px` (desktop), `48px` (tablet `640-1023`), `24px` (mobile `< 640`). Header, ogni sezione e Footer condividono esattamente gli stessi bordi sinistro e destro.
+- **Container unico (`.wrap`):** `max-w-[1360px]` centrato, padding laterale `48px` (desktop `≥ 1024`), `32px` (tablet `640-1023`), `20px` (mobile `< 640`). Header, ogni sezione e Footer condividono esattamente gli stessi bordi sinistro e destro.
 - **Griglia:** 12 colonne con `gap-6` (`24px`) su desktop e `gap-3` (`12px`) su mobile.
 - **Spaziature:** scala fissa `4, 8, 12, 16, 24, 32, 48, 64, 96, 128` (`gap-*` e `p-*`; mai `space-y-*`).
 - **Radius (scala unica):**
@@ -92,7 +92,7 @@ Due sole famiglie variable font open-source (**SIL OFL 1.1**), self-hosted via `
   - **Link testuale (`variant="link"`):** underline `1px` con animazione sinistra→destra.
   - Nessun bottone ghost decorativo, pill arrotondato o ombreggiato.
 - **Header & Footer:**
-  - Header fisso opaco `72px` (desktop) / `56px` (mobile) su `--background` con filetto `1px` inferiore. Nessun blur, trasparenza o cambio altezza allo scroll; nessun secondo elemento `sticky` sulla pagina.
+  - Header fisso opaco `80px` (desktop) / `64px` (mobile) su `--background` con filetto `1px` inferiore. Nessun blur, trasparenza o cambio altezza allo scroll; nessun secondo elemento `sticky` sulla pagina.
   - Footer unificato (`footer.closing`) fonde la chiusura/CTA finale sopra le colonne di navigazione e la riga legale (con `<details>` per i crediti fotografici).
 - **Preset shadcn/ui:** inizializzato con `npx shadcn@latest init --base base --preset sera --no-monorepo`, poi vincolato ai token CSS di questa specifica (`@theme inline` + `@utility type-*`, mai `--text-*` per evitare collisioni con `tailwind-merge`/`cn()`).
 

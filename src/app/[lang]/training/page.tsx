@@ -101,9 +101,9 @@ export default async function TrainingPage({
       />
 
       {/* Info pratiche + composizione fotografica palestra */}
-      <SectionShell surface="paper">
+      <SectionShell surface="sand">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-8 lg:col-span-5">
+          <div className="flex flex-col gap-8 lg:col-span-5">
             <h2 className="type-h2 text-foreground">
               {training.scheduleHeading}
             </h2>
@@ -117,19 +117,19 @@ export default async function TrainingPage({
                   <dt className="text-[0.9375rem] font-medium text-muted-foreground">
                     {row.label}
                   </dt>
-                  <dd className="type-body font-medium text-foreground tabular-nums sm:text-right">
+                  <dd className="type-body font-medium text-foreground sm:text-right">
                     {row.value}
                   </dd>
                 </div>
               ))}
             </dl>
 
-            <p className="border-l-2 border-primary pl-4 type-body text-foreground/90">
+            <p className="border-l-2 border-primary pl-4 type-body text-foreground">
               {training.freeNote}
             </p>
           </div>
 
-          <div className="space-y-5 lg:col-span-7">
+          <div className="flex flex-col gap-5 lg:col-span-7">
             <PhotoFrame
               src="/images/site/palestra-proiezione.webp"
               alt={
@@ -141,7 +141,7 @@ export default async function TrainingPage({
               priority
               sizes="(min-width: 1024px) 58vw, 100vw"
             />
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-3">
               <PhotoFrame
                 src="/images/site/schwinghosen-rastrelliera.webp"
                 alt={
@@ -150,7 +150,7 @@ export default async function TrainingPage({
                     : "Schwinghosen bereit in der Schwinghalle"
                 }
                 ratio="4/3"
-                sizes="(min-width: 1024px) 28vw, 50vw"
+                sizes="(min-width: 1024px) 19vw, (min-width: 640px) 32vw, 100vw"
               />
               <PhotoFrame
                 src="/images/site/prima-prova.webp"
@@ -160,28 +160,38 @@ export default async function TrainingPage({
                     : "Jugendliche beim Schnuppertraining im Sägemehl"
                 }
                 ratio="4/3"
-                sizes="(min-width: 1024px) 28vw, 50vw"
+                sizes="(min-width: 1024px) 19vw, (min-width: 640px) 32vw, 100vw"
+              />
+              <PhotoFrame
+                src="/images/site/allenamento-giovani.webp"
+                alt={
+                  lang === "it"
+                    ? "Allenamento dei giovani lottatori nella segatura"
+                    : "Nachwuchstraining im Sägemehl"
+                }
+                ratio="4/3"
+                sizes="(min-width: 1024px) 19vw, (min-width: 640px) 32vw, 100vw"
               />
             </div>
           </div>
         </div>
       </SectionShell>
 
-      {/* Momento tipografico + Sede CMFG Arena + Google Maps opt-in */}
-      <SectionShell surface="sand">
-        <div className="space-y-12">
+      {/* Momento tipografico + Sede CMFG Arena + Google Maps */}
+      <SectionShell surface="paper">
+        <div className="flex flex-col gap-12">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="space-y-4 lg:col-span-7">
+            <div className="flex flex-col gap-4 lg:col-span-7">
               <p className="type-label text-muted-foreground">
                 {training.venueLabel}
               </p>
-              <p className="type-display-moment text-foreground">
+              <h2 className="type-display-moment text-foreground">
                 {clubInfo.training.venue.shortHeadline}
-              </p>
-              <h2 className="type-h3 text-foreground">
-                {training.venueHeading}
               </h2>
-              <p className="type-body max-w-[62ch] text-foreground/90">
+              <h3 className="type-h3 text-foreground">
+                {training.venueHeading}
+              </h3>
+              <p className="type-body max-w-[62ch] text-foreground">
                 {training.venueBody}
               </p>
             </div>
@@ -210,14 +220,14 @@ export default async function TrainingPage({
       </SectionShell>
 
       {/* Piantina accesso e parcheggio con Lightbox */}
-      <SectionShell surface="paper">
+      <SectionShell surface="sand">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-4 lg:col-span-5">
+          <div className="flex flex-col gap-4 lg:col-span-5">
             <SectionHeader
               title={training.accessHeading}
               lead={training.accessBody}
             />
-            <p className="border-l-2 border-primary pl-4 type-body text-foreground/90">
+            <p className="border-l-2 border-primary pl-4 type-body text-foreground">
               {training.parkingNote}
             </p>
           </div>
@@ -240,9 +250,9 @@ export default async function TrainingPage({
       </SectionShell>
 
       {/* Domande frequenti sulla prima prova (editorial 2-col layout + FAQPage JSON-LD) */}
-      <SectionShell surface="sand">
+      <SectionShell surface="paper">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-6 lg:col-span-4">
+          <div className="flex flex-col gap-6 lg:col-span-4">
             <SectionHeader
               label={training.faqLabel}
               title={training.faqHeading}
@@ -258,12 +268,38 @@ export default async function TrainingPage({
 
           <dl className="divide-y divide-border border-t border-b border-border lg:col-span-8">
             {training.faqs.map(faq => (
-              <div key={faq.question} className="space-y-2 py-6">
+              <div key={faq.question} className="flex flex-col gap-2 py-6">
                 <dt className="font-serif text-xl text-foreground sm:text-2xl">
                   {faq.question}
                 </dt>
-                <dd className="type-body max-w-[62ch] text-foreground/90">
-                  {faq.answer}
+                <dd className="type-body max-w-[62ch] text-foreground">
+                  {faq.answer.includes(clubInfo.email)
+                    ? faq.answer.split(/(info@lottasvizzera\.ch|\+41 77 419 29 81)/g).map((part) => {
+                        if (part === clubInfo.email) {
+                          return (
+                            <a
+                              key={part}
+                              href={`mailto:${clubInfo.email}`}
+                              className="text-primary underline underline-offset-4 hover:text-primary-hover"
+                            >
+                              {part}
+                            </a>
+                          );
+                        }
+                        if (part === "+41 77 419 29 81") {
+                          return (
+                            <a
+                              key={part}
+                              href="tel:+41774192981"
+                              className="text-primary underline underline-offset-4 tabular-nums hover:text-primary-hover"
+                            >
+                              {part}
+                            </a>
+                          );
+                        }
+                        return <span key={part}>{part}</span>;
+                      })
+                    : faq.answer}
                 </dd>
               </div>
             ))}

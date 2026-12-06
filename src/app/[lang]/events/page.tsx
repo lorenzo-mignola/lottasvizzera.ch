@@ -71,17 +71,17 @@ export default async function EventsPage({
         lead={events.lead}
       />
 
-      <SectionShell surface="paper">
+      <SectionShell surface="sand">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-6 lg:col-span-6">
+          <div className="flex flex-col gap-6 lg:col-span-6">
             <h2 className="type-h2 text-foreground">
               {events.whatWeOfferHeading}
             </h2>
-            <p className="type-body max-w-[62ch] text-foreground/90">
+            <p className="type-body max-w-[62ch] text-foreground">
               {events.whatWeOfferBody}
             </p>
 
-            <ul className="space-y-3 border-t border-border pt-6 type-body text-foreground/90">
+            <ul className="flex flex-col gap-3 border-t border-border pt-6 type-body text-foreground">
               {events.points.map(point => (
                 <li key={point} className="flex gap-3">
                   <span
@@ -94,7 +94,7 @@ export default async function EventsPage({
             </ul>
           </div>
 
-          <div className="space-y-6 lg:col-span-6">
+          <div className="flex flex-col gap-6 lg:col-span-6">
             <PhotoFrame
               src="/images/site/tappetone.webp"
               alt={
@@ -120,7 +120,7 @@ export default async function EventsPage({
                     <dt className="text-[0.9375rem] font-medium text-muted-foreground">
                       {spec.label[lang]}
                     </dt>
-                    <dd className="type-body font-medium text-foreground tabular-nums sm:text-right">
+                    <dd className="type-body font-medium text-foreground sm:text-right">
                       {spec.value[lang]}
                     </dd>
                   </div>
@@ -131,7 +131,7 @@ export default async function EventsPage({
         </div>
       </SectionShell>
 
-      <SectionShell id="richiesta" surface="sand">
+      <SectionShell id="richiesta" surface="paper">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeader

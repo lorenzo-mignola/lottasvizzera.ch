@@ -45,6 +45,7 @@ export async function generateMetadata({
     description: dict.documents.othersDescription,
     itPath: routePath("it", "documentsOthers"),
     dePath: routePath("de", "documentsOthers"),
+    noIndex: true,
   });
 }
 

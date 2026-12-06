@@ -59,7 +59,7 @@ export const festivalsContent = {
         title: { it: "Il rametto · Zweig", de: "Der Zweig" },
         body: {
           it: "Premia i migliori giovani, generalmente il 30-40% dei partecipanti. Il primo rametto è un traguardo speciale nel loro percorso.",
-          de: "Auszeichnung für die besten Jungschwinger — in der Regel 30 bis 40 % der Teilnehmenden. Der erste Zweig ist ein besonderer Meilenstein.",
+          de: "Auszeichnung für die besten Jungschwinger, in der Regel 30 bis 40 % der Teilnehmenden. Der erste Zweig ist ein besonderer Meilenstein.",
         },
         image: "/images/schwingen/p05-zweig.webp",
         imageAlt: {
@@ -83,7 +83,7 @@ export const festivalsContent = {
   },
   levelsHeading: {
     it: "Le feste, dal club alla montagna",
-    de: "Die Schwingfeste — vom Klub bis auf den Berg",
+    de: "Die Schwingfeste, vom Klub bis auf den Berg",
   },
   levels: [
     {
@@ -92,7 +92,7 @@ export const festivalsContent = {
       body: [
         {
           it: "Molti club organizzano una propria festa: di sezione, al coperto o riservata ai non coronati. Non si assegnano corone: conta il piazzamento.",
-          de: "Viele Klubs organisieren eigene Anlässe: Klub-, Hallen- oder Nichtkranzerfeste. Es werden keine Kränze vergeben — im Vordergrund steht die Rangliste.",
+          de: "Viele Klubs organisieren eigene Anlässe: Klub-, Hallen- oder Nichtkranzerfeste. Es werden keine Kränze vergeben; im Vordergrund steht die Rangliste.",
         },
       ],
       image: "/images/schwingen/p05-festa-indoor.webp",
@@ -107,7 +107,7 @@ export const festivalsContent = {
       body: [
         {
           it: "Si svolgono solitamente ogni anno; in Ticino ogni tre anni e nel Giura ogni due. Partecipano anche lottatori degli altri cantoni della stessa associazione regionale.",
-          de: "Sie finden meist jährlich statt — im Tessin alle drei Jahre und im Jura alle zwei Jahre. Teilnahmeberechtigt sind auch Schwinger aus anderen Kantonen desselben Teilverbands.",
+          de: "Sie finden meist jährlich statt, im Tessin alle drei Jahre und im Jura alle zwei Jahre. Teilnahmeberechtigt sind auch Schwinger aus anderen Kantonen desselben Teilverbands.",
         },
       ],
       image: "/images/schwingen/p05-biasca-cantonale.webp",
@@ -166,7 +166,7 @@ export const festivalsContent = {
         body: [
           {
             it: "È l’appuntamento più prestigioso e l’unico con otto incontri. Dopo il settimo, i due migliori si affrontano nella finalissima: il vincitore diventa re della lotta svizzera, un titolo che conserva per tutta la vita.",
-            de: "Das bedeutendste Fest und das einzige mit acht Gängen. Nach dem siebten Gang treten die beiden Punktbesten im Schlussgang gegeneinander an: Der Sieger wird Schwingerkönig — ein Titel auf Lebenszeit.",
+            de: "Das bedeutendste Fest und das einzige mit acht Gängen. Nach dem siebten Gang treten die beiden Punktbesten im Schlussgang gegeneinander an: Der Sieger wird Schwingerkönig, ein Titel auf Lebenszeit.",
           },
           {
             it: "I migliori classificati ricevono la corona federale, il riconoscimento più alto dopo il titolo di re. Nel 2025 si sono sfidati 274 lottatori selezionati dalle cinque associazioni regionali, davanti a 56’500 spettatori nell’arena e a circa 350’000 visitatori durante i tre giorni.",
@@ -185,7 +185,7 @@ export const festivalsContent = {
         body: [
           {
             it: "Legata alla festa storica del 1805, riunisce circa 120 fra i migliori lottatori svizzeri. Non assegna corone: il prestigio è nella vittoria e nell’albo d’oro.",
-            de: "In der Tradition des historischen Fests von 1805 vereint der Unspunnen-Schwinget rund 120 der besten Schwinger des Landes. Es werden keine Kränze vergeben — das Prestige liegt im Festsieg.",
+            de: "In der Tradition des historischen Fests von 1805 vereint der Unspunnen-Schwinget rund 120 der besten Schwinger des Landes. Es werden keine Kränze vergeben: Das Prestige liegt im Festsieg.",
           },
         ],
         image: "/images/schwingen/p05-unspunnen-2017.webp",
@@ -200,7 +200,7 @@ export const festivalsContent = {
         body: [
           {
             it: "Soltanto i 60 migliori lottatori ricevono l’invito. La tradizione, sostenuta dalla Fondazione Huber-Fonds, ringrazia il lavoro di funzionari e volontari dei 133 club e delle associazioni mantello. I circa 10’000 biglietti vengono assegnati direttamente alle associazioni: non esiste vendita pubblica.",
-            de: "Nur die 60 besten Schwinger erhalten eine Einladung. Das vom Huber-Fonds getragene Fest dankt Funktionären und Freiwilligen der 133 Klubs und Verbände. Die rund 10’000 Tickets werden direkt über die Verbände vergeben — einen freien Vorverkauf gibt es nicht.",
+            de: "Nur die 60 besten Schwinger erhalten eine Einladung. Das vom Huber-Fonds getragene Fest dankt Funktionären und Freiwilligen der 133 Klubs und Verbände. Die rund 10’000 Tickets werden direkt über die Verbände vergeben; einen freien Vorverkauf gibt es nicht.",
           },
         ],
         image: "/images/schwingen/p05-kilchberg-originale.webp",

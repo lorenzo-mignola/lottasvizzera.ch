@@ -62,15 +62,15 @@ export const clubInfo = {
   matSpecs: [
     {
       label: { it: "Diametro esterno", de: "Aussendurchmesser" },
-      value: { it: "7,0 m", de: "7,0 m" },
+      value: { it: "7,0 m", de: "7.0 m" },
     },
     {
       label: { it: "Area di lotta interna", de: "Innenfläche" },
-      value: { it: "5,0 m", de: "5,0 m" },
+      value: { it: "5,0 m", de: "5.0 m" },
     },
     {
       label: { it: "Larghezza ingresso", de: "Einstiegsbreite" },
-      value: { it: "2,8 m", de: "2,8 m" },
+      value: { it: "2,8 m", de: "2.8 m" },
     },
     {
       label: { it: "Impiego", de: "Einsatz" },

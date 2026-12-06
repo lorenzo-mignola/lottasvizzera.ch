@@ -3,7 +3,7 @@ import type { TimelineEntry } from "./types";
 export const originsContent = {
   intro: {
     it: "Lo Schwingen non ha una singola data di nascita: è il risultato di una lunga evoluzione regionale, passata dalle comunità alpine alle grandi arene.",
-    de: "Das Schwingen hat kein einzelnes Gründungsdatum: Es ist aus einer langen regionalen Entwicklung hervorgegangen — von den Alpengemeinschaften bis in die grossen Arenen.",
+    de: "Das Schwingen hat kein einzelnes Gründungsdatum: Es ist aus einer langen regionalen Entwicklung hervorgegangen, von den Alpengemeinschaften bis in die grossen Arenen.",
   },
   milestones: [
     {
@@ -15,11 +15,11 @@ export const originsContent = {
       body: [
         {
           it: "Le origini non hanno una data precisa. Nella cattedrale di Losanna una raffigurazione del XIII secolo mostra due uomini afferrati agli abiti e alla cintura: una presa che ricorda la lotta svizzera. È una testimonianza storica, non una data di nascita.",
-          de: "Die Ursprünge lassen sich nicht auf ein genaues Jahr datieren. In der Kathedrale von Lausanne zeigt eine Darstellung aus dem 13. Jahrhundert zwei Männer, die sich an Kleidung und Gürtel fassen — ein Griff, der an das Schwingen erinnert. Es ist ein historisches Zeugnis, kein Gründungsdatum.",
+          de: "Die Ursprünge lassen sich nicht auf ein genaues Jahr datieren. In der Kathedrale von Lausanne zeigt eine Darstellung aus dem 13. Jahrhundert zwei Männer, die sich an Kleidung und Gürtel fassen: ein Griff, der an das Schwingen erinnert. Es ist ein historisches Zeugnis, kein Gründungsdatum.",
         },
         {
           it: "Questa forma di lotta si radica nella cultura alpina e pastorale. Era chiamata Hosenlupf, cioè «sollevamento per i pantaloni», e trovava spazio nelle feste alpine e rurali.",
-          de: "Diese Kampfform wurzelt in der alpinen und bäuerlichen Kultur. Man nannte sie Hosenlupf — das Anheben an den Hosen — und sie gehörte fest zu den Alp- und Dorffesten.",
+          de: "Diese Kampfform wurzelt in der alpinen und bäuerlichen Kultur. Man nannte sie Hosenlupf (das Anheben an den Hosen), und sie gehörte fest zu den Alp- und Dorffesten.",
         },
       ],
       image: "/images/schwingen/p01-losanna-medievale.webp",
@@ -143,7 +143,7 @@ export const originsContent = {
         title: { it: "Steinstossen · lancio della pietra", de: "Steinstossen" },
         body: {
           it: "L’atleta spinge una pietra il più lontano possibile, da fermo oppure con rincorsa. In Svizzera è documentato dal Medioevo e dal 1805 è legato alla festa di Unspunnen. La celebre pietra pesa 83,5 kg.",
-          de: "Der Athlet stösst einen Stein aus dem Stand oder mit Anlauf möglichst weit. In der Schweiz ist das Steinstossen seit dem Mittelalter belegt und seit 1805 eng mit dem Unspunnenfest verbunden. Der berühmte Unspunnenstein wiegt 83,5 kg.",
+          de: "Der Athlet stösst einen Stein aus dem Stand oder mit Anlauf möglichst weit. In der Schweiz ist das Steinstossen seit dem Mittelalter belegt und seit 1805 eng mit dem Unspunnenfest verbunden. Der berühmte Unspunnenstein wiegt 83.5 kg.",
         },
         image: "/images/schwingen/p01-lancio-pietra.webp",
         imageAlt: {

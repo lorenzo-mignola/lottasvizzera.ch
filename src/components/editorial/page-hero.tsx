@@ -10,7 +10,7 @@ interface HomeHeroProps {
   motto?: string;
   title: string;
   lead: string;
-  facts: Array<{ label: string; value: string; href?: string }>;
+  fact: { text: string; href?: string };
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   image: { src: string; alt: string };
@@ -21,7 +21,7 @@ export function HomeHero({
   motto,
   title,
   lead,
-  facts,
+  fact,
   primaryCta,
   secondaryCta,
   image,
@@ -29,12 +29,12 @@ export function HomeHero({
   return (
     <section
       data-enter
-      className="flex min-h-[100dvh] flex-col justify-center bg-background pt-20 pb-10 lg:pt-24 lg:pb-12"
+      className="flex flex-col justify-center bg-background pt-24 pb-12 lg:min-h-[100svh] lg:pt-28 lg:pb-14"
     >
-      <div className="wrap flex flex-col gap-10 lg:gap-12">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-6 lg:col-span-5">
-            <div data-enter-item="1" className="space-y-1.5">
+      <div className="wrap">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="flex flex-col gap-5 lg:col-span-5 lg:gap-6">
+            <div data-enter-item="1" className="flex flex-col gap-1">
               <p className="type-label text-primary">{label}</p>
               {motto && (
                 <p className="font-serif text-lg text-muted-foreground italic">
@@ -64,45 +64,37 @@ export function HomeHero({
                 {secondaryCta.label}
               </Button>
             </div>
+            <p
+              data-enter-item="3"
+              className="border-t border-border pt-4 type-small text-foreground"
+            >
+              {fact.href
+                ? (
+                    <Link
+                      href={fact.href}
+                      className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                    >
+                      {fact.text}
+                    </Link>
+                  )
+                : fact.text}
+            </p>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative aspect-[3/2] w-full overflow-hidden bg-secondary lg:aspect-auto lg:h-[min(64svh,600px)]">
+            <div className="relative aspect-[3/2] w-full overflow-hidden bg-secondary">
               <Image
                 data-enter-media
                 src={image.src}
                 alt={image.alt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 60vw, 100vw"
+                sizes="(min-width: 1024px) 58vw, 100vw"
                 className="object-cover"
               />
             </div>
           </div>
         </div>
-
-        <dl
-          data-enter-item="3"
-          className="grid gap-4 border-t border-border pt-6 sm:grid-cols-3 sm:gap-8"
-        >
-          {facts.map(fact => (
-            <div key={fact.label} className="space-y-1">
-              <dt className="type-label text-muted-foreground">{fact.label}</dt>
-              <dd className="text-base font-medium text-foreground tabular-nums">
-                {fact.href
-                  ? (
-                      <Link
-                        href={fact.href}
-                        className="m-link text-foreground hover:text-primary"
-                      >
-                        <span>{fact.value}</span>
-                      </Link>
-                    )
-                  : fact.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

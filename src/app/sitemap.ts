@@ -1,15 +1,14 @@
 import type { MetadataRoute } from "next";
 import type { RouteKey } from "@/lib/routes";
-import { documentYears } from "@/content/documents";
 import {
   chapterKeys,
   chapterPath,
-  documentYearPath,
   routePath,
   SITE_URL,
 } from "@/lib/routes";
+import { CONTENT_LAST_MODIFIED_ISO } from "@/lib/seo";
 
-const SITE_LAST_MODIFIED = new Date("2026-12-06");
+const SITE_LAST_MODIFIED = new Date(CONTENT_LAST_MODIFIED_ISO);
 
 const topLevelRoutes: RouteKey[] = [
   "home",
@@ -20,7 +19,6 @@ const topLevelRoutes: RouteKey[] = [
   "history",
   "partners",
   "documents",
-  "documentsOthers",
   "membership",
   "contacts",
   "privacy",
@@ -37,7 +35,9 @@ function pairEntry(
   const alternates = {
     languages: {
       "it-CH": itUrl,
+      "it": itUrl,
       "de-CH": deUrl,
+      "de": deUrl,
       "x-default": itUrl,
     },
   };
@@ -89,17 +89,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         chapterPath("de", chapter),
         0.85,
         "monthly",
-      ),
-    );
-  }
-
-  for (const year of documentYears) {
-    entries.push(
-      ...pairEntry(
-        documentYearPath("it", year),
-        documentYearPath("de", year),
-        0.4,
-        "yearly",
       ),
     );
   }

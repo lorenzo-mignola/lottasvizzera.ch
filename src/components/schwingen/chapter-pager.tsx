@@ -56,7 +56,7 @@ export function ChapterPager({ locale, current, labels }: ChapterPagerProps) {
                   <span className="font-serif text-xl text-foreground group-hover:text-primary">
                     {locale === "it"
                       ? "Guida alla lotta svizzera"
-                      : "Einführung ins Schwingen"}
+                      : "Leitfaden Schwingen"}
                   </span>
                 </Link>
               )}

@@ -11,7 +11,11 @@ import { Button } from "@/components/ui/button";
 import { schwingenChapters } from "@/content/schwingen/chapters";
 import { getDictionary } from "@/content/ui";
 import { chapterPath, routePath } from "@/lib/routes";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionJsonLd,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { isLocale } from "@/types/locale";
 
 export async function generateMetadata({
@@ -64,9 +68,22 @@ export default async function SchwingenOverviewPage({
     },
   ]);
 
+  const collectionLd = buildCollectionJsonLd({
+    locale: lang,
+    name: schwingen.coverTitle,
+    description: dict.meta.schwingenDescription,
+    path: routePath(lang, "schwingen"),
+    items: schwingenChapters.map(chapter => ({
+      name: chapter.title[lang],
+      description: chapter.summary[lang],
+      path: chapterPath(lang, chapter.key),
+    })),
+  });
+
   return (
     <>
       <JsonLd data={breadcrumbLd} />
+      <JsonLd data={collectionLd} />
 
       <InnerHero
         label={schwingen.coverLabel}
@@ -92,7 +109,7 @@ export default async function SchwingenOverviewPage({
 
       <SectionShell surface="paper" spacing="compact">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {schwingenChapters.map(chapter => (
+          {schwingenChapters.map((chapter, idx) => (
             <Link
               key={chapter.key}
               href={chapterPath(lang, chapter.key)}
@@ -102,6 +119,7 @@ export default async function SchwingenOverviewPage({
                 src={chapter.coverImage}
                 alt={chapter.coverAlt[lang]}
                 ratio="3/2"
+                priority={idx < 3}
                 zoomable
                 sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
               />

@@ -79,9 +79,10 @@ export default async function MembershipPage({
               alt={
                 lang === "it"
                   ? "Comunità e amicizia nella palestra di lotta svizzera ATLS"
-                  : "Gemeinschaft und Freundschaft im TKSV-Schwingkeller"
+                  : "Gemeinschaft und Freundschaft in der TKSV-Schwinghalle"
               }
               ratio="3/2"
+              objectPosition="object-top"
               priority
               sizes="(min-width: 1024px) 40vw, 100vw"
             />
@@ -112,14 +113,13 @@ export default async function MembershipPage({
                 </a>
               </div>
 
-              <p className="border-t border-border pt-4 text-base text-foreground/85">
+              <p className="border-t border-border pt-4 text-base text-foreground">
                 {membership.pdfHintPrefix}
-                {" "}
                 <a
                   href={clubInfo.membership.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary underline underline-offset-4 hover:text-primary/80"
+                  className="text-primary underline underline-offset-4 hover:text-primary-hover"
                 >
                   {membership.pdfLinkLabel}
                 </a>
