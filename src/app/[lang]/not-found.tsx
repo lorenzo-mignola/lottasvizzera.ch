@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { getDictionary } from "@/content/ui";
+import { getSystemContent } from "@/content/shared/system";
 import { routePath } from "@/lib/routes";
 import { defaultLocale, isLocale } from "@/types/locale";
 
@@ -15,23 +15,23 @@ export default function LocaleNotFoundPage() {
   const locale = isLocale(rawLang)
     ? rawLang
     : defaultLocale;
-  const dict = getDictionary(locale);
+  const { notFound } = getSystemContent(locale);
 
   return (
     <section className="flex min-h-[70svh] items-center bg-background pt-32 pb-20">
       <div className="wrap">
         <div className="flex max-w-2xl flex-col gap-6">
           <p className="type-label text-primary">404</p>
-          <h1 className="type-hero text-foreground">{dict.notFound.title}</h1>
+          <h1 className="type-hero text-foreground">{notFound.title}</h1>
           <p className="type-lead max-w-[62ch] text-foreground">
-            {dict.notFound.body}
+            {notFound.body}
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Button
               nativeButton={false}
               render={<Link href={routePath(locale, "home")} />}
             >
-              {dict.notFound.backHome}
+              {notFound.backHome}
             </Button>
           </div>
         </div>

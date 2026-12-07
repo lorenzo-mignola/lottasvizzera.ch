@@ -1,46 +1,40 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
 import { SectionShell } from "@/components/layout/section-shell";
 import { ChapterNav } from "@/components/schwingen/chapter-nav";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
-import { schwingenChapters } from "@/content/schwingen/chapters";
-import { getDictionary } from "@/content/ui";
-import { chapterPath, routePath } from "@/lib/routes";
+import { getSchwingenPageContent } from "@/content/pages/schwingen";
+import { schwingenChapters } from "@/content/pages/schwingen/chapters";
+import { getNavigationContent } from "@/content/shared/navigation";
 import {
-  buildBreadcrumbJsonLd,
-  buildCollectionJsonLd,
-  buildPageMetadata,
-} from "@/lib/seo";
-import { isLocale } from "@/types/locale";
+  buildHomeBreadcrumbs,
+  requireLocale,
+  resolveLocale,
+} from "@/lib/page-helpers";
+import { chapterPath, routePath } from "@/lib/routes";
+import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
+  const lang = await resolveLocale(params);
+  if (!lang) {
     return {};
   }
-  const dict = getDictionary(lang);
+  const content = getSchwingenPageContent(lang);
   return buildPageMetadata({
     locale: lang,
-    title: dict.meta.schwingenTitle,
-    description: dict.meta.schwingenDescription,
+    title: content.meta.title,
+    description: content.meta.description,
     itPath: routePath("it", "schwingen"),
     dePath: routePath("de", "schwingen"),
-    image: {
-      url: "/images/site/mani-segatura.webp",
-      alt:
-        lang === "it"
-          ? "Mani nella segatura prima di un incontro di lotta svizzera"
-          : "Hände im Sägemehl vor einem Schwinggang",
-    },
+    image: content.meta.ogImage,
   });
 }
 
@@ -49,29 +43,21 @@ export default async function SchwingenOverviewPage({
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
-    notFound();
-  }
+  const lang = await requireLocale(params);
+  const content = getSchwingenPageContent(lang);
+  const nav = getNavigationContent(lang);
 
-  const dict = getDictionary(lang);
-  const { schwingen } = dict;
-
-  const breadcrumbLd = buildBreadcrumbJsonLd([
+  const breadcrumbLd = buildHomeBreadcrumbs(lang, [
     {
-      name: dict.documents.breadcrumbHome,
-      path: routePath(lang, "home"),
-    },
-    {
-      name: dict.nav.schwingen,
+      name: nav.schwingen,
       path: routePath(lang, "schwingen"),
     },
   ]);
 
   const collectionLd = buildCollectionJsonLd({
     locale: lang,
-    name: schwingen.coverTitle,
-    description: dict.meta.schwingenDescription,
+    name: content.coverTitle,
+    description: content.meta.description,
     path: routePath(lang, "schwingen"),
     items: schwingenChapters.map(chapter => ({
       name: chapter.title[lang],
@@ -86,16 +72,16 @@ export default async function SchwingenOverviewPage({
       <JsonLd data={collectionLd} />
 
       <InnerHero
-        label={schwingen.coverLabel}
-        title={schwingen.coverTitle}
-        lead={schwingen.coverLead}
+        label={content.coverLabel}
+        title={content.coverTitle}
+        lead={content.coverLead}
         actions={(
           <Button
             variant="outline"
             nativeButton={false}
             render={<Link href={routePath(lang, "history")} />}
           >
-            <span>{schwingen.ticinoLink}</span>
+            <span>{content.ticinoLink}</span>
             <ArrowRight className="m-arrow" data-icon="inline-end" />
           </Button>
         )}
@@ -103,8 +89,8 @@ export default async function SchwingenOverviewPage({
 
       <ChapterNav
         locale={lang}
-        ariaLabel={schwingen.chaptersNavLabel}
-        overviewLabel={schwingen.backToOverview}
+        ariaLabel={content.chaptersNavLabel}
+        overviewLabel={content.pager.backToOverview}
       />
 
       <SectionShell surface="paper" spacing="compact">
@@ -133,7 +119,7 @@ export default async function SchwingenOverviewPage({
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-base font-medium text-primary">
-                  <span>{schwingen.openChapter}</span>
+                  <span>{content.openChapter}</span>
                   <ArrowRight className="m-arrow size-4" aria-hidden="true" />
                 </span>
               </div>

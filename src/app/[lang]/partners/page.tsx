@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { FileDown } from "lucide-react";
-import { notFound } from "next/navigation";
 import { CommitteeMemberCard } from "@/components/editorial/committee-member-card";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { PartnerGrid } from "@/components/editorial/partner-grid";
@@ -8,28 +7,34 @@ import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
-import { clubInfo } from "@/content/club";
-import { committeeMembers } from "@/content/committee";
-import { partners as partnersData } from "@/content/partners";
-import { getDictionary } from "@/content/ui";
+import { clubInfo } from "@/content/data/club";
+import { getCommitteeMember } from "@/content/data/committee";
+import { partners as partnersData } from "@/content/data/partners";
+import { getAssociationPageContent } from "@/content/pages/association";
+import { getPartnersPageContent } from "@/content/pages/partners";
+import { getNavigationContent } from "@/content/shared/navigation";
+import {
+  buildHomeBreadcrumbs,
+  requireLocale,
+  resolveLocale,
+} from "@/lib/page-helpers";
 import { routePath } from "@/lib/routes";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { isLocale } from "@/types/locale";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
+  const lang = await resolveLocale(params);
+  if (!lang) {
     return {};
   }
-  const dict = getDictionary(lang);
+  const content = getPartnersPageContent(lang);
   return buildPageMetadata({
     locale: lang,
-    title: dict.meta.partnersTitle,
-    description: dict.meta.partnersDescription,
+    title: content.meta.title,
+    description: content.meta.description,
     itPath: routePath("it", "partners"),
     dePath: routePath("de", "partners"),
   });
@@ -40,22 +45,15 @@ export default async function PartnersPage({
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
-    notFound();
-  }
+  const lang = await requireLocale(params);
+  const content = getPartnersPageContent(lang);
+  const { writeViaClub } = getAssociationPageContent(lang);
+  const nav = getNavigationContent(lang);
+  const partnerContact = getCommitteeMember("boris");
 
-  const dict = getDictionary(lang);
-  const { partners } = dict;
-  const boris = committeeMembers.find(m => m.id === "boris");
-
-  const breadcrumbLd = buildBreadcrumbJsonLd([
+  const breadcrumbLd = buildHomeBreadcrumbs(lang, [
     {
-      name: dict.documents.breadcrumbHome,
-      path: routePath(lang, "home"),
-    },
-    {
-      name: dict.nav.partners,
+      name: nav.partners,
       path: routePath(lang, "partners"),
     },
   ]);
@@ -64,18 +62,18 @@ export default async function PartnersPage({
     <>
       <JsonLd data={breadcrumbLd} />
       <InnerHero
-        label={partners.label}
-        title={partners.title}
-        lead={partners.lead}
+        label={content.label}
+        title={content.title}
+        lead={content.lead}
       />
 
       <SectionShell surface="paper">
         <PartnerGrid
           partners={partnersData}
           locale={lang}
-          mainHeading={partners.mainSponsorsHeading}
-          supportersHeading={partners.supportersHeading}
-          visitLabel={partners.visitWebsite}
+          mainHeading={content.mainSponsorsHeading}
+          supportersHeading={content.supportersHeading}
+          visitLabel={content.visitWebsite}
         />
       </SectionShell>
 
@@ -83,9 +81,9 @@ export default async function PartnersPage({
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="space-y-6 lg:col-span-7">
             <SectionHeader
-              label={partners.becomePartnerLabel}
-              title={partners.becomePartnerHeading}
-              lead={partners.becomePartnerBody}
+              label={content.becomePartnerLabel}
+              title={content.becomePartnerHeading}
+              lead={content.becomePartnerBody}
               inverted
             />
             <div>
@@ -101,23 +99,21 @@ export default async function PartnersPage({
                 )}
               >
                 <FileDown data-icon="inline-start" />
-                <span>{partners.dossierCta}</span>
+                <span>{content.dossierCta}</span>
               </Button>
             </div>
           </div>
 
-          {boris && (
-            <div className="space-y-3 lg:col-span-5">
-              <p className="type-label text-primary-foreground/80">
-                {partners.contactLabel}
-              </p>
-              <CommitteeMemberCard
-                member={boris}
-                locale={lang}
-                writeViaClubLabel={dict.association.writeViaClub}
-              />
-            </div>
-          )}
+          <div className="space-y-3 lg:col-span-5">
+            <p className="type-label text-primary-foreground/80">
+              {content.contactLabel}
+            </p>
+            <CommitteeMemberCard
+              member={partnerContact}
+              locale={lang}
+              writeViaClubLabel={writeViaClub}
+            />
+          </div>
         </div>
       </SectionShell>
     </>

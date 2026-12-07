@@ -1,6 +1,6 @@
 "use client";
 
-import type { SiteDictionary } from "@/content/ui/types";
+import type { NavigationContent } from "@/content/shared/navigation";
 import type { Locale } from "@/types/locale";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,7 +10,7 @@ import { AssociationMenu } from "./association-menu";
 
 interface DesktopNavLinksProps {
   locale: Locale;
-  nav: SiteDictionary["nav"];
+  nav: NavigationContent;
 }
 
 export function DesktopNavLinks({ locale, nav }: DesktopNavLinksProps) {

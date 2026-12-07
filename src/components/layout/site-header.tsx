@@ -1,4 +1,4 @@
-import type { SiteDictionary } from "@/content/ui/types";
+import type { NavigationContent } from "@/content/shared/navigation";
 import type { Locale } from "@/types/locale";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +10,7 @@ import { MobileNavSheet } from "./mobile-nav-sheet";
 
 interface SiteHeaderProps {
   locale: Locale;
-  nav: SiteDictionary["nav"];
+  nav: NavigationContent;
 }
 
 export function SiteHeader({ locale, nav }: SiteHeaderProps) {

@@ -215,5 +215,23 @@ export const festivalsContent = {
       it: "Christian Stucki è l’unico lottatore ad avere vinto tutte e tre le feste di carattere federale: ESAF, Unspunnen e Kilchberg.",
       de: "Christian Stucki ist der einzige Schwinger, der alle drei Feste mit eidgenössischem Charakter gewonnen hat: ESAF, Unspunnen und Kilchberg.",
     },
+    liveSeason: {
+      label: {
+        it: "Segui la stagione dal vivo",
+        de: "Die Saison live verfolgen",
+      },
+      body: {
+        it: "Calendari ufficiali delle feste svizzere e aggiornamenti sulle gare dei lottatori ticinesi.",
+        de: "Offizielle Schwingfest-Kalender und Neuigkeiten zu den Wettkämpfen der Tessiner Schwinger.",
+      },
+      esvCalendarLabel: {
+        it: "Calendario ESV",
+        de: "ESV-Kalender",
+      },
+      isvFestivalsLabel: {
+        it: "Feste ISV",
+        de: "ISV-Feste",
+      },
+    },
   },
 };

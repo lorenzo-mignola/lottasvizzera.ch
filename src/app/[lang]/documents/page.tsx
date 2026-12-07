@@ -1,33 +1,33 @@
 import type { Metadata } from "next";
 import { ArrowRight, FolderOpen } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { SectionShell } from "@/components/layout/section-shell";
 import { JsonLd } from "@/components/seo/json-ld";
-import { documentYears } from "@/content/documents";
-import { getDictionary } from "@/content/ui";
+import { documentYears } from "@/content/data/documents";
+import { getDocumentsPageContent } from "@/content/pages/documents";
 import {
-  documentYearPath,
-  routePath,
-} from "@/lib/routes";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { isLocale } from "@/types/locale";
+  buildHomeBreadcrumbs,
+  requireLocale,
+  resolveLocale,
+} from "@/lib/page-helpers";
+import { documentYearPath, routePath } from "@/lib/routes";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
+  const lang = await resolveLocale(params);
+  if (!lang) {
     return {};
   }
-  const dict = getDictionary(lang);
+  const content = getDocumentsPageContent(lang);
   return buildPageMetadata({
     locale: lang,
-    title: dict.meta.documentsTitle,
-    description: dict.meta.documentsDescription,
+    title: content.meta.title,
+    description: content.meta.description,
     itPath: routePath("it", "documents"),
     dePath: routePath("de", "documents"),
   });
@@ -38,21 +38,12 @@ export default async function DocumentsIndexPage({
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
-    notFound();
-  }
+  const lang = await requireLocale(params);
+  const content = getDocumentsPageContent(lang);
 
-  const dict = getDictionary(lang);
-  const { documents } = dict;
-
-  const breadcrumbLd = buildBreadcrumbJsonLd([
+  const breadcrumbLd = buildHomeBreadcrumbs(lang, [
     {
-      name: documents.breadcrumbHome,
-      path: routePath(lang, "home"),
-    },
-    {
-      name: documents.breadcrumbSection,
+      name: content.breadcrumbSection,
       path: routePath(lang, "documents"),
     },
   ]);
@@ -61,9 +52,9 @@ export default async function DocumentsIndexPage({
     <>
       <JsonLd data={breadcrumbLd} />
       <InnerHero
-        label={documents.label}
-        title={documents.title}
-        lead={documents.lead}
+        label={content.label}
+        title={content.title}
+        lead={content.lead}
       />
 
       <SectionShell surface="paper">
@@ -76,7 +67,7 @@ export default async function DocumentsIndexPage({
             >
               <div className="flex flex-col gap-1">
                 <p className="type-label text-muted-foreground">
-                  {documents.yearPrefix}
+                  {content.yearPrefix}
                 </p>
                 <p className="type-stat text-foreground group-hover:text-primary">
                   {year}
@@ -99,10 +90,10 @@ export default async function DocumentsIndexPage({
               </div>
               <div className="flex flex-col gap-1">
                 <h2 className="font-serif text-xl leading-snug text-foreground group-hover:text-primary">
-                  {documents.othersTitle}
+                  {content.othersTitle}
                 </h2>
                 <p className="type-small text-foreground">
-                  {documents.othersDescription}
+                  {content.othersDescription}
                 </p>
               </div>
             </div>

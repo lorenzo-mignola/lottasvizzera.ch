@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { SectionShell } from "@/components/layout/section-shell";
 import { JsonLd } from "@/components/seo/json-ld";
-import { privacyContent } from "@/content/privacy";
-import { getDictionary } from "@/content/ui";
+import { getPrivacyPageContent } from "@/content/pages/privacy";
+import {
+  buildHomeBreadcrumbs,
+  requireLocale,
+  resolveLocale,
+} from "@/lib/page-helpers";
 import { routePath } from "@/lib/routes";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { isLocale } from "@/types/locale";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
+  const lang = await resolveLocale(params);
+  if (!lang) {
     return {};
   }
-  const dict = getDictionary(lang);
+  const content = getPrivacyPageContent(lang);
   return buildPageMetadata({
     locale: lang,
-    title: dict.meta.privacyTitle,
-    description: dict.meta.privacyDescription,
+    title: content.meta.title,
+    description: content.meta.description,
     itPath: routePath("it", "privacy"),
     dePath: routePath("de", "privacy"),
   });
@@ -34,19 +36,10 @@ export default async function PrivacyPage({
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
-    notFound();
-  }
+  const lang = await requireLocale(params);
+  const content = getPrivacyPageContent(lang);
 
-  const dict = getDictionary(lang);
-  const content = privacyContent[lang];
-
-  const breadcrumbLd = buildBreadcrumbJsonLd([
-    {
-      name: dict.documents.breadcrumbHome,
-      path: routePath(lang, "home"),
-    },
+  const breadcrumbLd = buildHomeBreadcrumbs(lang, [
     {
       name: content.title,
       path: routePath(lang, "privacy"),

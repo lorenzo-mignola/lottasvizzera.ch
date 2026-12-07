@@ -1,7 +1,17 @@
-import type { LocalizedText } from "@/types/locale";
+import type { Locale, LocalizedText } from "@/types/locale";
+import { clubInfo } from "./club";
+
+export type CommitteeMemberId
+  = | "loris"
+    | "paolo"
+    | "caterina"
+    | "diego"
+    | "robin"
+    | "boris"
+    | "georges";
 
 export interface CommitteeMember {
-  id: string;
+  id: CommitteeMemberId;
   name: string;
   initials: string;
   role: LocalizedText;
@@ -84,6 +94,30 @@ export const committeeMembers: CommitteeMember[] = [
     },
   },
 ];
+
+const committeeById: Record<CommitteeMemberId, CommitteeMember> = Object.fromEntries(
+  committeeMembers.map(member => [member.id, member]),
+) as Record<CommitteeMemberId, CommitteeMember>;
+
+export function getCommitteeMember(id: CommitteeMemberId): CommitteeMember {
+  return committeeById[id];
+}
+
+export function getCommitteeEmailDisplay(member: CommitteeMember): string {
+  return member.email ?? clubInfo.email;
+}
+
+export function getCommitteeMailtoHref(
+  member: CommitteeMember,
+  locale: Locale,
+): string {
+  if (member.email) {
+    return `mailto:${member.email}`;
+  }
+  return member.mailtoSubject
+    ? `mailto:${clubInfo.email}?subject=${encodeURIComponent(member.mailtoSubject[locale])}`
+    : `mailto:${clubInfo.email}`;
+}
 
 export const honourMembers: HonourMember[] = [
   {

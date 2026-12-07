@@ -1,41 +1,39 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { TimelineList } from "@/components/editorial/timeline-list";
 import { SectionShell } from "@/components/layout/section-shell";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
-import { historyMilestones } from "@/content/history";
-import { getDictionary } from "@/content/ui";
+import { historyMilestones } from "@/content/data/history";
+import { getHistoryPageContent } from "@/content/pages/history";
+import { getNavigationContent } from "@/content/shared/navigation";
+import {
+  buildHomeBreadcrumbs,
+  requireLocale,
+  resolveLocale,
+} from "@/lib/page-helpers";
 import { routePath } from "@/lib/routes";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { isLocale } from "@/types/locale";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
+  const lang = await resolveLocale(params);
+  if (!lang) {
     return {};
   }
-  const dict = getDictionary(lang);
+  const content = getHistoryPageContent(lang);
   return buildPageMetadata({
     locale: lang,
-    title: dict.meta.historyTitle,
-    description: dict.meta.historyDescription,
+    title: content.meta.title,
+    description: content.meta.description,
     itPath: routePath("it", "history"),
     dePath: routePath("de", "history"),
-    image: {
-      url: "/images/history/storia-tappa-7.webp",
-      alt:
-        lang === "it"
-          ? "Seconda Festa cantonale ticinese di lotta svizzera a Biasca nel 2025"
-          : "Zweites Tessiner Kantonalschwingfest in Biasca 2025",
-    },
+    image: content.meta.ogImage,
   });
 }
 
@@ -44,30 +42,22 @@ export default async function HistoryPage({
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
-    notFound();
-  }
+  const lang = await requireLocale(params);
+  const content = getHistoryPageContent(lang);
+  const nav = getNavigationContent(lang);
 
-  const dict = getDictionary(lang);
-  const { history } = dict;
-
-  const rows = historyMilestones.map(m => ({
-    id: m.id,
-    year: m.period[lang],
-    title: m.title[lang],
-    paragraphs: [m.body[lang]],
-    image: m.image,
-    imageAlt: m.alt[lang],
+  const rows = historyMilestones.map(milestone => ({
+    id: milestone.id,
+    year: milestone.period[lang],
+    title: milestone.title[lang],
+    paragraphs: [milestone.body[lang]],
+    image: milestone.image,
+    imageAlt: milestone.alt[lang],
   }));
 
-  const breadcrumbLd = buildBreadcrumbJsonLd([
+  const breadcrumbLd = buildHomeBreadcrumbs(lang, [
     {
-      name: dict.documents.breadcrumbHome,
-      path: routePath(lang, "home"),
-    },
-    {
-      name: dict.nav.history,
+      name: nav.history,
       path: routePath(lang, "history"),
     },
   ]);
@@ -76,16 +66,16 @@ export default async function HistoryPage({
     <>
       <JsonLd data={breadcrumbLd} />
       <InnerHero
-        label={history.label}
-        title={history.title}
-        lead={history.lead}
+        label={content.label}
+        title={content.title}
+        lead={content.lead}
         actions={(
           <Button
             variant="outline"
             nativeButton={false}
             render={<Link href={routePath(lang, "schwingen")} />}
           >
-            <span>{history.schwingenCta}</span>
+            <span>{content.schwingenCta}</span>
             <ArrowRight className="m-arrow" data-icon="inline-end" />
           </Button>
         )}

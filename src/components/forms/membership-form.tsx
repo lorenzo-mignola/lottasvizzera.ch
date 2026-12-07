@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import type { SiteDictionary } from "@/content/ui/types";
+import type { FormsContent } from "@/content/shared/forms";
 import type { Locale } from "@/types/locale";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -26,12 +26,13 @@ import { FormFallbackAlert } from "./form-fallback-alert";
 
 interface MembershipFormProps {
   locale: Locale;
-  copy: SiteDictionary["forms"];
+  copy: FormsContent;
+  clubEmail: string;
 }
 
 type FieldErrors = Record<string, string>;
 
-export function MembershipForm({ locale, copy }: MembershipFormProps) {
+export function MembershipForm({ locale, copy, clubEmail }: MembershipFormProps) {
   const [startedAt] = useState<number>(() => Date.now());
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -420,6 +421,7 @@ export function MembershipForm({ locale, copy }: MembershipFormProps) {
 
       {status === "error" && fallbackMail && (
         <FormFallbackAlert
+          clubEmail={clubEmail}
           title={copy.errorTitle}
           intro={copy.errorFallbackIntro}
           subject={fallbackMail.subject}

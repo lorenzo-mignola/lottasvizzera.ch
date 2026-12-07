@@ -17,6 +17,18 @@ export const federationContent = {
     it: "Mappa svizzera delle cinque associazioni regionali ESV (BKSV, ISV, NOSV, NWSV, SWSV)",
     de: "Schweizer Karte der fünf ESV-Teilverbände (BKSV, ISV, NOSV, NWSV, SWSV)",
   },
+  mapLegendHeading: {
+    it: "Legenda · 5 associazioni regionali",
+    de: "Legende · 5 Teilverbände",
+  },
+  ticinoRegionNote: {
+    it: "Include il Canton Ticino (ATLS)",
+    de: "Inklusive Kanton Tessin (TKSV)",
+  },
+  esvFootnote: {
+    it: "Tutte le cinque associazioni regionali fanno capo all’Eidgenössischer Schwingerverband (ESV).",
+    de: "Alle fünf Teilverbände sind unter dem Dach des Eidgenössischen Schwingerverbands (ESV) vereint.",
+  },
   regions: [
     {
       code: "BKSV",

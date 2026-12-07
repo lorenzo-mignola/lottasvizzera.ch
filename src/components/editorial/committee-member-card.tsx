@@ -1,8 +1,8 @@
-import type { CommitteeMember, HonourMember } from "@/content/committee";
+import type { CommitteeMember, HonourMember } from "@/content/data/committee";
 import type { Locale } from "@/types/locale";
 import Image from "next/image";
 import { Card } from "@/components/ui/card";
-import { clubInfo } from "@/content/club";
+import { getCommitteeMailtoHref } from "@/content/data/committee";
 
 interface CommitteeMemberCardProps {
   member: CommitteeMember;
@@ -15,9 +15,7 @@ export function CommitteeMemberCard({
   locale,
   writeViaClubLabel,
 }: CommitteeMemberCardProps) {
-  const clubMailto = member.mailtoSubject
-    ? `mailto:${clubInfo.email}?subject=${encodeURIComponent(member.mailtoSubject[locale])}`
-    : `mailto:${clubInfo.email}`;
+  const clubMailto = getCommitteeMailtoHref(member, locale);
 
   return (
     <Card className="flex-row items-center gap-5 p-5">

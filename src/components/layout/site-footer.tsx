@@ -1,20 +1,20 @@
-import type { SiteDictionary } from "@/content/ui/types";
+import type { FooterContent } from "@/content/shared/footer";
+import type { NavigationContent } from "@/content/shared/navigation";
 import type { Locale } from "@/types/locale";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { clubInfo } from "@/content/club";
+import { clubInfo } from "@/content/data/club";
 import { routePath } from "@/lib/routes";
 
 interface SiteFooterProps {
   locale: Locale;
-  dict: SiteDictionary;
+  nav: NavigationContent;
+  footer: FooterContent;
 }
 
-export function SiteFooter({ locale, dict }: SiteFooterProps) {
-  const { footer, nav } = dict;
-
+export function SiteFooter({ locale, nav, footer }: SiteFooterProps) {
   return (
     <footer className="mt-auto border-t border-border bg-secondary text-foreground">
       <div className="wrap py-16 sm:py-20">
@@ -158,16 +158,10 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
                   rel="noopener noreferrer"
                   className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
                 >
-                  <span>
-                    {locale === "it"
-                      ? "Gioventù+Sport · Lotta"
-                      : "Jugend+Sport ·"}
-                  </span>
+                  <span>{footer.gsLinkLead}</span>
                   {" "}
                   <span className="whitespace-nowrap">
-                    {locale === "it"
-                      ? "svizzera"
-                      : "Schwingen"}
+                    {footer.gsLinkTail}
                     <ArrowUpRight className="ml-1 inline size-3.5 align-text-bottom opacity-60" aria-hidden="true" />
                   </span>
                 </a>

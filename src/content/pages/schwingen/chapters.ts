@@ -1,4 +1,5 @@
 import type { ChapterMeta } from "./types";
+import type { ChapterKey } from "@/lib/routes";
 
 export const schwingenChapters: ChapterMeta[] = [
   {
@@ -200,3 +201,7 @@ export const schwingenChapters: ChapterMeta[] = [
     },
   },
 ];
+
+export function getChapterMeta(key: ChapterKey): ChapterMeta | undefined {
+  return schwingenChapters.find(chapter => chapter.key === key);
+}

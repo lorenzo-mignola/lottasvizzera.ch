@@ -1,40 +1,39 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
 import { EventRequestForm } from "@/components/forms/event-request-form";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
 import { JsonLd } from "@/components/seo/json-ld";
-import { clubInfo } from "@/content/club";
-import { getDictionary } from "@/content/ui";
+import { clubInfo } from "@/content/data/club";
+import { getEventsPageContent } from "@/content/pages/events";
+import { getFormsContent } from "@/content/shared/forms";
+import { getNavigationContent } from "@/content/shared/navigation";
+import {
+  buildHomeBreadcrumbs,
+  requireLocale,
+  resolveLocale,
+} from "@/lib/page-helpers";
 import { routePath } from "@/lib/routes";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { isLocale } from "@/types/locale";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
+  const lang = await resolveLocale(params);
+  if (!lang) {
     return {};
   }
-  const dict = getDictionary(lang);
+  const content = getEventsPageContent(lang);
   return buildPageMetadata({
     locale: lang,
-    title: dict.meta.eventsTitle,
-    description: dict.meta.eventsDescription,
+    title: content.meta.title,
+    description: content.meta.description,
     itPath: routePath("it", "events"),
     dePath: routePath("de", "events"),
-    image: {
-      url: "/images/site/tappetone.webp",
-      alt:
-        lang === "it"
-          ? "Tappetone gonfiabile ATLS durante un evento dimostrativo di lotta svizzera"
-          : "Aufblasbare TKSV-Schwingmatte bei einer Schwingvorführung",
-    },
+    image: content.meta.ogImage,
   });
 }
 
@@ -43,21 +42,14 @@ export default async function EventsPage({
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
-    notFound();
-  }
+  const lang = await requireLocale(params);
+  const content = getEventsPageContent(lang);
+  const nav = getNavigationContent(lang);
+  const formsCopy = getFormsContent(lang);
 
-  const dict = getDictionary(lang);
-  const { events } = dict;
-
-  const breadcrumbLd = buildBreadcrumbJsonLd([
+  const breadcrumbLd = buildHomeBreadcrumbs(lang, [
     {
-      name: dict.documents.breadcrumbHome,
-      path: routePath(lang, "home"),
-    },
-    {
-      name: dict.nav.events,
+      name: nav.events,
       path: routePath(lang, "events"),
     },
   ]);
@@ -66,23 +58,23 @@ export default async function EventsPage({
     <>
       <JsonLd data={breadcrumbLd} />
       <InnerHero
-        label={events.label}
-        title={events.title}
-        lead={events.lead}
+        label={content.label}
+        title={content.title}
+        lead={content.lead}
       />
 
       <SectionShell surface="sand">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="flex flex-col gap-6 lg:col-span-6">
             <h2 className="type-h2 text-foreground">
-              {events.whatWeOfferHeading}
+              {content.whatWeOfferHeading}
             </h2>
             <p className="type-body max-w-[62ch] text-foreground">
-              {events.whatWeOfferBody}
+              {content.whatWeOfferBody}
             </p>
 
             <ul className="flex flex-col gap-3 border-t border-border pt-6 type-body text-foreground">
-              {events.points.map(point => (
+              {content.points.map(point => (
                 <li key={point} className="flex gap-3">
                   <span
                     aria-hidden="true"
@@ -96,12 +88,8 @@ export default async function EventsPage({
 
           <div className="flex flex-col gap-6 lg:col-span-6">
             <PhotoFrame
-              src="/images/site/tappetone.webp"
-              alt={
-                lang === "it"
-                  ? "Tappetone gonfiabile ATLS in uso durante un evento pubblico"
-                  : "Aufblasbare TKSV-Schwingmatte bei einer Veranstaltung"
-              }
+              src={content.image.src}
+              alt={content.image.alt}
               ratio="3/2"
               priority
               sizes="(min-width: 1024px) 48vw, 100vw"
@@ -109,7 +97,7 @@ export default async function EventsPage({
 
             <div className="border border-border bg-card p-6">
               <p className="type-label mb-4 text-muted-foreground">
-                {events.specsHeading}
+                {content.specsHeading}
               </p>
               <dl className="divide-y divide-border">
                 {clubInfo.matSpecs.map(spec => (
@@ -135,12 +123,16 @@ export default async function EventsPage({
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeader
-              title={events.formHeading}
-              lead={events.formIntro}
+              title={content.formHeading}
+              lead={content.formIntro}
             />
           </div>
           <div className="lg:col-span-8">
-            <EventRequestForm locale={lang} copy={dict.forms} />
+            <EventRequestForm
+              locale={lang}
+              copy={formsCopy}
+              clubEmail={clubInfo.email}
+            />
           </div>
         </div>
       </SectionShell>

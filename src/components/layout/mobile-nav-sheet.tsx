@@ -1,6 +1,6 @@
 "use client";
 
-import type { SiteDictionary } from "@/content/ui/types";
+import type { NavigationContent } from "@/content/shared/navigation";
 import type { Locale } from "@/types/locale";
 import { Menu } from "lucide-react";
 import Image from "next/image";
@@ -23,7 +23,7 @@ import { localeLabels, locales } from "@/types/locale";
 
 interface MobileNavSheetProps {
   locale: Locale;
-  nav: SiteDictionary["nav"];
+  nav: NavigationContent;
 }
 
 export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {

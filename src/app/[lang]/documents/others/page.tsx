@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { ExternalFrame } from "@/components/embeds/external-frame";
 import { SectionShell } from "@/components/layout/section-shell";
@@ -18,31 +17,32 @@ import {
   getDriveEmbedUrl,
   getDriveFolderUrl,
   othersDocumentFolders,
-} from "@/content/documents";
-import { getDictionary } from "@/content/ui";
+} from "@/content/data/documents";
+import { getDocumentsPageContent } from "@/content/pages/documents";
+import { getEmbedsContent } from "@/content/shared/embeds";
+import { getNavigationContent } from "@/content/shared/navigation";
+import {
+  buildHomeBreadcrumbs,
+  requireLocale,
+  resolveLocale,
+} from "@/lib/page-helpers";
 import { documentYearPath, routePath } from "@/lib/routes";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
-import { isLocale } from "@/types/locale";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
+  const lang = await resolveLocale(params);
+  if (!lang) {
     return {};
   }
-  const dict = getDictionary(lang);
-  const title
-    = lang === "it"
-      ? `${dict.documents.othersTitle} · Archivio ufficiale ATLS`
-      : `${dict.documents.othersTitle} · Offizielles Archiv TKSV`;
-
+  const content = getDocumentsPageContent(lang);
   return buildPageMetadata({
     locale: lang,
-    title,
-    description: dict.documents.othersDescription,
+    title: content.meta.othersTitle,
+    description: content.othersDescription,
     itPath: routePath("it", "documentsOthers"),
     dePath: routePath("de", "documentsOthers"),
     noIndex: true,
@@ -54,26 +54,19 @@ export default async function DocumentsOthersPage({
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
-    notFound();
-  }
-
-  const dict = getDictionary(lang);
-  const { documents, embeds } = dict;
+  const lang = await requireLocale(params);
+  const content = getDocumentsPageContent(lang);
+  const nav = getNavigationContent(lang);
+  const embeds = getEmbedsContent(lang);
   const folderId = othersDocumentFolders[lang];
 
-  const breadcrumbLd = buildBreadcrumbJsonLd([
+  const breadcrumbLd = buildHomeBreadcrumbs(lang, [
     {
-      name: documents.breadcrumbHome,
-      path: routePath(lang, "home"),
-    },
-    {
-      name: documents.breadcrumbSection,
+      name: content.breadcrumbSection,
       path: routePath(lang, "documents"),
     },
     {
-      name: documents.othersTitle,
+      name: content.othersTitle,
       path: routePath(lang, "documentsOthers"),
     },
   ]);
@@ -83,9 +76,9 @@ export default async function DocumentsOthersPage({
       <JsonLd data={breadcrumbLd} />
 
       <InnerHero
-        label={documents.label}
-        title={documents.othersTitle}
-        lead={documents.othersDescription}
+        label={content.label}
+        title={content.othersTitle}
+        lead={content.othersDescription}
       />
 
       <SectionShell surface="paper" spacing="compact">
@@ -94,25 +87,25 @@ export default async function DocumentsOthersPage({
             <BreadcrumbList>
               <BreadcrumbItem>
                 <BreadcrumbLink render={<Link href={routePath(lang, "home")} />}>
-                  {documents.breadcrumbHome}
+                  {nav.home}
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink render={<Link href={routePath(lang, "documents")} />}>
-                  {documents.breadcrumbSection}
+                  {content.breadcrumbSection}
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbPage>{documents.othersTitle}</BreadcrumbPage>
+                <BreadcrumbPage>{content.othersTitle}</BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
 
           <ExternalFrame
             iframeSrc={getDriveEmbedUrl(folderId)}
-            iframeTitle={documents.othersTitle}
+            iframeTitle={content.othersTitle}
             externalUrl={getDriveFolderUrl(folderId)}
             externalLabel={embeds.documentsExternal}
             loadingLabel={embeds.documentsLoading}
@@ -120,20 +113,20 @@ export default async function DocumentsOthersPage({
           />
 
           <nav
-            aria-label={documents.otherYearsHeading}
+            aria-label={content.otherYearsHeading}
             className="space-y-3 border-t border-border pt-8"
           >
             <p className="type-label text-muted-foreground">
-              {documents.otherYearsHeading}
+              {content.otherYearsHeading}
             </p>
             <div className="flex flex-wrap gap-2">
-              {documentYears.map(y => (
+              {documentYears.map(year => (
                 <Link
-                  key={y}
-                  href={documentYearPath(lang, y)}
+                  key={year}
+                  href={documentYearPath(lang, year)}
                   className="inline-flex min-h-11 items-center border border-border bg-card px-4 text-[0.9375rem] font-medium text-foreground tabular-nums transition-colors hover:border-foreground hover:text-primary"
                 >
-                  {y}
+                  {year}
                 </Link>
               ))}
             </div>

@@ -45,6 +45,7 @@ export const clubInfo = {
     youthAge: { it: "8-15 anni", de: "8-15 Jahre" } satisfies LocalizedText,
     activeAge: { it: "16 anni e oltre", de: "Ab 16 Jahren" } satisfies LocalizedText,
     sawdustArea: { it: "Circa 60 m² di segatura", de: "Rund 60 m² Sägemehlplatz" } satisfies LocalizedText,
+    sawdustAreaShort: "60 m²",
     facilities: {
       it: "Spogliatoi e servizi igienici",
       de: "Umkleideräume und sanitäre Anlagen",

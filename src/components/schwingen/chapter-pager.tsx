@@ -2,7 +2,7 @@ import type { ChapterKey } from "@/lib/routes";
 import type { Locale } from "@/types/locale";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { schwingenChapters } from "@/content/schwingen/chapters";
+import { schwingenChapters } from "@/content/pages/schwingen/chapters";
 import { chapterPath, routePath } from "@/lib/routes";
 
 interface ChapterPagerProps {
@@ -12,6 +12,9 @@ interface ChapterPagerProps {
     previous: string;
     next: string;
     backToOverview: string;
+    guideTitle: string;
+    tryLiveLabel: string;
+    tryLiveTitle: string;
   };
 }
 
@@ -54,9 +57,7 @@ export function ChapterPager({ locale, current, labels }: ChapterPagerProps) {
                     <span>{labels.backToOverview}</span>
                   </span>
                   <span className="font-serif text-xl text-foreground group-hover:text-primary">
-                    {locale === "it"
-                      ? "Guida alla lotta svizzera"
-                      : "Leitfaden Schwingen"}
+                    {labels.guideTitle}
                   </span>
                 </Link>
               )}
@@ -84,17 +85,11 @@ export function ChapterPager({ locale, current, labels }: ChapterPagerProps) {
                   className="m-card-link group flex h-full flex-col justify-between gap-2 border border-border bg-card p-6 sm:items-end sm:text-right"
                 >
                   <span className="inline-flex items-center gap-1.5 type-label text-muted-foreground">
-                    <span>
-                      {locale === "it"
-                        ? "Prova dal vivo"
-                        : "Live ausprobieren"}
-                    </span>
+                    <span>{labels.tryLiveLabel}</span>
                     <ArrowRight className="m-arrow size-4" aria-hidden="true" />
                   </span>
                   <span className="font-serif text-xl text-foreground group-hover:text-primary">
-                    {locale === "it"
-                      ? "Scopri gli allenamenti a Sigirino"
-                      : "Trainings in Sigirino entdecken"}
+                    {labels.tryLiveTitle}
                   </span>
                 </Link>
               )}

@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import type { SiteDictionary } from "@/content/ui/types";
+import type { FormsContent } from "@/content/shared/forms";
 import type { Locale } from "@/types/locale";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -23,12 +23,13 @@ import { FormFallbackAlert } from "./form-fallback-alert";
 
 interface EventRequestFormProps {
   locale: Locale;
-  copy: SiteDictionary["forms"];
+  copy: FormsContent;
+  clubEmail: string;
 }
 
 type FieldErrors = Record<string, string>;
 
-export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
+export function EventRequestForm({ locale, copy, clubEmail }: EventRequestFormProps) {
   const [startedAt] = useState<number>(() => Date.now());
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -407,6 +408,7 @@ export function EventRequestForm({ locale, copy }: EventRequestFormProps) {
 
       {status === "error" && fallbackMail && (
         <FormFallbackAlert
+          clubEmail={clubEmail}
           title={copy.errorTitle}
           intro={copy.errorFallbackIntro}
           subject={fallbackMail.subject}

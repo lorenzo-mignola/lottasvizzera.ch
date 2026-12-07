@@ -4,9 +4,9 @@ import { Check, Copy, Mail } from "lucide-react";
 import { useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { clubInfo } from "@/content/club";
 
 interface FormFallbackAlertProps {
+  clubEmail: string;
   title: string;
   intro: string;
   subject: string;
@@ -17,6 +17,7 @@ interface FormFallbackAlertProps {
 }
 
 export function FormFallbackAlert({
+  clubEmail,
   title,
   intro,
   subject,
@@ -27,7 +28,7 @@ export function FormFallbackAlert({
 }: FormFallbackAlertProps) {
   const [copied, setCopied] = useState(false);
 
-  const mailtoHref = `mailto:${clubInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailtoHref = `mailto:${clubEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   async function handleCopy() {
     try {

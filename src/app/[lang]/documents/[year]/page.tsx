@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { DocumentYear } from "@/content/documents";
+import type { DocumentYear } from "@/content/data/documents";
 import type { Locale } from "@/types/locale";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,13 +21,16 @@ import {
   getDriveEmbedUrl,
   getDriveFolderUrl,
   isDocumentYear,
-} from "@/content/documents";
-import { getDictionary } from "@/content/ui";
+} from "@/content/data/documents";
 import {
-  documentYearPath,
-  routePath,
-} from "@/lib/routes";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+  getDocumentsPageContent,
+  getDocumentYearMeta,
+} from "@/content/pages/documents";
+import { getEmbedsContent } from "@/content/shared/embeds";
+import { getNavigationContent } from "@/content/shared/navigation";
+import { buildHomeBreadcrumbs } from "@/lib/page-helpers";
+import { documentYearPath, routePath } from "@/lib/routes";
+import { buildPageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { isLocale, locales } from "@/types/locale";
 
@@ -50,19 +53,11 @@ export async function generateMetadata({
   if (!isLocale(lang) || !isDocumentYear(year)) {
     return {};
   }
-  const title
-    = lang === "it"
-      ? `Documenti ${year} · Archivio ufficiale ATLS`
-      : `Dokumente ${year} · Offizielles Archiv TKSV`;
-  const description
-    = lang === "it"
-      ? `Consulta verbali, rapporti, programmi e documenti ufficiali dell'anno ${year} dell'Associazione Ticinese di Lotta Svizzera (ATLS).`
-      : `Protokolle, Berichte, Programme und offizielle Dokumente des Jahres ${year} des Tessiner Kantonal-Schwingerverbands (TKSV).`;
-
+  const meta = getDocumentYearMeta(lang, year);
   return buildPageMetadata({
     locale: lang,
-    title,
-    description,
+    title: meta.title,
+    description: meta.description,
     itPath: documentYearPath("it", year),
     dePath: documentYearPath("de", year),
     noIndex: true,
@@ -79,17 +74,14 @@ export default async function DocumentsYearPage({
     notFound();
   }
 
-  const dict = getDictionary(lang);
-  const { documents, embeds } = dict;
+  const content = getDocumentsPageContent(lang);
+  const nav = getNavigationContent(lang);
+  const embeds = getEmbedsContent(lang);
   const folderId = documentFoldersByYear[year][lang];
 
-  const breadcrumbLd = buildBreadcrumbJsonLd([
+  const breadcrumbLd = buildHomeBreadcrumbs(lang, [
     {
-      name: documents.breadcrumbHome,
-      path: routePath(lang, "home"),
-    },
-    {
-      name: documents.breadcrumbSection,
+      name: content.breadcrumbSection,
       path: routePath(lang, "documents"),
     },
     {
@@ -103,9 +95,9 @@ export default async function DocumentsYearPage({
       <JsonLd data={breadcrumbLd} />
 
       <InnerHero
-        label={documents.label}
-        title={`${documents.yearPrefix} ${year}`}
-        lead={documents.lead}
+        label={content.label}
+        title={`${content.yearPrefix} ${year}`}
+        lead={content.lead}
       />
 
       <SectionShell surface="paper" spacing="compact">
@@ -114,13 +106,13 @@ export default async function DocumentsYearPage({
             <BreadcrumbList>
               <BreadcrumbItem>
                 <BreadcrumbLink render={<Link href={routePath(lang, "home")} />}>
-                  {documents.breadcrumbHome}
+                  {nav.home}
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbLink render={<Link href={routePath(lang, "documents")} />}>
-                  {documents.breadcrumbSection}
+                  {content.breadcrumbSection}
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
@@ -132,7 +124,7 @@ export default async function DocumentsYearPage({
 
           <ExternalFrame
             iframeSrc={getDriveEmbedUrl(folderId)}
-            iframeTitle={`${documents.yearPrefix} ${year}`}
+            iframeTitle={`${content.yearPrefix} ${year}`}
             externalUrl={getDriveFolderUrl(folderId)}
             externalLabel={embeds.documentsExternal}
             loadingLabel={embeds.documentsLoading}
@@ -140,11 +132,11 @@ export default async function DocumentsYearPage({
           />
 
           <nav
-            aria-label={documents.otherYearsHeading}
+            aria-label={content.otherYearsHeading}
             className="space-y-3 border-t border-border pt-8"
           >
             <p className="type-label text-muted-foreground">
-              {documents.otherYearsHeading}
+              {content.otherYearsHeading}
             </p>
             <div className="flex flex-wrap gap-2">
               {documentYears.map((y) => {
@@ -169,7 +161,7 @@ export default async function DocumentsYearPage({
                 href={routePath(lang, "documentsOthers")}
                 className="inline-flex min-h-11 items-center border border-border bg-secondary px-4 text-[0.9375rem] font-medium text-foreground transition-colors hover:border-foreground hover:text-primary"
               >
-                {documents.othersTitle}
+                {content.othersTitle}
               </Link>
             </div>
           </nav>

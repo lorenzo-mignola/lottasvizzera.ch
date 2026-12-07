@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/types/locale";
-import { clubInfo } from "@/content/club";
+import { clubInfo } from "@/content/data/club";
 import { buildAlternates, SITE_URL } from "@/lib/routes";
 
 export interface OgImageInput {

@@ -23,4 +23,9 @@ export default antfu({
   rules: {
     "react-refresh/only-export-components": "off",
   },
+}, {
+  files: ["tests/**/*.{ts,mjs}"],
+  rules: {
+    "test/no-import-node-test": "off",
+  },
 });

@@ -1,4 +1,4 @@
-import type { PartnerItem } from "@/content/partners";
+import type { PartnerItem } from "@/content/data/partners";
 import type { Locale } from "@/types/locale";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";

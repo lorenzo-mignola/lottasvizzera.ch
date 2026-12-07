@@ -1,46 +1,40 @@
 import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { InnerHero } from "@/components/editorial/page-hero";
 import { PhotoFrame } from "@/components/editorial/photo-composition";
 import { SectionShell } from "@/components/layout/section-shell";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { clubInfo } from "@/content/club";
-import { getDictionary } from "@/content/ui";
-import { routePath } from "@/lib/routes";
+import { clubInfo } from "@/content/data/club";
+import { getContactsPageContent } from "@/content/pages/contacts";
+import { getNavigationContent } from "@/content/shared/navigation";
 import {
-  buildBreadcrumbJsonLd,
-  buildPageMetadata,
-  buildWebPageJsonLd,
-} from "@/lib/seo";
-import { isLocale } from "@/types/locale";
+  buildHomeBreadcrumbs,
+  requireLocale,
+  resolveLocale,
+} from "@/lib/page-helpers";
+import { routePath } from "@/lib/routes";
+import { buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
+  const lang = await resolveLocale(params);
+  if (!lang) {
     return {};
   }
-  const dict = getDictionary(lang);
+  const content = getContactsPageContent(lang);
   return buildPageMetadata({
     locale: lang,
-    title: dict.meta.contactsTitle,
-    description: dict.meta.contactsDescription,
+    title: content.meta.title,
+    description: content.meta.description,
     itPath: routePath("it", "contacts"),
     dePath: routePath("de", "contacts"),
-    image: {
-      url: "/images/site/stretta-di-mano.webp",
-      alt:
-        lang === "it"
-          ? "Stretta di mano fra due lottatori prima dell'incontro"
-          : "Handschlag zweier Schwinger vor dem Gang",
-    },
+    image: content.meta.ogImage,
   });
 }
 
@@ -49,21 +43,13 @@ export default async function ContactsPage({
 }: {
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
-    notFound();
-  }
+  const lang = await requireLocale(params);
+  const content = getContactsPageContent(lang);
+  const nav = getNavigationContent(lang);
 
-  const dict = getDictionary(lang);
-  const { contacts } = dict;
-
-  const breadcrumbLd = buildBreadcrumbJsonLd([
+  const breadcrumbLd = buildHomeBreadcrumbs(lang, [
     {
-      name: dict.documents.breadcrumbHome,
-      path: routePath(lang, "home"),
-    },
-    {
-      name: dict.nav.contacts,
+      name: nav.contacts,
       path: routePath(lang, "contacts"),
     },
   ]);
@@ -71,8 +57,8 @@ export default async function ContactsPage({
   const contactPageLd = buildWebPageJsonLd({
     type: "ContactPage",
     locale: lang,
-    name: dict.meta.contactsTitle,
-    description: dict.meta.contactsDescription,
+    name: content.meta.title,
+    description: content.meta.description,
     path: routePath(lang, "contacts"),
   });
 
@@ -81,9 +67,9 @@ export default async function ContactsPage({
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={contactPageLd} />
       <InnerHero
-        label={contacts.label}
-        title={contacts.title}
-        lead={contacts.lead}
+        label={content.label}
+        title={content.title}
+        lead={content.lead}
       />
 
       <SectionShell surface="paper">
@@ -91,7 +77,7 @@ export default async function ContactsPage({
           <div className="space-y-8 lg:col-span-6">
             <Card className="space-y-2 p-6 sm:p-8">
               <p className="type-label text-muted-foreground">
-                {contacts.directEmailLabel}
+                {content.directEmailLabel}
               </p>
               <a
                 href={`mailto:${clubInfo.email}`}
@@ -103,11 +89,11 @@ export default async function ContactsPage({
 
             <div className="space-y-4">
               <h2 className="type-h2 text-foreground">
-                {contacts.referentsHeading}
+                {content.referentsHeading}
               </h2>
 
               <dl className="divide-y divide-border border-t border-b border-border">
-                {contacts.referents.map(ref => (
+                {content.referents.map(ref => (
                   <div key={ref.topic} className="flex flex-col gap-1.5 py-4">
                     <dt className="type-label text-muted-foreground">
                       {ref.topic}
@@ -148,7 +134,7 @@ export default async function ContactsPage({
                   nativeButton={false}
                   render={<Link href={routePath(lang, "association")} />}
                 >
-                  <span>{contacts.allCommitteeCta}</span>
+                  <span>{content.allCommitteeCta}</span>
                   <ArrowRight className="m-arrow" data-icon="inline-end" />
                 </Button>
               </div>
@@ -157,12 +143,8 @@ export default async function ContactsPage({
 
           <div className="space-y-6 lg:col-span-6">
             <PhotoFrame
-              src="/images/site/stretta-di-mano.webp"
-              alt={
-                lang === "it"
-                  ? "Stretta di mano fra due lottatori prima dell’incontro"
-                  : "Handschlag zweier Schwinger vor dem Gang"
-              }
+              src={content.image.src}
+              alt={content.image.alt}
               ratio="3/2"
               priority
               sizes="(min-width: 1024px) 48vw, 100vw"
@@ -172,7 +154,7 @@ export default async function ContactsPage({
               <Card className="flex flex-col justify-between gap-4 p-6">
                 <div className="space-y-1.5">
                   <p className="type-label text-muted-foreground">
-                    {contacts.venueHeading}
+                    {content.venueHeading}
                   </p>
                   <p className="font-serif text-xl text-foreground">
                     {clubInfo.training.venue.name}
@@ -187,7 +169,7 @@ export default async function ContactsPage({
                   href={routePath(lang, "training")}
                   className="inline-flex items-center gap-1.5 text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                 >
-                  <span>{contacts.venueCta}</span>
+                  <span>{content.venueCta}</span>
                   <ArrowRight className="size-4" aria-hidden="true" />
                 </Link>
               </Card>
@@ -195,7 +177,7 @@ export default async function ContactsPage({
               <Card className="flex flex-col justify-between gap-4 p-6">
                 <div className="space-y-1.5">
                   <p className="type-label text-muted-foreground">
-                    {contacts.socialHeading}
+                    {content.socialHeading}
                   </p>
                   <p className="font-serif text-xl text-foreground">
                     {clubInfo.instagramHandle}
@@ -207,7 +189,7 @@ export default async function ContactsPage({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
                 >
-                  <span>{contacts.instagramCta}</span>
+                  <span>{content.instagramCta}</span>
                   <ArrowUpRight className="size-4" aria-hidden="true" />
                 </a>
               </Card>

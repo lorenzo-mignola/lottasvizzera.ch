@@ -1,4 +1,4 @@
-import type { RegionalFederation } from "@/content/schwingen/types";
+import type { RegionalFederation } from "@/content/pages/schwingen/types";
 import type { Locale } from "@/types/locale";
 import Image from "next/image";
 import { LightboxImage } from "@/components/editorial/lightbox-image";
@@ -9,6 +9,10 @@ interface RegionGridProps {
   mapHeading: string;
   mapAlt: string;
   mapEnlargeLabel: string;
+  closeLabel: string;
+  legendHeading: string;
+  ticinoRegionNote: string;
+  esvFootnote: string;
   regions: RegionalFederation[];
 }
 
@@ -27,6 +31,10 @@ export function RegionGrid({
   mapHeading,
   mapAlt,
   mapEnlargeLabel,
+  closeLabel,
+  legendHeading,
+  ticinoRegionNote,
+  esvFootnote,
   regions,
 }: RegionGridProps) {
   const orderedForLegend = legendOrder
@@ -50,9 +58,7 @@ export function RegionGrid({
               alt={mapAlt}
               title={mapHeading}
               enlargeLabel={mapEnlargeLabel}
-              closeLabel={locale === "it"
-                ? "Chiudi"
-                : "Schliessen"}
+              closeLabel={closeLabel}
               aspectClass="aspect-[3/2]"
               priority
               unoptimized
@@ -62,9 +68,7 @@ export function RegionGrid({
           <div className="flex flex-col justify-between gap-6 border border-border bg-card p-6 lg:col-span-4">
             <div className="flex flex-col gap-4">
               <p className="type-label text-muted-foreground">
-                {locale === "it"
-                  ? "Legenda · 5 associazioni regionali"
-                  : "Legende · 5 Teilverbände"}
+                {legendHeading}
               </p>
               <ul className="flex flex-col divide-y divide-border border-t border-b border-border">
                 {orderedForLegend.map(region => (
@@ -85,9 +89,7 @@ export function RegionGrid({
                       </span>
                       {region.isTicinoRegion && (
                         <span className="type-small text-primary">
-                          {locale === "it"
-                            ? "Include il Canton Ticino (ATLS)"
-                            : "Inklusive Kanton Tessin (TKSV)"}
+                          {ticinoRegionNote}
                         </span>
                       )}
                     </div>
@@ -97,9 +99,7 @@ export function RegionGrid({
             </div>
 
             <p className="type-small text-muted-foreground">
-              {locale === "it"
-                ? "Tutte le cinque associazioni regionali fanno capo all’Eidgenössischer Schwingerverband (ESV)."
-                : "Alle fünf Teilverbände sind unter dem Dach des Eidgenössischen Schwingerverbands (ESV) vereint."}
+              {esvFootnote}
             </p>
           </div>
         </div>

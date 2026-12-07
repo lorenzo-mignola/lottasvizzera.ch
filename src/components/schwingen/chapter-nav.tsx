@@ -1,7 +1,7 @@
 import type { ChapterKey } from "@/lib/routes";
 import type { Locale } from "@/types/locale";
 import Link from "next/link";
-import { schwingenChapters } from "@/content/schwingen/chapters";
+import { schwingenChapters } from "@/content/pages/schwingen/chapters";
 import { chapterPath, routePath } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 

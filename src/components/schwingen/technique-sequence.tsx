@@ -1,4 +1,4 @@
-import type { TechniqueSequence as TechniqueSequenceData } from "@/content/schwingen/types";
+import type { TechniqueSequence as TechniqueSequenceData } from "@/content/pages/schwingen/types";
 import type { Locale } from "@/types/locale";
 import Image from "next/image";
 

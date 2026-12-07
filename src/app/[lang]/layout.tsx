@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getDictionary } from "@/content/ui";
+import { getFooterContent } from "@/content/shared/footer";
+import { getNavigationContent } from "@/content/shared/navigation";
+import { requireLocale } from "@/lib/page-helpers";
 import { baseMetadata, baseViewport, rootFontVariables } from "@/lib/root-config";
 import { allLocaleStaticParams } from "@/lib/routes";
 import { buildOrganizationJsonLd } from "@/lib/seo";
-import { isLocale } from "@/types/locale";
 import "../globals.css";
 
 export const metadata: Metadata = baseMetadata;
@@ -25,12 +25,9 @@ export default async function LocaleLayout({
   children: ReactNode;
   params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) {
-    notFound();
-  }
-
-  const dict = getDictionary(lang);
+  const lang = await requireLocale(params);
+  const nav = getNavigationContent(lang);
+  const footer = getFooterContent(lang);
   const htmlLang = lang === "de"
     ? "de-CH"
     : "it-CH";
@@ -39,11 +36,11 @@ export default async function LocaleLayout({
     <html lang={htmlLang} className={rootFontVariables}>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <JsonLd data={buildOrganizationJsonLd(lang)} />
-        <SiteHeader locale={lang} nav={dict.nav} />
+        <SiteHeader locale={lang} nav={nav} />
         <main id="contenuto" className="flex-1">
           {children}
         </main>
-        <SiteFooter locale={lang} dict={dict} />
+        <SiteFooter locale={lang} nav={nav} footer={footer} />
       </body>
     </html>
   );

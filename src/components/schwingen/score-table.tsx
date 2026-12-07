@@ -1,4 +1,4 @@
-import type { ScoreRow } from "@/content/schwingen/types";
+import type { ScoreRow } from "@/content/pages/schwingen/types";
 import type { Locale } from "@/types/locale";
 
 interface ScoreTableProps {
