@@ -318,6 +318,24 @@ export const techniquesContent = {
       ],
     },
   ] satisfies TechniqueSequence[],
+  videoArchive: {
+    label: {
+      it: "Archivio video ESV",
+      de: "ESV-Videoarchiv",
+    },
+    title: {
+      it: "Tutte le tecniche in video",
+      de: "Alle Schwünge im Video",
+    },
+    body: {
+      it: "Oltre alle sei sequenze illustrate in questa pagina, sul sito ufficiale dell’ESV sono raccolti i video dimostrativi di tutte le tecniche della lotta svizzera.",
+      de: "Zusätzlich zu den sechs auf dieser Seite illustrierten Abläufen zeigt der ESV auf seiner offiziellen Website Demonstrationsvideos zu allen Schwüngen.",
+    },
+    cta: {
+      it: "Guarda tutti i video su esv.ch",
+      de: "Alle Videos auf esv.ch ansehen",
+    },
+  },
   gripChange: {
     title: { it: "La presa può cambiare", de: "Der Griff darf wechseln" },
     paragraphs: [

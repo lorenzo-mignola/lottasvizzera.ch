@@ -363,6 +363,38 @@ function TechniquesChapter({
           </Alert>
         </div>
       </SectionShell>
+
+      <SectionShell surface="sand" spacing="compact">
+        <div className="flex flex-col gap-6 border border-border bg-card p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-2">
+            <p className="type-label text-primary">
+              {techniquesContent.videoArchive.label[locale]}
+            </p>
+            <h2 className="type-h3 text-foreground">
+              {techniquesContent.videoArchive.title[locale]}
+            </h2>
+            <p className="type-body max-w-[62ch] text-foreground/90">
+              {techniquesContent.videoArchive.body[locale]}
+            </p>
+          </div>
+          <div className="shrink-0">
+            <Button
+              variant="outline"
+              nativeButton={false}
+              render={(
+                <a
+                  href={clubInfo.links.esvVideos}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              )}
+            >
+              <span>{techniquesContent.videoArchive.cta[locale]}</span>
+              <ArrowUpRight className="m-arrow" data-icon="inline-end" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
+      </SectionShell>
     </>
   );
 }

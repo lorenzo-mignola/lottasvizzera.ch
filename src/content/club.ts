@@ -17,6 +17,7 @@ export const clubInfo = {
   instagramHandle: "@lottasvizzeraticino",
   links: {
     esv: "https://esv.ch/",
+    esvVideos: "https://esv.ch/schwingen/videos/",
     isv: "https://isv.ch/",
     gs: {
       it: "https://www.jugendundsport.ch/it/sportarten/schwingen-uebersicht.html",
