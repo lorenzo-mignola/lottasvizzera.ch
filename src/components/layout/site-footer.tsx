@@ -17,12 +17,12 @@ interface SiteFooterProps {
 export function SiteFooter({ locale, nav, footer }: SiteFooterProps) {
   return (
     <footer className="mt-auto border-t border-border bg-secondary text-foreground">
-      <div className="wrap py-16 sm:py-20">
-        <div className="grid gap-8 border-b border-border pb-14 lg:grid-cols-12 lg:items-end">
+      <div className="wrap py-12 sm:py-16">
+        <div className="grid gap-8 border-b border-border pb-10 lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-3 lg:col-span-7">
             <p className="type-label text-muted-foreground">{footer.closingLabel}</p>
-            <h2 className="type-h2 max-w-xl text-foreground">{footer.closingTitle}</h2>
-            <p className="type-lead max-w-[62ch] text-foreground">{footer.closingBody}</p>
+            <h2 className="type-h3 max-w-xl text-foreground">{footer.closingTitle}</h2>
+            <p className="type-body max-w-[62ch] text-foreground">{footer.closingBody}</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <Button
@@ -41,7 +41,7 @@ export function SiteFooter({ locale, nav, footer }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-3">
             <p className="type-label text-muted-foreground">{footer.exploreHeading}</p>
             <ul className="flex flex-col gap-2 text-base">
