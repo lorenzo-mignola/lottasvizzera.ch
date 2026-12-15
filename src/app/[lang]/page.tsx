@@ -217,7 +217,7 @@ export default async function HomePage({
             <PhotoFrame
               src={content.club.image.src}
               alt={content.club.image.alt}
-              ratio="3/2"
+              ratio="4/3"
               sizes="(min-width: 1024px) 42vw, 100vw"
             />
           </div>

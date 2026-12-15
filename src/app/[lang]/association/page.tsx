@@ -137,7 +137,7 @@ export default async function AssociationPage({
             <PhotoFrame
               src={content.images.team.src}
               alt={content.images.team.alt}
-              ratio="16/9"
+              ratio="4/3"
               sizes="(min-width: 1024px) 48vw, 100vw"
             />
           </div>

@@ -57,7 +57,7 @@ export function ValuesChapter({ locale }: { locale: Locale }) {
             <PhotoFrame
               src={content.community.image}
               alt={content.community.imageAlt}
-              ratio="3/2"
+              ratio="4/3"
             />
           </div>
         </div>

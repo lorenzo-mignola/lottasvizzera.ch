@@ -61,7 +61,7 @@ const trainingPageData = {
     {
       label: { it: "Materiale", de: "Material" },
       value: {
-        it: "Schwinghosen e attrezzatura forniti dall’ATLS",
+        it: "Pantaloni per la lotta e attrezzatura forniti dall’ATLS",
         de: "Schwinghosen und Ausrüstung vom TKSV gestellt",
       },
     },

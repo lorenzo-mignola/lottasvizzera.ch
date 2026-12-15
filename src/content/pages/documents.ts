@@ -4,32 +4,34 @@ import { localize } from "@/types/locale";
 const documentsPageData = {
   meta: {
     title: {
-      it: "Archivio documenti ufficiali (2016-2026) · ATLS",
-      de: "Dokumentenarchiv (2016-2026) · TKSV",
+      it: "Documenti ufficiali · ATLS",
+      de: "Offizielle Dokumente · TKSV",
     },
     description: {
-      it: "Consulta i verbali, i rapporti annuali, i programmi e i formulari ufficiali dell’Associazione Ticinese di Lotta Svizzera dal 2016 a oggi.",
-      de: "Protokolle, Jahresberichte, Programme und offizielle Formulare des Tessiner Kantonal-Schwingerverbands seit 2016.",
+      it: "Documenti ufficiali dell’Associazione Ticinese di Lotta Svizzera (ATLS): documentazione annuale, statuti, formulari e archivio dal 2016.",
+      de: "Offizielle Dokumente des Tessiner Kantonal-Schwingerverbands (TKSV): Jahresunterlagen, Statuten, Formulare und Archiv seit 2016.",
     },
     othersTitle: {
-      it: "Documenti vari · Archivio ufficiale ATLS",
-      de: "Verschiedene Dokumente · Offizielles Archiv TKSV",
+      it: "Documenti vari · ATLS",
+      de: "Verschiedene Dokumente · TKSV",
     },
   },
-  label: { it: "Archivio documenti", de: "Dokumentenarchiv" },
+  label: { it: "Documenti", de: "Dokumente" },
   title: {
-    it: "La vita dell’ATLS, da consultare.",
-    de: "Das Vereinsleben des TKSV zum Nachlesen.",
+    it: "Documenti ufficiali dell’ATLS.",
+    de: "Offizielle Dokumente des TKSV.",
   },
   lead: {
-    it: "Verbali, rapporti annuali, programmi e formulari organizzati per anno nell’archivio ufficiale dell’ATLS.",
-    de: "Protokolle, Jahresberichte, Programme und Formulare nach Jahren geordnet im offiziellen Archiv des TKSV.",
+    it: "Verbali, rapporti annuali, statuti e formulari dell’associazione.",
+    de: "Protokolle, Jahresberichte, Statuten und Formulare des Verbands.",
   },
   yearPrefix: { it: "Documenti", de: "Dokumente" },
+  openCta: { it: "Apri", de: "Öffnen" },
+  archiveHeading: { it: "Archivio", de: "Archiv" },
   othersTitle: { it: "Documenti vari", de: "Verschiedene Dokumente" },
   othersDescription: {
-    it: "Statuti, formulari e documentazione generale dell’associazione.",
-    de: "Statuten, Formulare und allgemeine Verbandsunterlagen.",
+    it: "Statuti, formulari e informazioni generali.",
+    de: "Statuten, Formulare und allgemeine Unterlagen.",
   },
   breadcrumbSection: { it: "Documenti", de: "Dokumente" },
   otherYearsHeading: {
@@ -44,16 +46,22 @@ export function getDocumentsPageContent(locale: Locale): DocumentsPageContent {
   return localize(documentsPageData, locale);
 }
 
+export function getDocumentYearCta(locale: Locale, year: string): string {
+  return locale === "de"
+    ? `${year} öffnen`
+    : `Apri ${year}`;
+}
+
 export function getDocumentYearMeta(locale: Locale, year: string) {
   return localize(
     {
       title: {
-        it: `Documenti ${year} · Archivio ufficiale ATLS`,
-        de: `Dokumente ${year} · Offizielles Archiv TKSV`,
+        it: `Documenti ${year} · ATLS`,
+        de: `Dokumente ${year} · TKSV`,
       },
       description: {
-        it: `Consulta verbali, rapporti, programmi e documenti ufficiali dell'anno ${year} dell'Associazione Ticinese di Lotta Svizzera (ATLS).`,
-        de: `Protokolle, Berichte, Programme und offizielle Dokumente des Jahres ${year} des Tessiner Kantonal-Schwingerverbands (TKSV).`,
+        it: `Documenti ufficiali ${year} dell’Associazione Ticinese di Lotta Svizzera (ATLS).`,
+        de: `Offizielle Dokumente ${year} des Tessiner Kantonal-Schwingerverbands (TKSV).`,
       },
     },
     locale,

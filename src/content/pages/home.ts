@@ -64,17 +64,17 @@ const homePageData = {
     },
     images: [
       {
-        src: "/images/site/giovani-azione.webp",
-        alt: {
-          it: "Giovani lottatori in azione nella segatura",
-          de: "Jungschwinger im Einsatz im Sägemehl",
-        },
-      },
-      {
         src: "/images/site/mani-segatura.webp",
         alt: {
           it: "Mani ricoperte di segatura pronte per la presa",
           de: "Hände im Sägemehl bereit für den Griff",
+        },
+      },
+      {
+        src: "/images/site/giovani-azione.webp",
+        alt: {
+          it: "Giovani lottatori in azione nella segatura",
+          de: "Jungschwinger im Einsatz im Sägemehl",
         },
       },
     ],
