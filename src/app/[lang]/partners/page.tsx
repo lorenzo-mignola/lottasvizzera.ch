@@ -1,121 +1,85 @@
 import type { Metadata } from "next";
 import { FileDown } from "lucide-react";
-import { CommitteeMemberCard } from "@/components/editorial/committee-member-card";
-import { InnerHero } from "@/components/editorial/page-hero";
-import { PartnerGrid } from "@/components/editorial/partner-grid";
-import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
-import { JsonLd } from "@/components/seo/json-ld";
+import { BrandCtaBand } from "@/components/shared/brand-cta-band";
+import { InnerHero } from "@/components/shared/inner-hero";
+import { JsonLd } from "@/components/shared/json-ld";
 import { Button } from "@/components/ui/button";
 import { clubInfo } from "@/content/data/club";
 import { getCommitteeMember } from "@/content/data/committee";
-import { partners as partnersData } from "@/content/data/partners";
-import { getAssociationPageContent } from "@/content/pages/association";
-import { getPartnersPageContent } from "@/content/pages/partners";
-import { getNavigationContent } from "@/content/shared/navigation";
-import {
-  buildHomeBreadcrumbs,
-  requireLocale,
-  resolveLocale,
-} from "@/lib/page-helpers";
-import { routePath } from "@/lib/routes";
-import { buildPageMetadata } from "@/lib/seo";
+import { partners } from "@/content/data/partners";
+import { getPartnersPageContent } from "@/content/pages/partners/get";
+import { getCommonContent } from "@/content/shared/common/get";
+import { getNavigationContent } from "@/content/shared/navigation/get";
+import { CommitteeMemberCard } from "@/features/association/committee-member-card";
+import { PartnerGrid } from "@/features/partners/partner-grid";
+import { buildHomeBreadcrumbs, requireLocale, resolveLocale } from "@/lib/page-helpers";
+import { routePath } from "@/lib/routes/helpers";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
-export async function generateMetadata({
-  params,
-}: {
+interface PageProps {
   params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const lang = await resolveLocale(params);
   if (!lang) {
     return {};
   }
-  const content = getPartnersPageContent(lang);
+  const { meta } = getPartnersPageContent(lang);
   return buildPageMetadata({
     locale: lang,
-    title: content.meta.title,
-    description: content.meta.description,
+    title: meta.title,
+    description: meta.description,
     itPath: routePath("it", "partners"),
     dePath: routePath("de", "partners"),
   });
 }
 
-export default async function PartnersPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function PartnersPage({ params }: PageProps) {
   const lang = await requireLocale(params);
   const content = getPartnersPageContent(lang);
-  const { writeViaClub } = getAssociationPageContent(lang);
+  const { writeViaClub } = getCommonContent(lang);
   const nav = getNavigationContent(lang);
+  const partnersPath = routePath(lang, "partners");
   const partnerContact = getCommitteeMember("boris");
-
   const breadcrumbLd = buildHomeBreadcrumbs(lang, [
-    {
-      name: nav.partners,
-      path: routePath(lang, "partners"),
-    },
+    { name: nav.partners, path: partnersPath },
   ]);
+  const dossierLink = (
+    <a href={clubInfo.partnerDossierPdfUrl} target="_blank" rel="noopener noreferrer" />
+  );
 
   return (
     <>
       <JsonLd data={breadcrumbLd} />
-      <InnerHero
-        label={content.label}
-        title={content.title}
-        lead={content.lead}
-      />
-
+      <InnerHero label={content.label} title={content.title} lead={content.lead} />
       <SectionShell surface="paper">
         <PartnerGrid
-          partners={partnersData}
+          partners={partners}
           locale={lang}
           mainHeading={content.mainSponsorsHeading}
           supportersHeading={content.supportersHeading}
           visitLabel={content.visitWebsite}
         />
       </SectionShell>
-
-      <SectionShell surface="brand">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-6 lg:col-span-7">
-            <SectionHeader
-              label={content.becomePartnerLabel}
-              title={content.becomePartnerHeading}
-              lead={content.becomePartnerBody}
-              inverted
-            />
-            <div>
-              <Button
-                nativeButton={false}
-                className="bg-card text-foreground hover:bg-secondary"
-                render={(
-                  <a
-                    href={clubInfo.partnerDossierPdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                )}
-              >
-                <FileDown data-icon="inline-start" />
-                <span>{content.dossierCta}</span>
-              </Button>
-            </div>
+      <BrandCtaBand
+        label={content.becomePartnerLabel}
+        title={content.becomePartnerHeading}
+        lead={content.becomePartnerBody}
+        actions={(
+          <Button nativeButton={false} className="bg-card text-foreground hover:bg-secondary" render={dossierLink}>
+            <FileDown data-icon="inline-start" />
+            <span>{content.dossierCta}</span>
+          </Button>
+        )}
+        side={(
+          <div className="space-y-3">
+            <p className="type-label text-primary-foreground/80">{content.contactLabel}</p>
+            <CommitteeMemberCard member={partnerContact} locale={lang} writeViaClubLabel={writeViaClub} />
           </div>
-
-          <div className="space-y-3 lg:col-span-5">
-            <p className="type-label text-primary-foreground/80">
-              {content.contactLabel}
-            </p>
-            <CommitteeMemberCard
-              member={partnerContact}
-              locale={lang}
-              writeViaClubLabel={writeViaClub}
-            />
-          </div>
-        </div>
-      </SectionShell>
+        )}
+      />
     </>
   );
 }

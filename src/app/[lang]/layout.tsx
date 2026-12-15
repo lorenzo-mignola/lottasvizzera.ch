@@ -2,13 +2,13 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { JsonLd } from "@/components/seo/json-ld";
-import { getFooterContent } from "@/content/shared/footer";
-import { getNavigationContent } from "@/content/shared/navigation";
+import { JsonLd } from "@/components/shared/json-ld";
+import { getFooterContent } from "@/content/shared/footer/get";
+import { getNavigationContent } from "@/content/shared/navigation/get";
 import { requireLocale } from "@/lib/page-helpers";
 import { baseMetadata, baseViewport, rootFontVariables } from "@/lib/root-config";
-import { allLocaleStaticParams } from "@/lib/routes";
-import { buildOrganizationJsonLd } from "@/lib/seo";
+import { allLocaleStaticParams } from "@/lib/routes/helpers";
+import { buildOrganizationJsonLd } from "@/lib/seo/organization-json-ld";
 import "../globals.css";
 
 export const metadata: Metadata = baseMetadata;

@@ -1,9 +1,9 @@
-import type { NavigationContent } from "@/content/shared/navigation";
+import type { NavigationContent } from "@/content/shared/navigation/get";
 import type { Locale } from "@/types/locale";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes/helpers";
 import { DesktopNavLinks } from "./desktop-nav-links";
 import { LanguageSwitcher } from "./language-switcher";
 import { MobileNavSheet } from "./mobile-nav-sheet";

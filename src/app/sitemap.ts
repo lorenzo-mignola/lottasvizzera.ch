@@ -1,12 +1,8 @@
 import type { MetadataRoute } from "next";
-import type { RouteKey } from "@/lib/routes";
-import {
-  chapterKeys,
-  chapterPath,
-  routePath,
-  SITE_URL,
-} from "@/lib/routes";
-import { CONTENT_LAST_MODIFIED_ISO } from "@/lib/seo";
+import type { RouteKey } from "@/lib/routes/definitions";
+import { chapterKeys, SITE_URL } from "@/lib/routes/definitions";
+import { chapterPath, routePath } from "@/lib/routes/helpers";
+import { CONTENT_LAST_MODIFIED_ISO } from "@/lib/seo/page-json-ld";
 
 const SITE_LAST_MODIFIED = new Date(CONTENT_LAST_MODIFIED_ISO);
 
@@ -60,25 +56,36 @@ function pairEntry(
   ];
 }
 
+type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+
+const ROUTE_PRIORITY: Partial<Record<RouteKey, number>> = {
+  home: 1,
+  schwingen: 0.9,
+  training: 0.9,
+  privacy: 0.3,
+};
+
+function getRoutePriority(key: RouteKey): number {
+  return ROUTE_PRIORITY[key] ?? 0.8;
+}
+
+function getRouteChangeFrequency(key: RouteKey): ChangeFrequency {
+  return key === "privacy"
+    ? "yearly"
+    : "monthly";
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const key of topLevelRoutes) {
-    const priority = key === "home"
-      ? 1
-      : key === "schwingen" || key === "training"
-        ? 0.9
-        : key === "privacy"
-          ? 0.3
-          : 0.8;
-    const changeFrequency
-      = key === "home" || key === "events" || key === "training"
-        ? "monthly"
-        : key === "privacy"
-          ? "yearly"
-          : "monthly";
     entries.push(
-      ...pairEntry(routePath("it", key), routePath("de", key), priority, changeFrequency),
+      ...pairEntry(
+        routePath("it", key),
+        routePath("de", key),
+        getRoutePriority(key),
+        getRouteChangeFrequency(key),
+      ),
     );
   }
 

@@ -1,4 +1,4 @@
-import type { ChapterKey } from "@/lib/routes";
+import type { ChapterKey } from "@/lib/routes/definitions";
 import type { LocalizedText } from "@/types/locale";
 
 export interface ChapterMeta {
@@ -14,55 +14,297 @@ export interface ChapterMeta {
   coverAlt: LocalizedText;
 }
 
+export interface MediaImage {
+  src: string;
+  alt: string;
+}
+
+export interface SchwingenPageContent {
+  meta: {
+    title: string;
+    description: string;
+    ogImage: {
+      url: string;
+      alt: string;
+    };
+  };
+  coverLabel: string;
+  coverTitle: string;
+  coverLead: string;
+  ticinoLink: string;
+  chaptersNavLabel: string;
+  openChapter: string;
+  pager: {
+    previous: string;
+    next: string;
+    backToOverview: string;
+    guideTitle: string;
+    tryLiveLabel: string;
+    tryLiveTitle: string;
+  };
+  techniquesHeading: string;
+  chapterCtaTitle: string;
+  chapterCtaBody: string;
+  chapterCtaAction: string;
+}
+
 export interface TimelineEntry {
-  year: LocalizedText;
-  title: LocalizedText;
-  body: LocalizedText[];
+  year: string;
+  title: string;
+  body: string[];
   image: string;
-  imageAlt: LocalizedText;
+  imageAlt: string;
+}
+
+export interface OtherSportItem {
+  title: string;
+  body: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface OriginsContent {
+  intro: string;
+  milestones: TimelineEntry[];
+  otherSports: {
+    label: string;
+    title: string;
+    items: OtherSportItem[];
+  };
 }
 
 export interface RuleCard {
-  label: LocalizedText;
-  title: LocalizedText;
-  body: LocalizedText;
+  label: string;
+  title: string;
+  body: string;
   image: string;
-  imageAlt: LocalizedText;
+  imageAlt: string;
 }
 
-export interface TechniqueStep {
+export interface StartingGripStep {
   step: number;
-  text: LocalizedText;
+  title: string;
+  body: string;
   image: string;
-  imageAlt: LocalizedText;
-}
-
-export interface TechniqueSequence {
-  id: string;
-  title: LocalizedText;
-  lead: LocalizedText;
-  steps: TechniqueStep[];
+  imageAlt: string;
 }
 
 export interface ScoreRow {
   score: string;
   symbol: string;
-  label: LocalizedText;
-  description: LocalizedText;
+  label: string;
+  description: string;
+}
+
+export interface BackContactItem {
+  label: string;
+  image: string;
+}
+
+export interface RulesContent {
+  intro: string;
+  basics: RuleCard[];
+  startingGrip: {
+    label: string;
+    title: string;
+    steps: StartingGripStep[];
+  };
+  bout: {
+    label: string;
+    title: string;
+    intro: string;
+    stopReasons: string[];
+    closingNote: string;
+  };
+  scoring: {
+    label: string;
+    title: string;
+    legend: string;
+    columns: {
+      score: string;
+      result: string;
+      description: string;
+    };
+    rows: ScoreRow[];
+    penaltyTitle: string;
+    penaltyBody: string;
+  };
+  backContact: {
+    label: string;
+    title: string;
+    body: string;
+    items: BackContactItem[];
+  };
+}
+
+export interface TechniqueStep {
+  step: number;
+  text: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface TechniqueSequence {
+  id: string;
+  title: string;
+  lead: string;
+  steps: TechniqueStep[];
+}
+
+export interface TechniquePillar {
+  label: string;
+  value: string;
+}
+
+export interface TechniquesContent {
+  intro: string;
+  overviewHeading: string;
+  overviewParagraphs: string[];
+  pillars: TechniquePillar[];
+  sequences: TechniqueSequence[];
+  videoArchive: {
+    label: string;
+    title: string;
+    body: string;
+    cta: string;
+  };
+  gripChange: {
+    title: string;
+    paragraphs: string[];
+    image: string;
+    imageAlt: string;
+  };
+  bridge: {
+    label: string;
+    title: string;
+    body: string;
+    images: MediaImage[];
+  };
+  safetyNote: string;
 }
 
 export interface RegionalFederation {
   code: "BKSV" | "ISV" | "NOSV" | "NWSV" | "SWSV";
-  name: LocalizedText;
-  cantons: LocalizedText;
+  name: string;
+  cantons: string;
   logo: string;
   isTicinoRegion?: boolean;
 }
 
+export interface StructureCard {
+  title: string;
+  body: string;
+}
+
+export interface FederationStat {
+  label: string;
+  value: string;
+}
+
+export interface FederationContent {
+  intro: string;
+  mapHeading: string;
+  mapEnlargeLabel: string;
+  mapAlt: string;
+  mapLegendHeading: string;
+  ticinoRegionNote: string;
+  esvFootnote: string;
+  regions: RegionalFederation[];
+  structureCards: StructureCard[];
+  statsHeading: string;
+  stats: FederationStat[];
+}
+
 export interface FestivalItem {
-  label: LocalizedText;
-  title: LocalizedText;
-  body: LocalizedText[];
+  label: string;
+  title: string;
+  body: string[];
   image: string;
-  imageAlt: LocalizedText;
+  imageAlt: string;
+}
+
+export interface FestivalPhase {
+  title: string;
+  body: string;
+}
+
+export interface FestivalAwardItem {
+  title: string;
+  body: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface FestivalsContent {
+  intro: string;
+  dayFlow: {
+    label: string;
+    title: string;
+    intro: string;
+    phases: FestivalPhase[];
+    finalNote: string;
+    categoriesTitle: string;
+    categoriesBody: string;
+  };
+  awards: {
+    label: string;
+    title: string;
+    items: FestivalAwardItem[];
+  };
+  levelsHeading: string;
+  levels: FestivalItem[];
+  federal: {
+    label: string;
+    title: string;
+    items: FestivalItem[];
+    recordTitle: string;
+    recordBody: string;
+    liveSeason: {
+      label: string;
+      body: string;
+      esvCalendarLabel: string;
+      isvFestivalsLabel: string;
+    };
+  };
+}
+
+export interface ValueItem {
+  title: string;
+  body: string;
+}
+
+export interface ValuesContent {
+  intro: string;
+  coreGesture: {
+    label: string;
+    title: string;
+    body: string;
+    images: MediaImage[];
+  };
+  fiveValues: ValueItem[];
+  community: {
+    title: string;
+    body: string;
+    image: string;
+    imageAlt: string;
+  };
+  gabentempel: {
+    title: string;
+    body: string;
+    gratitudeTitle: string;
+    gratitudeBody: string;
+    images: MediaImage[];
+  };
+  neutrality: {
+    title: string;
+    body: string;
+    image: string;
+    imageAlt: string;
+  };
+  crown: {
+    title: string;
+    body: string;
+    image: string;
+    imageAlt: string;
+  };
 }

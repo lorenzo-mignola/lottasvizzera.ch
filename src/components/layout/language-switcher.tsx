@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LANG_COOKIE_NAME, writeClientCookie } from "@/lib/consent";
-import { switchLocalePath } from "@/lib/routes";
+import { switchLocalePath } from "@/lib/routes/helpers";
 import { localeLabels, locales } from "@/types/locale";
 
 interface LanguageSwitcherProps {

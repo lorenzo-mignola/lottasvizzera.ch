@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import type { RouteKey } from "@/lib/routes/definitions";
 import type { Locale } from "@/types/locale";
 import { NextResponse } from "next/server";
 import { LANG_COOKIE_NAME } from "@/lib/consent";
@@ -7,7 +8,7 @@ import {
   resolveCanonicalRedirect,
   resolveInternalRewrite,
   routePath,
-} from "@/lib/routes";
+} from "@/lib/routes/helpers";
 import { defaultLocale, isLocale } from "@/types/locale";
 
 function matchAcceptLanguage(header: string | null): Locale | null {
@@ -68,6 +69,27 @@ function detectLocale(req: NextRequest): Locale {
   return defaultLocale;
 }
 
+const LEGACY_SECTION_ROUTES: Record<string, RouteKey> = {
+  history: "history",
+  training: "training",
+  mat: "events",
+  contacts: "contacts",
+  about: "association",
+  join: "membership",
+  partners: "partners",
+  lotta: "schwingen",
+};
+
+function resolveLegacyDocumentsTarget(locale: Locale, subpage?: string): string {
+  if (subpage === "others") {
+    return routePath(locale, "documentsOthers");
+  }
+  if (subpage && /^\d{4}$/.test(subpage)) {
+    return documentYearPath(locale, subpage);
+  }
+  return routePath(locale, "documents");
+}
+
 function redirectLegacyPages(req: NextRequest): NextResponse | null {
   const { pathname } = req.nextUrl;
   if (!pathname.startsWith("/pages")) {
@@ -78,43 +100,15 @@ function redirectLegacyPages(req: NextRequest): NextResponse | null {
   const locale = defaultLocale;
   const parts = pathname.split("/").filter(Boolean); // ["pages", ...]
   const section = parts[1];
+  if (!section) {
+    return null;
+  }
 
-  let target: string | null = null;
-  if (section === "history") {
-    target = routePath(locale, "history");
-  }
-  else if (section === "training") {
-    target = routePath(locale, "training");
-  }
-  else if (section === "mat") {
-    target = routePath(locale, "events");
-  }
-  else if (section === "contacts") {
-    target = routePath(locale, "contacts");
-  }
-  else if (section === "about") {
-    target = routePath(locale, "association");
-  }
-  else if (section === "join") {
-    target = routePath(locale, "membership");
-  }
-  else if (section === "partners") {
-    target = routePath(locale, "partners");
-  }
-  else if (section === "lotta") {
-    target = routePath(locale, "schwingen");
-  }
-  else if (section === "documents") {
-    if (parts[2] === "others") {
-      target = routePath(locale, "documentsOthers");
-    }
-    else if (parts[2] && /^\d{4}$/.test(parts[2])) {
-      target = documentYearPath(locale, parts[2]);
-    }
-    else {
-      target = routePath(locale, "documents");
-    }
-  }
+  const target = section === "documents"
+    ? resolveLegacyDocumentsTarget(locale, parts[2])
+    : section in LEGACY_SECTION_ROUTES
+      ? routePath(locale, LEGACY_SECTION_ROUTES[section])
+      : null;
 
   if (!target) {
     return null;

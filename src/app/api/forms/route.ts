@@ -1,12 +1,23 @@
+import type { FormSubmissionPayload } from "@/features/forms/schema";
 import { Buffer } from "node:buffer";
 import { NextResponse } from "next/server";
-import { formSubmissionSchema } from "@/lib/forms-schema";
-import { sendFormEmail } from "@/lib/mailer";
+import {
+  formatEventText,
+  formatMembershipText,
+} from "@/features/forms/formatters";
+import { formSubmissionSchema } from "@/features/forms/schema";
+import { sendNotificationEmail } from "@/lib/mailer";
 
 export const runtime = "nodejs";
 
 const MAX_BODY_BYTES = 20 * 1024;
 const MIN_FILL_MS = 3000;
+
+function formatSubmission(payload: FormSubmissionPayload) {
+  return payload.kind === "membership"
+    ? formatMembershipText(payload)
+    : formatEventText(payload);
+}
 
 function isSameOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
@@ -71,7 +82,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    await sendFormEmail(data);
+    const formatted = formatSubmission(data);
+    await sendNotificationEmail({
+      replyTo: data.email,
+      subject: formatted.subject,
+      text: formatted.body,
+    });
     return NextResponse.json({ ok: true });
   }
   catch (err) {

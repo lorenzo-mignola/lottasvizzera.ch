@@ -1,0 +1,54 @@
+export interface FormsContent {
+  requiredNote: string;
+  submitMembership: string;
+  submitEvent: string;
+  submitting: string;
+  consentPrefix: string;
+  privacyLinkLabel: string;
+  consentSuffix: string;
+  successTitle: string;
+  membershipSuccess: string;
+  eventSuccess: string;
+  errorTitle: string;
+  errorFallbackIntro: string;
+  openMailtoLabel: string;
+  copyTextLabel: string;
+  copiedLabel: string;
+  validationSummary: string;
+  fields: {
+    memberTypeLegend: string;
+    memberTypePassive: string;
+    memberTypeSupporter: string;
+    quota: string;
+    quotaHint: string;
+    firstName: string;
+    lastName: string;
+    street: string;
+    postalCode: string;
+    city: string;
+    birthDate: string;
+    phone: string;
+    eventPhone: string;
+    email: string;
+    eventName: string;
+    eventNamePlaceholder: string;
+    eventDate: string;
+    eventTime: string;
+    eventTimePlaceholder: string;
+    eventLocation: string;
+    eventDuration: string;
+    eventDurationPlaceholder: string;
+    eventAudience: string;
+    eventAudiencePlaceholder: string;
+    eventNotes: string;
+    eventNotesPlaceholder: string;
+  };
+  errors: {
+    required: string;
+    invalidEmail: string;
+    invalidQuotaPassive: string;
+    invalidQuotaSupporter: string;
+    consentRequired: string;
+    tooLong: string;
+  };
+}

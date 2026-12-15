@@ -1,5 +1,4 @@
-import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, expect, it } from "vitest";
 import {
   buildAlternates,
   chapterPath,
@@ -9,60 +8,60 @@ import {
   resolveInternalRewrite,
   routePath,
   switchLocalePath,
-} from "@/lib/routes";
+} from "@/lib/routes/helpers";
 
 describe("localized routing helpers", () => {
   it("builds localized top-level, chapter, and document year paths", () => {
-    assert.equal(routePath("it", "home"), "/it");
-    assert.equal(routePath("de", "home"), "/de");
-    assert.equal(routePath("it", "training"), "/it/allenamenti");
-    assert.equal(routePath("de", "training"), "/de/training");
-    assert.equal(chapterPath("it", "techniques"), "/it/lotta-svizzera/prese");
-    assert.equal(chapterPath("de", "techniques"), "/de/schwingen/griffe");
-    assert.equal(documentYearPath("it", "2026"), "/it/documenti/2026");
-    assert.equal(documentYearPath("de", "2026"), "/de/dokumente/2026");
+    expect(routePath("it", "home")).toBe("/it");
+    expect(routePath("de", "home")).toBe("/de");
+    expect(routePath("it", "training")).toBe("/it/allenamenti");
+    expect(routePath("de", "training")).toBe("/de/training");
+    expect(chapterPath("it", "techniques")).toBe("/it/lotta-svizzera/prese");
+    expect(chapterPath("de", "techniques")).toBe("/de/schwingen/griffe");
+    expect(documentYearPath("it", "2026")).toBe("/it/documenti/2026");
+    expect(documentYearPath("de", "2026")).toBe("/de/dokumente/2026");
   });
 
   it("resolves chapter keys from localized slugs and internal keys", () => {
-    assert.equal(getChapterKeyFromSlug("it", "regole"), "rules");
-    assert.equal(getChapterKeyFromSlug("de", "regeln"), "rules");
-    assert.equal(getChapterKeyFromSlug("it", "rules"), "rules");
-    assert.equal(getChapterKeyFromSlug("it", "unknown"), null);
+    expect(getChapterKeyFromSlug("it", "regole")).toBe("rules");
+    expect(getChapterKeyFromSlug("de", "regeln")).toBe("rules");
+    expect(getChapterKeyFromSlug("it", "rules")).toBe("rules");
+    expect(getChapterKeyFromSlug("it", "unknown")).toBeNull();
   });
 
   it("redirects internal App Router paths to canonical localized paths", () => {
-    assert.equal(resolveCanonicalRedirect("it", ["training"]), "/it/allenamenti");
-    assert.equal(resolveCanonicalRedirect("de", ["training"]), null);
-    assert.equal(resolveCanonicalRedirect("it", ["schwingen", "origins"]), "/it/lotta-svizzera/origini");
-    assert.equal(resolveCanonicalRedirect("de", ["schwingen", "origins"]), "/de/schwingen/ursprung");
-    assert.equal(resolveCanonicalRedirect("it", ["documents", "2025"]), "/it/documenti/2025");
-    assert.equal(resolveCanonicalRedirect("de", ["documents", "others"]), "/de/dokumente/weitere");
-    assert.equal(resolveCanonicalRedirect("it", ["lotta-svizzera", "origini"]), null);
+    expect(resolveCanonicalRedirect("it", ["training"])).toBe("/it/allenamenti");
+    expect(resolveCanonicalRedirect("de", ["training"])).toBeNull();
+    expect(resolveCanonicalRedirect("it", ["schwingen", "origins"])).toBe("/it/lotta-svizzera/origini");
+    expect(resolveCanonicalRedirect("de", ["schwingen", "origins"])).toBe("/de/schwingen/ursprung");
+    expect(resolveCanonicalRedirect("it", ["documents", "2025"])).toBe("/it/documenti/2025");
+    expect(resolveCanonicalRedirect("de", ["documents", "others"])).toBe("/de/dokumente/weitere");
+    expect(resolveCanonicalRedirect("it", ["lotta-svizzera", "origini"])).toBeNull();
   });
 
   it("rewrites localized public URLs to internal App Router paths", () => {
-    assert.equal(resolveInternalRewrite("it", ["allenamenti"]), "/it/training");
-    assert.equal(resolveInternalRewrite("de", ["training"]), null);
-    assert.equal(resolveInternalRewrite("it", ["lotta-svizzera", "regole"]), "/it/schwingen/rules");
-    assert.equal(resolveInternalRewrite("de", ["schwingen", "griffe"]), "/de/schwingen/techniques");
-    assert.equal(resolveInternalRewrite("it", ["documenti", "altri"]), "/it/documents/others");
-    assert.equal(resolveInternalRewrite("de", ["dokumente", "2024"]), "/de/documents/2024");
+    expect(resolveInternalRewrite("it", ["allenamenti"])).toBe("/it/training");
+    expect(resolveInternalRewrite("de", ["training"])).toBeNull();
+    expect(resolveInternalRewrite("it", ["lotta-svizzera", "regole"])).toBe("/it/schwingen/rules");
+    expect(resolveInternalRewrite("de", ["schwingen", "griffe"])).toBe("/de/schwingen/techniques");
+    expect(resolveInternalRewrite("it", ["documenti", "altri"])).toBe("/it/documents/others");
+    expect(resolveInternalRewrite("de", ["dokumente", "2024"])).toBe("/de/documents/2024");
   });
 
   it("switches locale while preserving pages, chapters, and document years", () => {
-    assert.equal(switchLocalePath("/it", "de"), "/de");
-    assert.equal(switchLocalePath("/it/allenamenti", "de"), "/de/training");
-    assert.equal(switchLocalePath("/de/anlaesse", "it"), "/it/eventi");
-    assert.equal(switchLocalePath("/it/lotta-svizzera/prese", "de"), "/de/schwingen/griffe");
-    assert.equal(switchLocalePath("/de/dokumente/2025", "it"), "/it/documenti/2025");
-    assert.equal(switchLocalePath("/it/documenti/altri", "de"), "/de/dokumente/weitere");
-    assert.equal(switchLocalePath("/it/non-existent", "de"), "/de");
+    expect(switchLocalePath("/it", "de")).toBe("/de");
+    expect(switchLocalePath("/it/allenamenti", "de")).toBe("/de/training");
+    expect(switchLocalePath("/de/anlaesse", "it")).toBe("/it/eventi");
+    expect(switchLocalePath("/it/lotta-svizzera/prese", "de")).toBe("/de/schwingen/griffe");
+    expect(switchLocalePath("/de/dokumente/2025", "it")).toBe("/it/documenti/2025");
+    expect(switchLocalePath("/it/documenti/altri", "de")).toBe("/de/dokumente/weitere");
+    expect(switchLocalePath("/it/non-existent", "de")).toBe("/de");
   });
 
   it("builds hreflang alternates with Swiss locales and x-default", () => {
     const alternates = buildAlternates("de", "/it/eventi", "/de/anlaesse");
-    assert.equal(alternates?.canonical, "/de/anlaesse");
-    assert.deepEqual(alternates?.languages, {
+    expect(alternates?.canonical).toBe("/de/anlaesse");
+    expect(alternates?.languages).toEqual({
       "it-CH": "/it/eventi",
       "it": "/it/eventi",
       "de-CH": "/de/anlaesse",

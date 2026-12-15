@@ -1,5 +1,5 @@
 import type { ChapterMeta } from "./types";
-import type { ChapterKey } from "@/lib/routes";
+import type { ChapterKey } from "@/lib/routes/definitions";
 
 export const schwingenChapters: ChapterMeta[] = [
   {

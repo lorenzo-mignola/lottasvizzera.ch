@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
-import { InnerHero } from "@/components/editorial/page-hero";
-import { PhotoFrame } from "@/components/editorial/photo-composition";
-import { EventRequestForm } from "@/components/forms/event-request-form";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
-import { JsonLd } from "@/components/seo/json-ld";
+import { InnerHero } from "@/components/shared/inner-hero";
+import { JsonLd } from "@/components/shared/json-ld";
 import { clubInfo } from "@/content/data/club";
-import { getEventsPageContent } from "@/content/pages/events";
-import { getFormsContent } from "@/content/shared/forms";
-import { getNavigationContent } from "@/content/shared/navigation";
+import { getEventsPageContent } from "@/content/pages/events/get";
+import { getFormsContent } from "@/content/shared/forms/get";
+import { getNavigationContent } from "@/content/shared/navigation/get";
+import { EventsOfferSection } from "@/features/events/events-offer-section";
+import { EventRequestForm } from "@/features/forms/event-request-form";
 import {
   buildHomeBreadcrumbs,
   requireLocale,
   resolveLocale,
 } from "@/lib/page-helpers";
-import { routePath } from "@/lib/routes";
-import { buildPageMetadata } from "@/lib/seo";
+import { routePath } from "@/lib/routes/helpers";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({
   params,
@@ -46,12 +46,9 @@ export default async function EventsPage({
   const content = getEventsPageContent(lang);
   const nav = getNavigationContent(lang);
   const formsCopy = getFormsContent(lang);
-
+  const eventsPath = routePath(lang, "events");
   const breadcrumbLd = buildHomeBreadcrumbs(lang, [
-    {
-      name: nav.events,
-      path: routePath(lang, "events"),
-    },
+    { name: nav.events, path: eventsPath },
   ]);
 
   return (
@@ -63,61 +60,7 @@ export default async function EventsPage({
         lead={content.lead}
       />
 
-      <SectionShell surface="sand">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="flex flex-col gap-6 lg:col-span-6">
-            <h2 className="type-h2 text-foreground">
-              {content.whatWeOfferHeading}
-            </h2>
-            <p className="type-body max-w-[62ch] text-foreground">
-              {content.whatWeOfferBody}
-            </p>
-
-            <ul className="flex flex-col gap-3 border-t border-border pt-6 type-body text-foreground">
-              {content.points.map(point => (
-                <li key={point} className="flex gap-3">
-                  <span
-                    aria-hidden="true"
-                    className="mt-2.5 size-1.5 shrink-0 bg-primary"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-6 lg:col-span-6">
-            <PhotoFrame
-              src={content.image.src}
-              alt={content.image.alt}
-              ratio="3/2"
-              priority
-              sizes="(min-width: 1024px) 48vw, 100vw"
-            />
-
-            <div className="border border-border bg-card p-6">
-              <p className="type-label mb-4 text-muted-foreground">
-                {content.specsHeading}
-              </p>
-              <dl className="divide-y divide-border">
-                {clubInfo.matSpecs.map(spec => (
-                  <div
-                    key={spec.label.it}
-                    className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-                  >
-                    <dt className="text-[0.9375rem] font-medium text-muted-foreground">
-                      {spec.label[lang]}
-                    </dt>
-                    <dd className="type-body font-medium text-foreground sm:text-right">
-                      {spec.value[lang]}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </div>
-      </SectionShell>
+      <EventsOfferSection content={content} locale={lang} />
 
       <SectionShell id="richiesta" surface="paper">
         <div className="grid gap-10 lg:grid-cols-12">

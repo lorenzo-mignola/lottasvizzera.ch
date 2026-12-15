@@ -13,3 +13,9 @@ Rimuoviamo `i18next`, `react-i18next`, `i18next-browser-languagedetector`, `i18n
 - `src/app/[lang]/` contiene una sola gerarchia di pagine con nomi canonici interni; `src/proxy.ts` riscrive gli URL pubblici localizzati (es. `/it/allenamenti` e `/de/training`) sulle rotte interne e reindirizza con `308` tutti i vecchi URL `/pages/*`.
 - Tutti i link interni e i tag `alternates.languages` (`hreflang`) devono passare dall'helper tipizzato in `src/lib/routes.ts` (mai path hardcoded sparsi nei componenti).
 - Le dipendenze `i18next*`, `react-i18next`, `i18n.json` e la cartella `locales/` verranno rimosse durante l'implementazione.
+
+## Amendment (2026-12-15 — Architecture Refactor)
+
+- Per migliorare leggibilità e manutenibilità, `src/content/pages/*` e `src/content/shared/*` separano i testi italiani e tedeschi in file affiancati (`it.ts` / `de.ts`, e `it/` / `de/` per `schwingen/`) vincolati allo stesso `schema.ts` / `types.ts` e con asset condivisi (`media.ts` / `schema.ts`), esposti tramite lookup statico `get.ts` (`byLocale[locale]`, zero ricorsione runtime `localize()`).
+- `src/content/data/*` resta sorgente unica di entità condivise con `LocalizedText`.
+- Vietati gli import cross-page tra contenuti: i testi condivisi tra più pagine vivono in `src/content/shared/common/`.

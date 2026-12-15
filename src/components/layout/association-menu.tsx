@@ -11,7 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes/helpers";
 import { cn } from "@/lib/utils";
 
 interface AssociationMenuProps {

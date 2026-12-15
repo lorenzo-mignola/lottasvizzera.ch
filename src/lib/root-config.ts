@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Schibsted_Grotesk } from "next/font/google";
-import { SITE_URL } from "@/lib/routes";
+import { SITE_URL } from "@/lib/routes/definitions";
 
 export const newsreader = Newsreader({
   subsets: ["latin", "latin-ext"],

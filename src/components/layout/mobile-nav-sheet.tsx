@@ -1,6 +1,6 @@
 "use client";
 
-import type { NavigationContent } from "@/content/shared/navigation";
+import type { NavigationContent } from "@/content/shared/navigation/get";
 import type { Locale } from "@/types/locale";
 import { Menu } from "lucide-react";
 import Image from "next/image";
@@ -16,10 +16,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { LANG_COOKIE_NAME, writeClientCookie } from "@/lib/consent";
-import { routePath, switchLocalePath } from "@/lib/routes";
-import { cn } from "@/lib/utils";
-import { localeLabels, locales } from "@/types/locale";
+import { routePath } from "@/lib/routes/helpers";
+import { MobileNavFooter } from "./mobile-nav-footer";
+import { MobileNavLinks } from "./mobile-nav-links";
 
 interface MobileNavSheetProps {
   locale: Locale;
@@ -29,60 +28,8 @@ interface MobileNavSheetProps {
 export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() || `/${locale}`;
-
   const homeHref = routePath(locale, "home");
-
-  const primaryLinks = [
-    {
-      label: nav.home,
-      href: homeHref,
-      exact: true,
-    },
-    {
-      label: nav.schwingen,
-      href: routePath(locale, "schwingen"),
-      exact: false,
-    },
-    {
-      label: nav.training,
-      href: routePath(locale, "training"),
-      exact: false,
-    },
-  ];
-
-  const associationLinks = [
-    {
-      label: nav.associationOverview,
-      href: routePath(locale, "association"),
-    },
-    {
-      label: nav.history,
-      href: routePath(locale, "history"),
-    },
-    {
-      label: nav.partners,
-      href: routePath(locale, "partners"),
-    },
-    {
-      label: nav.joinCta,
-      href: routePath(locale, "membership"),
-    },
-  ];
-
-  const secondaryLinks = [
-    {
-      label: nav.events,
-      href: routePath(locale, "events"),
-    },
-    {
-      label: nav.documents,
-      href: routePath(locale, "documents"),
-    },
-    {
-      label: nav.contacts,
-      href: routePath(locale, "contacts"),
-    },
-  ];
+  const close = () => setOpen(false);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -103,7 +50,7 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
           <SheetTitle className="sr-only">{nav.menuTitle}</SheetTitle>
           <Link
             href={homeHref}
-            onClick={() => setOpen(false)}
+            onClick={close}
             aria-label={nav.homeAriaLabel}
             className="inline-flex w-fit items-center focus-visible:outline-2 focus-visible:outline-primary"
           >
@@ -119,137 +66,9 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
         </SheetHeader>
 
         <nav aria-label={nav.mainNavLabel} className="flex flex-1 flex-col px-6 pb-8">
-          <ul className="flex flex-col">
-            {primaryLinks.map((item) => {
-              const active = item.exact
-                ? pathname === item.href
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "flex min-h-12 items-center font-serif text-2xl font-normal transition-colors hover:text-primary",
-                      active ? "text-primary" : "text-foreground",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
+          <MobileNavLinks locale={locale} nav={nav} pathname={pathname} onNavigate={close} />
           <Separator className="my-5" />
-
-          <p className="type-label mb-2 text-muted-foreground">{nav.association}</p>
-          <ul className="flex flex-col">
-            {associationLinks.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "flex min-h-11 items-center text-base font-medium transition-colors hover:text-primary",
-                      active ? "text-primary" : "text-foreground",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          <Separator className="my-5" />
-
-          <ul className="flex flex-col">
-            {secondaryLinks.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "flex min-h-11 items-center text-base font-medium transition-colors hover:text-primary",
-                      active ? "text-primary" : "text-foreground",
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          <Separator className="my-5" />
-
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-2">
-              {locales.map((target) => {
-                const href = switchLocalePath(pathname, target);
-                const active = target === locale;
-                return (
-                  <Button
-                    key={target}
-                    variant={active ? "secondary" : "outline"}
-                    size="sm"
-                    nativeButton={false}
-                    className={cn(
-                      active && "border-primary text-primary",
-                    )}
-                    render={(
-                      <Link
-                        href={href}
-                        hrefLang={target === "it"
-                          ? "it-CH"
-                          : "de-CH"}
-                        aria-current={active ? "true" : undefined}
-                        onClick={() => {
-                          writeClientCookie(LANG_COOKIE_NAME, target);
-                          setOpen(false);
-                        }}
-                      />
-                    )}
-                  >
-                    {localeLabels[target]}
-                  </Button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-col gap-2.5">
-              <Button
-                className="w-full"
-                nativeButton={false}
-                render={(
-                  <Link
-                    href={routePath(locale, "training")}
-                    onClick={() => setOpen(false)}
-                  />
-                )}
-              >
-                {nav.tryCta}
-              </Button>
-              <Button
-                variant="outline"
-                className="w-full"
-                nativeButton={false}
-                render={(
-                  <Link
-                    href={routePath(locale, "membership")}
-                    onClick={() => setOpen(false)}
-                  />
-                )}
-              >
-                {nav.joinCta}
-              </Button>
-            </div>
-          </div>
+          <MobileNavFooter locale={locale} nav={nav} pathname={pathname} onNavigate={close} />
         </nav>
       </SheetContent>
     </Sheet>

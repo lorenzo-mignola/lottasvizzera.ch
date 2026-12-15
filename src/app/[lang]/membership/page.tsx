@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
-import { InnerHero } from "@/components/editorial/page-hero";
-import { PhotoFrame } from "@/components/editorial/photo-composition";
-import { MembershipForm } from "@/components/forms/membership-form";
 import { SectionShell } from "@/components/layout/section-shell";
-import { JsonLd } from "@/components/seo/json-ld";
-import { Card } from "@/components/ui/card";
+import { InnerHero } from "@/components/shared/inner-hero";
+import { JsonLd } from "@/components/shared/json-ld";
 import { clubInfo } from "@/content/data/club";
-import { getMembershipPageContent } from "@/content/pages/membership";
-import { getFormsContent } from "@/content/shared/forms";
-import { getNavigationContent } from "@/content/shared/navigation";
+import { getMembershipPageContent } from "@/content/pages/membership/get";
+import { getFormsContent } from "@/content/shared/forms/get";
+import { getNavigationContent } from "@/content/shared/navigation/get";
+import { MembershipForm } from "@/features/forms/membership-form";
+import { MembershipInfoColumn } from "@/features/forms/membership-info-column";
 import {
   buildHomeBreadcrumbs,
   requireLocale,
   resolveLocale,
 } from "@/lib/page-helpers";
-import { routePath } from "@/lib/routes";
-import { buildPageMetadata } from "@/lib/seo";
+import { routePath } from "@/lib/routes/helpers";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({
   params,
@@ -46,12 +45,9 @@ export default async function MembershipPage({
   const content = getMembershipPageContent(lang);
   const nav = getNavigationContent(lang);
   const formsCopy = getFormsContent(lang);
-
+  const membershipPath = routePath(lang, "membership");
   const breadcrumbLd = buildHomeBreadcrumbs(lang, [
-    {
-      name: nav.joinCta,
-      path: routePath(lang, "membership"),
-    },
+    { name: nav.joinCta, path: membershipPath },
   ]);
 
   return (
@@ -65,56 +61,7 @@ export default async function MembershipPage({
 
       <SectionShell surface="paper">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-6 lg:col-span-5">
-            <PhotoFrame
-              src={content.image.src}
-              alt={content.image.alt}
-              ratio="3/2"
-              objectPosition="object-top"
-              priority
-              sizes="(min-width: 1024px) 40vw, 100vw"
-            />
-
-            <Card className="space-y-4 p-6">
-              <h2 className="type-h3 text-foreground">
-                {content.valueHeading}
-              </h2>
-              <p className="type-body text-foreground/90">
-                {content.valueBody1}
-              </p>
-              <p className="type-body text-foreground/90">
-                {content.valueBody2}
-              </p>
-
-              <div className="border-t border-border pt-4 text-base">
-                <p className="type-label text-muted-foreground">
-                  {content.contactLabel}
-                </p>
-                <p className="mt-1 font-medium text-foreground">
-                  {content.contactRole}
-                </p>
-                <a
-                  href={`mailto:${clubInfo.email}`}
-                  className="text-primary underline underline-offset-4 hover:text-primary/80"
-                >
-                  {clubInfo.email}
-                </a>
-              </div>
-
-              <p className="border-t border-border pt-4 text-base text-foreground">
-                {content.pdfHintPrefix}
-                <a
-                  href={clubInfo.membership.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-primary underline underline-offset-4 hover:text-primary-hover"
-                >
-                  {content.pdfLinkLabel}
-                </a>
-                {content.pdfHintSuffix}
-              </p>
-            </Card>
-          </div>
+          <MembershipInfoColumn content={content} />
 
           <div className="lg:col-span-7">
             <MembershipForm

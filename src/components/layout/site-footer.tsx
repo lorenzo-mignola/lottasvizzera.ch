@@ -1,12 +1,12 @@
-import type { FooterContent } from "@/content/shared/footer";
-import type { NavigationContent } from "@/content/shared/navigation";
+import type { FooterContent } from "@/content/shared/footer/get";
+import type { NavigationContent } from "@/content/shared/navigation/get";
 import type { Locale } from "@/types/locale";
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { clubInfo } from "@/content/data/club";
-import { routePath } from "@/lib/routes";
+import { routePath } from "@/lib/routes/helpers";
+import { FooterColumns } from "./footer-columns";
 
 interface SiteFooterProps {
   locale: Locale;
@@ -41,171 +41,7 @@ export function SiteFooter({ locale, nav, footer }: SiteFooterProps) {
           </div>
         </div>
 
-        <div className="grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="flex flex-col gap-3">
-            <p className="type-label text-muted-foreground">{footer.exploreHeading}</p>
-            <ul className="flex flex-col gap-2 text-base">
-              <li>
-                <Link
-                  href={routePath(locale, "schwingen")}
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  {nav.schwingen}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={routePath(locale, "training")}
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  {nav.training}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={routePath(locale, "events")}
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  {nav.events}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={routePath(locale, "documents")}
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  {nav.documents}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <p className="type-label text-muted-foreground">{footer.associationHeading}</p>
-            <ul className="flex flex-col gap-2 text-base">
-              <li>
-                <Link
-                  href={routePath(locale, "association")}
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  {nav.associationOverview}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={routePath(locale, "history")}
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  {nav.history}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={routePath(locale, "partners")}
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  {nav.partners}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={routePath(locale, "membership")}
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  {nav.joinCta}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <p className="type-label text-muted-foreground">{footer.federationsHeading}</p>
-            <ul className="flex flex-col gap-2 text-base">
-              <li>
-                <a
-                  href={clubInfo.links.esv}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  <span>ESV · Eidgenössischer</span>
-                  {" "}
-                  <span className="whitespace-nowrap">
-                    Schwingerverband
-                    <ArrowUpRight className="ml-1 inline size-3.5 align-text-bottom opacity-60" aria-hidden="true" />
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={clubInfo.links.isv}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  <span>ISV · Innerschweizer</span>
-                  {" "}
-                  <span className="whitespace-nowrap">
-                    Schwingerverband
-                    <ArrowUpRight className="ml-1 inline size-3.5 align-text-bottom opacity-60" aria-hidden="true" />
-                  </span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={clubInfo.links.gs[locale]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  <span>{footer.gsLinkLead}</span>
-                  {" "}
-                  <span className="whitespace-nowrap">
-                    {footer.gsLinkTail}
-                    <ArrowUpRight className="ml-1 inline size-3.5 align-text-bottom opacity-60" aria-hidden="true" />
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <p className="type-label text-muted-foreground">{footer.contactsHeading}</p>
-            <div className="flex flex-col gap-2 text-base">
-              <p className="font-medium text-foreground">{clubInfo.fullName[locale]}</p>
-              <p className="text-foreground">
-                {clubInfo.training.venue.name}
-                {" · "}
-                {clubInfo.training.venue.street}
-                {", "}
-                {clubInfo.training.venue.city}
-              </p>
-              <p>
-                <a
-                  href={`mailto:${clubInfo.email}`}
-                  className="inline-block py-1 font-medium text-primary underline underline-offset-4 hover:text-primary-hover"
-                >
-                  {clubInfo.email}
-                </a>
-              </p>
-              <p>
-                <a
-                  href={clubInfo.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block py-1 text-foreground hover:text-primary hover:underline hover:underline-offset-4"
-                >
-                  <span>
-                    {footer.instagramLabel}
-                    {" · "}
-                    {clubInfo.instagramHandle}
-                  </span>
-                  <ArrowUpRight className="ml-1 inline size-3.5 align-text-bottom opacity-60" aria-hidden="true" />
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
+        <FooterColumns locale={locale} nav={nav} footer={footer} />
 
         <Separator />
 

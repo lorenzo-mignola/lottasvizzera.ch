@@ -1,0 +1,118 @@
+import type { TrainingPageContent } from "./schema";
+import { clubInfo } from "@/content/data/club";
+import { getCommitteeMember } from "@/content/data/committee";
+import { trainingMedia } from "./schema";
+
+const { training, membership } = clubInfo;
+const technicalLead = getCommitteeMember("robin");
+const technicalLeadPhone = technicalLead.phone ?? "";
+
+export const trainingDe = {
+  meta: {
+    title: "Schwingtraining in Sigirino (Tessin) · Kostenlos · TKSV",
+    description: `Kostenloses Schwingtraining jeden Donnerstag (${training.time}) in der TKSV-Schwinghalle in der ${training.venue.name} Sigirino. Ab 8 Jahren, Schwinghosen werden gestellt.`,
+    ogImage: {
+      url: trainingMedia.featured,
+      alt: "Schwingtraining in der TKSV-Schwinghalle in Sigirino",
+    },
+  },
+  label: "Training · Sigirino",
+  title: "Komm zum Schnuppertraining.",
+  lead: `In unserer eigenen Schwinghalle in der ${training.venue.name} Sigirino lernen wir Griffe, trainieren Gleichgewicht, Kraft und Koordination und wachsen gemeinsam im Sägemehlring.`,
+  scheduleHeading: "Praktische Angaben",
+  detailsRows: [
+    {
+      label: "Tag und Zeit",
+      value: `${training.day.de}, ${training.time}`,
+    },
+    {
+      label: "Jungschwinger",
+      value: training.youthAge.de,
+    },
+    {
+      label: "Aktivschwinger",
+      value: training.activeAge.de,
+    },
+    {
+      label: "Anlage",
+      value: `${training.sawdustArea.de}, ${training.facilities.de}`,
+    },
+    {
+      label: "Material",
+      value: "Schwinghosen und Ausrüstung vom TKSV gestellt",
+    },
+    {
+      label: "Mitbringen",
+      value: "Lange Sporthosen, robustes T-Shirt, saubere Turnschuhe, Trinkflasche und Wechselkleidung (keine Vorkenntnisse nötig)",
+    },
+    {
+      label: "Teilnahme",
+      value: "Kostenlos",
+    },
+  ],
+  freeNote: "Für Schwinger ist das Training kostenlos. Wenn möglich, bitten wir eine verwandte oder befreundete Person, den Verband als Passivmitglied zu unterstützen.",
+  emailCta: "Für ein Schnuppertraining schreiben",
+  emailSubject: "Ich möchte Schwingen ausprobieren",
+  technicalContactLink: "Technischen Leiter kontaktieren",
+  gallery: {
+    featured: {
+      src: trainingMedia.featured,
+      alt: "Training im Sägemehl in der TKSV-Schwinghalle Sigirino",
+    },
+    thumbnails: [
+      {
+        src: trainingMedia.trousersRack,
+        alt: "Schwinghosen bereit in der Schwinghalle",
+      },
+      {
+        src: trainingMedia.firstTrial,
+        alt: "Jugendliche beim Schnuppertraining im Sägemehl",
+      },
+      {
+        src: trainingMedia.youthTraining,
+        alt: "Nachwuchstraining im Sägemehl",
+      },
+    ],
+  },
+  venueLabel: "Anreise",
+  venueHeading: training.venue.name,
+  venueBody: `Die TKSV-Schwinghalle befindet sich im Erdgeschoss der ${training.venue.name} in Sigirino (Monteceneri) und ist mit Auto oder ÖV gut erreichbar.`,
+  venueImage: {
+    src: trainingMedia.venue,
+    alt: `Innenansicht der TKSV-Schwinghalle in der ${training.venue.name} Sigirino`,
+  },
+  accessHeading: "Vom Parkplatz zur Schwinghalle",
+  accessBody: "Vom Haupteingang im Erdgeschoss dem Korridor bis zur Schwinghalle folgen. Die Zufahrt zur Tiefgarage befindet sich im Untergeschoss (-1).",
+  accessEnlargeLabel: "Zugangsplan vergrössern",
+  accessImage: {
+    src: trainingMedia.accessMap,
+    alt: `Zufahrts- und Parkplan der ${training.venue.name} in Sigirino`,
+  },
+  parkingNote: "Ist die Tiefgarage voll, stehen weitere Parkplätze rund um das Gebäude oder gegenüber der Migros VOI zur Verfügung. Die mit VOI markierten Parkplätze dürfen nicht benutzt werden.",
+  faqLabel: "Häufige Fragen",
+  faqHeading: "Alles Wichtige vor deinem ersten Schnuppertraining.",
+  faqLead: "Praktische Antworten für Eltern, Jugendliche und Erwachsene, die den ersten Schritt ins Sägemehl wagen möchten.",
+  technicalLeadPhone,
+  faqs: [
+    {
+      question: "Braucht man Vorkenntnisse oder eine bestimmte Statur?",
+      answer: "Nein. Im Schwingen gibt es keine Gewichtsklassen; entscheidend sind Gleichgewicht, Koordination und Technik. Wir beginnen Schritt für Schritt mit Grundlagen, sicherem Fallen und den ersten Griffen.",
+    },
+    {
+      question: "Was muss ich ins erste Training mitbringen?",
+      answer: "Lange Sporthosen, ein robustes T-Shirt (oder leichtes Sweatshirt), saubere Turnschuhe, eine Trinkflasche und Wechselkleidung. Die Schwinghosen aus Zwilch stellt der TKSV kostenlos zur Verfügung.",
+    },
+    {
+      question: "Ist das Training wirklich kostenlos?",
+      answer: `Ja, für Jungschwinger (${training.youthAge.de}) und Aktive (ab 16 Jahren) ist das Training beim TKSV kostenlos. Wenn möglich, freuen wir uns über eine Passivmitgliedschaft ab ${membership.passiveMinChf} CHF pro Jahr durch Familie oder Freunde.`,
+    },
+    {
+      question: "Muss ich mich vor dem Schnuppertraining anmelden?",
+      answer: `Eine kurze Nachricht an ${clubInfo.email} oder an den Technischen Leiter ${technicalLead.name} (${technicalLeadPhone}) hilft uns, dich optimal zu empfangen und passende Schwinghosen bereitzulegen.`,
+    },
+    {
+      question: "Wer kann mitmachen? Ist Schwingen für Kinder sicher?",
+      answer: `Willkommen sind Jugendliche von 8 bis 15 Jahren sowie Aktive ab 16 Jahren. Der ${training.sawdustAreaShort} grosse Sägemehlplatz dämpft Stürze zuverlässig, und unsere Leiter sind nach Jugend+Sport- und ESV-Standards ausgebildet.`,
+    },
+  ],
+} satisfies TrainingPageContent;

@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { InnerHero } from "@/components/editorial/page-hero";
-import { PhotoFrame } from "@/components/editorial/photo-composition";
-import { SectionShell } from "@/components/layout/section-shell";
-import { ChapterNav } from "@/components/schwingen/chapter-nav";
-import { JsonLd } from "@/components/seo/json-ld";
+import { InnerHero } from "@/components/shared/inner-hero";
+import { JsonLd } from "@/components/shared/json-ld";
 import { Button } from "@/components/ui/button";
-import { getSchwingenPageContent } from "@/content/pages/schwingen";
-import { schwingenChapters } from "@/content/pages/schwingen/chapters";
-import { getNavigationContent } from "@/content/shared/navigation";
+import { getSchwingenPageContent } from "@/content/pages/schwingen/get";
+import { getNavigationContent } from "@/content/shared/navigation/get";
+import { ChapterCardGrid } from "@/features/schwingen/chapter-card-grid";
+import { ChapterNav } from "@/features/schwingen/chapter-nav";
+import { buildSchwingenCollectionJsonLd } from "@/features/schwingen/seo";
 import {
   buildHomeBreadcrumbs,
   requireLocale,
   resolveLocale,
 } from "@/lib/page-helpers";
-import { chapterPath, routePath } from "@/lib/routes";
-import { buildCollectionJsonLd, buildPageMetadata } from "@/lib/seo";
+import { routePath } from "@/lib/routes/helpers";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({
   params,
@@ -47,24 +46,11 @@ export default async function SchwingenOverviewPage({
   const content = getSchwingenPageContent(lang);
   const nav = getNavigationContent(lang);
 
+  const schwingenPath = routePath(lang, "schwingen");
   const breadcrumbLd = buildHomeBreadcrumbs(lang, [
-    {
-      name: nav.schwingen,
-      path: routePath(lang, "schwingen"),
-    },
+    { name: nav.schwingen, path: schwingenPath },
   ]);
-
-  const collectionLd = buildCollectionJsonLd({
-    locale: lang,
-    name: content.coverTitle,
-    description: content.meta.description,
-    path: routePath(lang, "schwingen"),
-    items: schwingenChapters.map(chapter => ({
-      name: chapter.title[lang],
-      description: chapter.summary[lang],
-      path: chapterPath(lang, chapter.key),
-    })),
-  });
+  const collectionLd = buildSchwingenCollectionJsonLd(lang, content);
 
   return (
     <>
@@ -93,40 +79,7 @@ export default async function SchwingenOverviewPage({
         overviewLabel={content.pager.backToOverview}
       />
 
-      <SectionShell surface="paper" spacing="compact">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {schwingenChapters.map((chapter, idx) => (
-            <Link
-              key={chapter.key}
-              href={chapterPath(lang, chapter.key)}
-              className="m-card-link group flex flex-col border border-border bg-card"
-            >
-              <PhotoFrame
-                src={chapter.coverImage}
-                alt={chapter.coverAlt[lang]}
-                ratio="3/2"
-                priority={idx < 3}
-                zoomable
-                sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
-              />
-              <div className="flex flex-1 flex-col justify-between gap-4 p-6">
-                <div className="space-y-2">
-                  <h2 className="type-h3 text-foreground group-hover:text-primary">
-                    {chapter.title[lang]}
-                  </h2>
-                  <p className="type-body text-foreground/90">
-                    {chapter.summary[lang]}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-base font-medium text-primary">
-                  <span>{content.openChapter}</span>
-                  <ArrowRight className="m-arrow size-4" aria-hidden="true" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </SectionShell>
+      <ChapterCardGrid locale={lang} openChapterLabel={content.openChapter} />
     </>
   );
 }

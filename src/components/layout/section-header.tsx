@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
@@ -6,8 +7,15 @@ interface SectionHeaderProps {
   lead?: string;
   as?: "h1" | "h2" | "h3";
   inverted?: boolean;
+  action?: ReactNode;
   className?: string;
 }
+
+const headingClasses = {
+  h1: "type-hero",
+  h2: "type-h2",
+  h3: "type-h3",
+} as const;
 
 export function SectionHeader({
   label,
@@ -15,18 +23,12 @@ export function SectionHeader({
   lead,
   as = "h2",
   inverted = false,
+  action,
   className,
 }: SectionHeaderProps) {
   const Heading = as;
-  const headingClass
-    = as === "h1"
-      ? "type-hero"
-      : as === "h2"
-        ? "type-h2"
-        : "type-h3";
-
-  return (
-    <div className={cn("max-w-3xl space-y-4", className)}>
+  const content = (
+    <div className={cn("max-w-3xl space-y-4", !action && className)}>
       {label && (
         <p
           className={cn(
@@ -39,7 +41,7 @@ export function SectionHeader({
       )}
       <Heading
         className={cn(
-          headingClass,
+          headingClasses[as],
           inverted ? "text-primary-foreground" : "text-foreground",
         )}
       >
@@ -55,6 +57,17 @@ export function SectionHeader({
           {lead}
         </p>
       )}
+    </div>
+  );
+
+  if (!action) {
+    return content;
+  }
+
+  return (
+    <div className={cn("grid gap-6 lg:grid-cols-12 lg:items-end", className)}>
+      <div className="lg:col-span-7">{content}</div>
+      <div className="lg:col-span-5 lg:flex lg:justify-end">{action}</div>
     </div>
   );
 }

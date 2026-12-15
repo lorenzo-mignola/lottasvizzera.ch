@@ -1,8 +1,8 @@
 import type { Locale } from "@/types/locale";
 import { notFound } from "next/navigation";
-import { getNavigationContent } from "@/content/shared/navigation";
-import { routePath } from "@/lib/routes";
-import { buildBreadcrumbJsonLd } from "@/lib/seo";
+import { getNavigationContent } from "@/content/shared/navigation/get";
+import { routePath } from "@/lib/routes/helpers";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/page-json-ld";
 import { isLocale } from "@/types/locale";
 
 export async function resolveLocale(

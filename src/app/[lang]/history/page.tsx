@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { InnerHero } from "@/components/editorial/page-hero";
-import { TimelineList } from "@/components/editorial/timeline-list";
 import { SectionShell } from "@/components/layout/section-shell";
-import { JsonLd } from "@/components/seo/json-ld";
+import { InnerHero } from "@/components/shared/inner-hero";
+import { JsonLd } from "@/components/shared/json-ld";
+import { TimelineList } from "@/components/shared/timeline-list";
 import { Button } from "@/components/ui/button";
 import { historyMilestones } from "@/content/data/history";
-import { getHistoryPageContent } from "@/content/pages/history";
-import { getNavigationContent } from "@/content/shared/navigation";
+import { getHistoryPageContent } from "@/content/pages/history/get";
+import { getNavigationContent } from "@/content/shared/navigation/get";
 import {
   buildHomeBreadcrumbs,
   requireLocale,
   resolveLocale,
 } from "@/lib/page-helpers";
-import { routePath } from "@/lib/routes";
-import { buildPageMetadata } from "@/lib/seo";
+import { routePath } from "@/lib/routes/helpers";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({
   params,

@@ -1,54 +1,33 @@
 import type { Metadata } from "next";
-import type { DocumentYear } from "@/content/data/documents";
-import type { Locale } from "@/types/locale";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { InnerHero } from "@/components/editorial/page-hero";
-import { ExternalFrame } from "@/components/embeds/external-frame";
-import { SectionShell } from "@/components/layout/section-shell";
-import { JsonLd } from "@/components/seo/json-ld";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { InnerHero } from "@/components/shared/inner-hero";
+import { JsonLd } from "@/components/shared/json-ld";
 import {
   documentFoldersByYear,
   documentYears,
-  getDriveEmbedUrl,
-  getDriveFolderUrl,
   isDocumentYear,
 } from "@/content/data/documents";
 import {
   getDocumentsPageContent,
   getDocumentYearMeta,
-} from "@/content/pages/documents";
-import { getEmbedsContent } from "@/content/shared/embeds";
-import { getNavigationContent } from "@/content/shared/navigation";
+} from "@/content/pages/documents/get";
+import { getEmbedsContent } from "@/content/shared/embeds/get";
+import { getNavigationContent } from "@/content/shared/navigation/get";
+import { DocumentFolderView } from "@/features/documents/document-folder-view";
 import { buildHomeBreadcrumbs } from "@/lib/page-helpers";
-import { documentYearPath, routePath } from "@/lib/routes";
-import { buildPageMetadata } from "@/lib/seo";
-import { cn } from "@/lib/utils";
+import { documentYearPath, routePath } from "@/lib/routes/helpers";
+import { buildPageMetadata } from "@/lib/seo/metadata";
 import { isLocale, locales } from "@/types/locale";
 
-export function generateStaticParams() {
-  const result: Array<{ lang: Locale; year: DocumentYear }> = [];
-  for (const lang of locales) {
-    for (const year of documentYears) {
-      result.push({ lang, year });
-    }
-  }
-  return result;
+interface PageProps {
+  params: Promise<{ lang: string; year: string }>;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string; year: string }>;
-}): Promise<Metadata> {
+export function generateStaticParams() {
+  return locales.flatMap(lang => documentYears.map(year => ({ lang, year })));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang, year } = await params;
   if (!isLocale(lang) || !isDocumentYear(year)) {
     return {};
@@ -64,11 +43,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function DocumentsYearPage({
-  params,
-}: {
-  params: Promise<{ lang: string; year: string }>;
-}) {
+export default async function DocumentsYearPage({ params }: PageProps) {
   const { lang, year } = await params;
   if (!isLocale(lang) || !isDocumentYear(year)) {
     notFound();
@@ -77,96 +52,36 @@ export default async function DocumentsYearPage({
   const content = getDocumentsPageContent(lang);
   const nav = getNavigationContent(lang);
   const embeds = getEmbedsContent(lang);
-  const folderId = documentFoldersByYear[year][lang];
-
+  const homePath = routePath(lang, "home");
+  const docsPath = routePath(lang, "documents");
+  const yearPath = documentYearPath(lang, year);
+  const title = `${content.yearPrefix} ${year}`;
   const breadcrumbLd = buildHomeBreadcrumbs(lang, [
-    {
-      name: content.breadcrumbSection,
-      path: routePath(lang, "documents"),
-    },
-    {
-      name: year,
-      path: documentYearPath(lang, year),
-    },
+    { name: content.breadcrumbSection, path: docsPath },
+    { name: year, path: yearPath },
   ]);
 
   return (
     <>
       <JsonLd data={breadcrumbLd} />
-
-      <InnerHero
-        label={content.label}
-        title={`${content.yearPrefix} ${year}`}
-        lead={content.lead}
+      <InnerHero label={content.label} title={title} lead={content.lead} />
+      <DocumentFolderView
+        locale={lang}
+        breadcrumbItems={[
+          { label: nav.home, href: homePath },
+          { label: content.breadcrumbSection, href: docsPath },
+          { label: year },
+        ]}
+        folderId={documentFoldersByYear[year][lang]}
+        frameTitle={title}
+        embeds={embeds}
+        otherYearsHeading={content.otherYearsHeading}
+        activeYear={year}
+        othersLink={{
+          href: routePath(lang, "documentsOthers"),
+          label: content.othersTitle,
+        }}
       />
-
-      <SectionShell surface="paper" spacing="compact">
-        <div className="space-y-8">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink render={<Link href={routePath(lang, "home")} />}>
-                  {nav.home}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink render={<Link href={routePath(lang, "documents")} />}>
-                  {content.breadcrumbSection}
-                </BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>{year}</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-
-          <ExternalFrame
-            iframeSrc={getDriveEmbedUrl(folderId)}
-            iframeTitle={`${content.yearPrefix} ${year}`}
-            externalUrl={getDriveFolderUrl(folderId)}
-            externalLabel={embeds.documentsExternal}
-            loadingLabel={embeds.documentsLoading}
-            heightClass="h-[600px]"
-          />
-
-          <nav
-            aria-label={content.otherYearsHeading}
-            className="space-y-3 border-t border-border pt-8"
-          >
-            <p className="type-label text-muted-foreground">
-              {content.otherYearsHeading}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {documentYears.map((y) => {
-                const active = y === year;
-                return (
-                  <Link
-                    key={y}
-                    href={documentYearPath(lang, y)}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "inline-flex min-h-11 items-center border px-4 text-[0.9375rem] font-medium tabular-nums transition-colors",
-                      active
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border bg-card text-foreground hover:border-foreground hover:text-primary",
-                    )}
-                  >
-                    {y}
-                  </Link>
-                );
-              })}
-              <Link
-                href={routePath(lang, "documentsOthers")}
-                className="inline-flex min-h-11 items-center border border-border bg-secondary px-4 text-[0.9375rem] font-medium text-foreground transition-colors hover:border-foreground hover:text-primary"
-              >
-                {content.othersTitle}
-              </Link>
-            </div>
-          </nav>
-        </div>
-      </SectionShell>
     </>
   );
 }

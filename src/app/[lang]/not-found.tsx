@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { getSystemContent } from "@/content/shared/system";
-import { routePath } from "@/lib/routes";
+import { getSystemContent } from "@/content/shared/system/get";
+import { routePath } from "@/lib/routes/helpers";
 import { defaultLocale, isLocale } from "@/types/locale";
 
 export default function LocaleNotFoundPage() {
