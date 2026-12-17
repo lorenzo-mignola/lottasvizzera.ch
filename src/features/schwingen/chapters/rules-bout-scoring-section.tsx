@@ -47,13 +47,23 @@ export function RulesBoutScoringSection({
             </p>
           </div>
           <ScoreTable rows={scoring.rows} columns={scoring.columns} />
-          <div className="border border-border bg-secondary p-5">
-            <p className="font-serif text-xl text-foreground">
-              {scoring.penaltyTitle}
-            </p>
-            <p className="mt-1.5 type-body text-foreground/90">
-              {scoring.penaltyBody}
-            </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-2 border border-border bg-secondary p-5">
+              <p className="font-serif text-xl text-foreground">
+                {scoring.notenblattTitle}
+              </p>
+              <p className="type-body text-foreground/90">
+                {scoring.notenblattBody}
+              </p>
+            </div>
+            <div className="flex flex-col gap-2 border border-border bg-secondary p-5">
+              <p className="font-serif text-xl text-foreground">
+                {scoring.penaltyTitle}
+              </p>
+              <p className="type-body text-foreground/90">
+                {scoring.penaltyBody}
+              </p>
+            </div>
           </div>
         </div>
       </div>

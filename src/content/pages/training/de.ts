@@ -51,6 +51,26 @@ export const trainingDe = {
     },
   ],
   freeNote: "Für Schwinger ist das Training kostenlos. Wenn möglich, bitten wir eine verwandte oder befreundete Person, den Verband als Passivmitglied zu unterstützen.",
+  sessionHeading: "So läuft ein Donnerstagstraining ab",
+  sessionSteps: [
+    {
+      title: "Aufwärmen und Koordination",
+      body: "Beweglichkeit, Spielformen, Gleichgewicht und altersgerechte Grundfitness.",
+    },
+    {
+      title: "Sicheres Fallen im Sägemehl",
+      body: "Von Beginn an wird das richtige Fallen im weichen Sägemehl geübt, damit alle sicher trainieren.",
+    },
+    {
+      title: "Technik und Schwünge",
+      body: "Die Leiter vermitteln Schritt für Schritt Anfangsgriff, Beinarbeit und die wichtigsten Schwünge.",
+    },
+    {
+      title: "Übungsgänge",
+      body: "Kurze, betreute Trainingsgänge mit passenden Partnern — immer mit Handschlag davor und danach.",
+    },
+  ],
+  sessionNote: "Die Teilnahme an Buebeschwingfesten und Wettkämpfen ist freiwillig: Man kann auch einfach aus Freude am Sport mittrainieren.",
   emailCta: "Schnuppertraining anmelden",
   emailSubject: "Ich möchte Schwingen ausprobieren",
   technicalContactLink: "Technischen Leiter kontaktieren",
@@ -117,6 +137,10 @@ export const trainingDe = {
     {
       question: "Wer kann mitmachen? Ist Schwingen für Kinder sicher?",
       answer: `Willkommen sind Jugendliche von 8 bis 15 Jahren sowie Aktive ab 16 Jahren. Der ${training.sawdustAreaShort} grosse Sägemehlplatz dämpft Stürze zuverlässig, und unsere Leiter sind nach Jugend+Sport- und ESV-Standards ausgebildet.`,
+    },
+    {
+      question: "Können auch Mädchen mittrainieren?",
+      answer: "Ja, im Nachwuchsalter (8–15 Jahre) sind Mädchen im Donnerstagstraining in Sigirino herzlich willkommen. Der offizielle Frauenschwingsport ist schweizweit eigenständig im Eidgenössischen Frauenschwingerverband (EFSV) organisiert.",
     },
   ],
 } satisfies TrainingPageContent;

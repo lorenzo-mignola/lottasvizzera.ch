@@ -13,7 +13,7 @@ interface ChapterCardGridProps {
 
 export function ChapterCardGrid({ locale, openChapterLabel }: ChapterCardGridProps) {
   return (
-    <SectionShell surface="paper" spacing="compact">
+    <SectionShell surface="sand" spacing="compact">
       <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {schwingenChapters.map((chapter, idx) => (
           <Link

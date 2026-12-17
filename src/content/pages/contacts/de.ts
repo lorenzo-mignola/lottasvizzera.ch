@@ -12,7 +12,7 @@ export const contactsDe = {
   },
   label: "Kontakt",
   title: "Schreib uns oder komm vorbei.",
-  lead: "Möchtest du ein Probetraining besuchen, uns unterstützen oder einen Anlass organisieren? Schreib uns: Wir verbinden dich direkt mit der richtigen Person.",
+  lead: "Möchtest du ein Schnuppertraining besuchen, uns unterstützen oder einen Anlass organisieren? Schreib uns: Wir verbinden dich direkt mit der richtigen Person.",
   directEmailLabel: "Allgemeine E-Mail",
   referentsHeading: "Ansprechpersonen nach Thema",
   allCommitteeCta: "Gesamten Vorstand ansehen",

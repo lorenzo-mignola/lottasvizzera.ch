@@ -35,6 +35,18 @@ export function FestivalsChapter({ locale }: { locale: Locale }) {
               </Card>
             ))}
           </div>
+
+          <div className="flex flex-col gap-6 border-t border-border pt-10">
+            <h3 className="type-h3 text-foreground">{content.awards.titlesHeading}</h3>
+            <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {content.awards.titles.map(entry => (
+                <div key={entry.term} className="flex flex-col gap-2 border border-border bg-card p-5">
+                  <dt className="font-serif text-xl text-foreground">{entry.term}</dt>
+                  <dd className="type-body text-foreground/90">{entry.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </SectionShell>
 

@@ -20,6 +20,10 @@ _Avoid_: Federazione svizzera generica
 *Innerschweizer Schwingerverband*, l'associazione regionale della Svizzera centrale a cui è affiliata l'**ATLS** dal 2019.
 _Avoid_: Federazione centrale
 
+**EFSV**:
+*Eidgenössischer Frauenschwingerverband*, l'associazione nazionale autonoma che organizza la lotta svizzera femminile (*Frauenschwingen*), le relative feste e la *Schwingerkönigin*.
+_Avoid_: Sezione femminile ESV
+
 **Comitato**:
 L'organo direttivo dell'**ATLS**, composto dai responsabili volontari con ruoli definiti (presidente, vicepresidente, segretaria, cassiere, responsabile tecnico, sviluppo e partner, portabandiera).
 _Avoid_: Direzione, staff, board
@@ -35,7 +39,7 @@ Un atleta dai 16 anni in su che si allena e gareggia nella categoria attivi dell
 _Avoid_: Atleta senior, adulto
 
 **Giovane lottatore**:
-Un giovane che pratica la lotta svizzera nella fascia giovanile (dagli 8 ai 15 anni negli **Allenamenti** ATLS; dai 6 ai 15 anni nelle categorie di gara **ESV**).
+Un giovane che pratica la lotta svizzera nella fascia giovanile (dagli 8 ai 15 anni negli **Allenamenti** ATLS e nei *Buebeschwingfeste* **ESV**; alcune feste giovanili regionali aprono già dai 6 anni).
 _Avoid_: Ragazzo, junior, allievo
 
 **Membro passivo**:
@@ -53,7 +57,7 @@ La sede permanente dedicata alla lotta svizzera alla CMFG Arena di Sigirino (Via
 _Avoid_: Dojo, sala ginnastica, campo di Sigirino
 
 **Allenamento**:
-La sessione settimanale gratuita presso la **Palestra ATLS** (giovedì 18:30-20:00) aperta a **Giovani lottatori** e **Lottatori attivi**, con materiale fornito dall'associazione.
+La sessione settimanale gratuita presso la **Palestra ATLS** (giovedì 18:30-20:00) aperta a **Giovani lottatori** (ragazzi e ragazze dagli 8 ai 15 anni) e **Lottatori attivi** (16+), con materiale fornito dall'associazione e partecipazione facoltativa alle gare. Per la lotta femminile adulta si rimanda all'**EFSV**.
 _Avoid_: Corso, lezione
 
 **Evento dimostrativo**:
@@ -65,7 +69,7 @@ L'attrezzatura mobile dell'**ATLS** impiegata negli **Eventi dimostrativi** per 
 _Avoid_: Materasso, ring gonfiabile
 
 **Guida alla lotta svizzera**:
-La sezione editoriale dedicata ai sei temi fondamentali (Origini, Regole, Prese, Federazione, Feste, Valori) che presenta la storia, la tecnica, le competizioni e i valori della lotta svizzera (*Schwingen*) in italiano e tedesco.
+La sezione editoriale dedicata ai sei capitoli fondamentali (Origini, Regole, Prese, Federazione, Feste, Valori) più il **Glossario dello Schwingen** (`#glossario`) integrato nella panoramica, che presenta storia, tecnica, competizioni, valori e lessico ufficiale della lotta svizzera (*Schwingen*) in italiano e tedesco.
 _Avoid_: Cultura, Percorso culturale, Blog, Enciclopedia, Wiki
 
 ## Partner e documenti
@@ -84,16 +88,16 @@ _Avoid_: Download, cartella file
 
 ## Terminologia della lotta svizzera
 
-**Schwinghosen**:
-I robusti pantaloni di lino con rinforzi in cuoio indossati sopra gli abiti che forniscono le prese regolamentari durante il combattimento.
-_Avoid_: Pantaloncini, divisa
+**Pantaloni da lotta** *(in tedesco: Schwinghosen / Zwilchhosen)*:
+I pantaloni di tela robusta a trama diagonale (traliccio, *Zwilch*) con cintura in cuoio e risvolti arrotolati indossati sopra gli abiti, che forniscono le prese regolamentari durante il combattimento. Nei testi italiani correnti usare «pantaloni da lotta» (o «pantaloni di tela robusta»); i termini tedeschi restano nel Glossario e nei testi DE.
+_Avoid_: Pantaloncini, divisa, pantaloni di lino, Schwinghosen (nei testi italiani correnti)
 
 **Cerchio di segatura**:
 Il campo circolare (*Sägemehlring*) coperto di segatura di abete in cui si svolgono gli incontri di lotta svizzera.
 _Avoid_: Ring, tatami, arena
 
 **Rametto**:
-Il *Zweig* (rametto di quercia), distinzione assegnata ai migliori **Giovani lottatori** classificati in una festa.
+Lo *Zweig* (rametto di quercia), distinzione assegnata ai migliori **Giovani lottatori** classificati in una festa.
 _Avoid_: Medaglia, trofeo giovanile
 
 **Corona**:
@@ -107,3 +111,14 @@ _Avoid_: Premiazione, montepremi
 **Siegermuni**:
 Il toro tradizionalmente offerto come premio principale al vincitore delle grandi feste di lotta svizzera.
 _Avoid_: Premio in denaro, coppa
+
+## Riferimenti regolamentari ESV (Technisches Regulativ 2020)
+
+Per garantire coerenza tra testi IT e DE sul sito:
+
+- **Comandi di gara (Art. 6b, 7a, 8, 9b):** apertura `«Gut»`, interruzione `«Halt»` (mai `«Stop»`/`«Stopp»`), conclusione `«Gut»` (risultato) o `«Fertig»` (pareggio *Gestellter*); conteggio obbligatorio sul ponte libero `«21, 22, 23, gut»`.
+- **Giudici e commissioni (Art. 1):** 1 *Platzkampfrichter* (giudice di campo) + 2 *Tischkampfrichter* (giudici di tavolo) per cerchio; abbinamenti a cura dell'*Einteilungskampfgericht* (mai *Einteilungsgericht*).
+- **Durata e punteggi (Art. 3b, 10, 13):** incontri di almeno 5 minuti per gli attivi (4 per i giovani; 8–12 min per lo *Schlussgang*); note a quarti di punto (`10.00` per *Plattwurf* o tecnica in un solo movimento fluido senza spinta successiva; `0.25` per deduzione di nota).
+- **Colori dei pantaloni da lotta (Art. 5c):** nelle feste con corona e federali, chi viene prima in ordine alfabetico per cognome indossa i pantaloni chiari (naturali), l'avversario quelli marroni.
+- **Repertorio e record:** il manuale ufficiale ESV documenta **oltre 120 tecniche / über 120 Schwünge** (124 esecuzioni illustrate; evitare «48 prese/Schwünge»). I lottatori ad aver vinto tutte e tre le feste di carattere federale (ESAF, Unspunnen, Kilchberg) sono **due**: **Jörg Abderhalden** e **Christian Stucki**.
+- **Ortografia DE svizzera:** usare sempre `ss` al posto di `ß` e preferire *Schnuppertraining* per la prova gratuita.

@@ -4,8 +4,8 @@ import { schwingenMedia } from "../media";
 const { bridge, gripChange, sequences } = schwingenMedia.techniques;
 
 export const techniquesDe = {
-  intro: "Entscheidend sind Technik, Explosivität, Gleichgewicht, Taktik und Spielintelligenz. Das offizielle Repertoire umfasst 48 Schwünge; das ESV-Lehrbuch illustriert 124 Ausführungen.",
-  overviewHeading: "48 Schwünge, 124 illustrierte Ausführungen",
+  intro: "Entscheidend sind Technik, Explosivität, Gleichgewicht, Taktik und Spielintelligenz. Das offizielle ESV-Lehrbuch dokumentiert über 120 Schwünge und Varianten mit 124 illustrierten Ausführungen.",
+  overviewHeading: "Über 120 Schwünge, 124 illustrierte Ausführungen",
   overviewParagraphs: [
     "Die Bildreihen des Verbandslehrbuchs dokumentieren direkte Angriffe, Konter, Kombinationen und Varianten aus der Praxis im Sägemehlring.",
     "Ein Schwinger muss nicht alle beherrschen: Meist spezialisiert er sich auf vier bis fünf Hauptschwünge in mehreren Varianten. Sein Repertoire sollte Angriffe nach rechts, links, vorwärts und rückwärts erlauben, angepasst an Stellung und Bewegung des Gegners.",
@@ -216,7 +216,7 @@ export const techniquesDe = {
   gripChange: {
     title: "Der Griff darf wechseln",
     paragraphs: [
-      "Gestartet wird rechts am Gurt und links am Hosenstoss. Während des Gangs darf eine Hand gelöst und neu angesetzt werden, um Arm, Oberarm, Bein oder Knie zu kontrollieren. Für ein gültiges Resultat muss mindestens eine Hand an den Schwinghosen bleiben.",
+      "Gestartet wird rechts am Gurt und links am Gestöss. Während des Gangs darf eine Hand gelöst und neu angesetzt werden, um Arm, Oberarm, Bein oder Knie zu kontrollieren. Für ein gültiges Resultat muss mindestens eine Hand an den Schwinghosen bleiben.",
       "Die Abläufe zeigen, wie aus derselben Stellung ein Angriff, ein Konter oder eine Kombination entstehen kann.",
     ],
     image: gripChange,
@@ -225,7 +225,7 @@ export const techniquesDe = {
   bridge: {
     label: "Extreme Verteidigung",
     title: "Die freie Brücke",
-    body: "Kopf und Füsse stützen den Körper, um den gültigen Schulterblattkontakt zu verhindern. Aus Sicherheitsgründen kann der Kampfrichter die Position abbrechen und die Niederlage aussprechen.",
+    body: "Kopf und Füsse stützen den Körper, um den gültigen Schulterblattkontakt zu verhindern. Verharrt der Schwinger darin, muss ihn der Platzkampfrichter mit «21, 22, 23, gut» auszählen.",
     images: [
       {
         src: bridge[0],

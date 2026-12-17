@@ -5,7 +5,7 @@ import { schwingenMedia } from "../media";
 export const schwingenOverviewDe = {
   meta: {
     title: "Was ist Schwingen? Regeln, Griffe, Feste & Werte · TKSV",
-    description: "Ursprung, Regeln, 48 Schwünge, ESV/ISV-Verbandsstruktur, Schwingfeste und Werte: der vollständige illustrierte Leitfaden zum Schweizer Nationalsport.",
+    description: "Ursprung, Regeln, über 120 Schwünge, ESV/ISV-Verbandsstruktur, Schwingfeste und Werte: der vollständige illustrierte Leitfaden zum Schweizer Nationalsport.",
     ogImage: {
       url: schwingenMedia.overview.ogImage,
       alt: "Hände im Sägemehl vor einem Schwinggang",

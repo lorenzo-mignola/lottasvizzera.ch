@@ -12,7 +12,7 @@ export const privacyDe = {
     {
       heading: "Daten aus Formularen",
       paragraphs: [
-        "Der Tessiner Kantonal-Schwingerverband (TKSV) verwendet die über das Beitritts- und Anlassformular übermittelten Angaben ausschliesslich zur Beantwortung von Anfragen, zur Verwaltung von Mitgliedschaften und zur Organisation der angefragten Aktivitäten.",
+        "Der Tessiner Kantonal-Schwingerverband (TKSV) verwendet die über die Formulare für Schnuppertraining, Beitritt und Anlassanfragen übermittelten Angaben ausschliesslich zur Beantwortung von Anfragen, zur Verwaltung von Mitgliedschaften und zur Organisation der angefragten Aktivitäten.",
         `Die Angaben werden über den E-Mail-Dienst der Website an ${clubInfo.email} übermittelt und nicht an Dritte weitergegeben. Auf der Website werden keine Zahlungen abgewickelt. Für Auskünfte, Berichtigungen oder Löschungen schreibe an ${clubInfo.email}.`,
       ],
     },

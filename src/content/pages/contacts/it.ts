@@ -7,7 +7,7 @@ export const contactsIt = {
     description: "Scrivi all’ATLS o contatta direttamente i referenti per una prova gratuita a Sigirino, iscrizioni, eventi dimostrativi e partnership.",
     ogImage: {
       url: contactsMedia.handshake,
-      alt: "Stretta di mano fra due lottatori prima dell'incontro",
+      alt: "Stretta di mano fra due lottatori prima dell’incontro",
     },
   },
   label: "Contatti",

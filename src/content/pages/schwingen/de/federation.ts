@@ -71,4 +71,8 @@ export const federationDe = {
       value: stats.clubs,
     },
   ],
+  womenNote: {
+    title: "Frauenschwingen (EFSV)",
+    body: "Auf nationaler Ebene ist das Frauenschwingen eigenständig im Eidgenössischen Frauenschwingerverband (EFSV) organisiert, mit eigenen Festen, Kränzen und der jährlichen Schwingerkönigin. Beim TKSV sind Mädchen im Nachwuchstraining (8–15 Jahre) herzlich willkommen.",
+  },
 } satisfies FederationContent;

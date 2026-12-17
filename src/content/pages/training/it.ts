@@ -10,7 +10,7 @@ const technicalLeadPhone = technicalLead.phone ?? "";
 export const trainingIt = {
   meta: {
     title: "Allenamenti di lotta svizzera a Sigirino (Ticino) · ATLS",
-    description: `Prova gratis la lotta svizzera ogni giovedì (${training.time}) nella palestra ATLS alla ${training.venue.name} di Sigirino. Dagli 8 anni, Schwinghosen forniti.`,
+    description: `Prova gratis la lotta svizzera ogni giovedì (${training.time}) nella palestra ATLS alla ${training.venue.name} di Sigirino. Dagli 8 anni, pantaloni da lotta forniti.`,
     ogImage: {
       url: trainingMedia.featured,
       alt: "Allenamento di lotta svizzera nella palestra ATLS di Sigirino",
@@ -39,7 +39,7 @@ export const trainingIt = {
     },
     {
       label: "Materiale",
-      value: "Pantaloni per la lotta e attrezzatura forniti dall’ATLS",
+      value: "Pantaloni per la lotta svizzera (Zwilchhosen) e attrezzatura forniti dall’ATLS",
     },
     {
       label: "Cosa portare",
@@ -51,6 +51,26 @@ export const trainingIt = {
     },
   ],
   freeNote: "Per chi lotta la pratica è gratuita. Chiediamo, se possibile, che un familiare o un amico sostenga l’associazione diventando membro passivo.",
+  sessionHeading: "Com’è fatto un allenamento del giovedì",
+  sessionSteps: [
+    {
+      title: "Riscaldamento e coordinazione",
+      body: "Mobilità, giochi motori, equilibrio e preparazione fisica di base adatta a tutte le età.",
+    },
+    {
+      title: "Cadute sicure nella segatura",
+      body: "Si impara subito a cadere correttamente sulla segatura soffice, così da allenarsi in tranquillità.",
+    },
+    {
+      title: "Tecnica delle prese",
+      body: "I monitori mostrano passo dopo passo la presa iniziale, gli spostamenti e le tecniche principali.",
+    },
+    {
+      title: "Incontri di prova",
+      body: "Brevi confronti controllati con compagni di livello simile, sempre nel rispetto della stretta di mano.",
+    },
+  ],
+  sessionNote: "Partecipare alle feste e alle gare giovanili è del tutto facoltativo: si può anche frequentare la palestra solo per il piacere di allenarsi.",
   emailCta: "Prenota la prova gratuita",
   emailSubject: "Vorrei provare la lotta svizzera",
   technicalContactLink: "Contatta il responsabile tecnico",
@@ -62,7 +82,7 @@ export const trainingIt = {
     thumbnails: [
       {
         src: trainingMedia.trousersRack,
-        alt: "Pantaloni da lotta svizzera a disposizione in palestra",
+        alt: "Pantaloni da lotta a disposizione in palestra",
       },
       {
         src: trainingMedia.firstTrial,
@@ -93,7 +113,7 @@ export const trainingIt = {
   faqHeading: "Tutto quello che serve sapere prima della prima prova.",
   faqLead: "Le risposte pratiche più richieste da genitori, giovani e adulti curiosi di entrare nel cerchio di segatura.",
   trialFormHeading: "Annunciati per una prova gratuita.",
-  trialFormLead: "Compila pochi dati così possiamo accoglierti in palestra giovedì e preparare la misura giusta di Schwinghosen.",
+  trialFormLead: "Compila pochi dati così possiamo accoglierti in palestra giovedì e preparare la misura giusta dei pantaloni da lotta.",
   trialDirectHeading: "Preferisci scrivere o chiamare?",
   trialDirectBody: `Puoi anche contattare direttamente l’ATLS via email o sentire il responsabile tecnico ${technicalLead.name}.`,
   technicalLeadPhone,
@@ -104,7 +124,7 @@ export const trainingIt = {
     },
     {
       question: "Cosa bisogna portare al primo allenamento?",
-      answer: "Pantaloni lunghi sportivi, una maglietta robusta (o felpa leggera), scarpe da ginnastica pulite, una borraccia e il necessario per cambiarsi. Gli Schwinghosen (i pantaloni di lino da lotta) vengono forniti gratuitamente dall’ATLS.",
+      answer: "Pantaloni lunghi sportivi, una maglietta robusta (o felpa leggera), scarpe da ginnastica pulite, una borraccia e il necessario per cambiarsi. I pantaloni da lotta di tela robusta vengono forniti gratuitamente dall’ATLS.",
     },
     {
       question: "L’allenamento è davvero gratuito?",
@@ -112,11 +132,15 @@ export const trainingIt = {
     },
     {
       question: "Devo annunciarmi prima di venire a provare?",
-      answer: `Una breve email a ${clubInfo.email} o un messaggio al responsabile tecnico ${technicalLead.name} (${technicalLeadPhone}) ci aiuta ad accoglierti al meglio e preparare la misura giusta di Schwinghosen.`,
+      answer: `Una breve email a ${clubInfo.email} o un messaggio al responsabile tecnico ${technicalLead.name} (${technicalLeadPhone}) ci aiuta ad accoglierti al meglio e preparare la misura giusta dei pantaloni da lotta.`,
     },
     {
       question: "Chi può partecipare? È uno sport sicuro per i giovani?",
       answer: `Accogliamo giovani dagli 8 ai 15 anni e attivi dai 16 anni in su. Il campo di segatura da ${training.sawdustAreaShort} assorbe le cadute e gli allenamenti sono seguiti da monitori formati secondo gli standard Gioventù+Sport ed ESV.`,
+    },
+    {
+      question: "Possono partecipare anche le ragazze?",
+      answer: "Sì, nella fascia giovanile (8–15 anni) le ragazze sono benvenute agli allenamenti settimanali di Sigirino. A livello di gare e attività femminile adulta, la lotta svizzera femminile è organizzata in modo autonomo dall’Eidgenössischer Frauenschwingerverband (EFSV).",
     },
   ],
 } satisfies TrainingPageContent;

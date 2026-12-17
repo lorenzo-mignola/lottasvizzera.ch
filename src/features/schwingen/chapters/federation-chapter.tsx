@@ -55,6 +55,13 @@ export function FederationChapter({ locale }: { locale: Locale }) {
               ))}
             </dl>
           </div>
+
+          <div className="flex flex-col gap-2 border border-border bg-card p-6">
+            <h2 className="type-h3 text-foreground">{content.womenNote.title}</h2>
+            <p className="type-body max-w-[68ch] text-foreground/90">
+              {content.womenNote.body}
+            </p>
+          </div>
         </div>
       </SectionShell>
     </>

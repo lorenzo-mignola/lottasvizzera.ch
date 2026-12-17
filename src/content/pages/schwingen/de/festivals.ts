@@ -8,7 +8,7 @@ export const festivalsDe = {
   dayFlow: {
     label: "Ablauf eines Schwingfests",
     title: "Ein Schwingfest umfasst in der Regel sechs Gänge.",
-    intro: "Das Einteilungsgericht stellt die Paarungen im Verlauf des Tages zusammen und teilt Schwinger mit ähnlicher Punktzahl gegeneinander ein.",
+    intro: "Das Einteilungskampfgericht stellt die Paarungen im Verlauf des Tages zusammen und teilt Schwinger mit ähnlicher Punktzahl gegeneinander ein.",
     phases: [
       {
         title: "Anschwingen (1.-2. Gang)",
@@ -42,6 +42,25 @@ export const festivalsDe = {
         body: "Die Auszeichnung der Aktiven, vergeben an rund 15 bis 18 % der Teilnehmenden. Wer sie gewinnt, trägt den Titel Kranzschwinger.",
         image: awards.corona,
         imageAlt: "Schwingerkranz aus Eichenlaub",
+      },
+    ],
+    titlesHeading: "Titel rund um das Schwingfest",
+    titles: [
+      {
+        term: "Kranzschwinger",
+        description: "Schwinger mit mindestens einem Kranz an einem Kantonal-, Teilverbands-, Berg- oder Eidgenössischen Schwingfest.",
+      },
+      {
+        term: "Teilverbandskranzer · Bergkranzer",
+        description: "Kranzgewinner an einem der fünf Teilverbandsfeste beziehungsweise an einem der sechs Bergkranzfeste.",
+      },
+      {
+        term: "Eidgenosse",
+        description: "Träger eines Eidgenössischen Kranzes vom ESAF — die höchste Auszeichnung nach dem Königstitel.",
+      },
+      {
+        term: "«Die Bösen»",
+        description: "Volkstümlicher, anerkennender Ausdruck für die stärksten Spitzenschwinger der Schweiz.",
       },
     ],
   },
@@ -92,7 +111,7 @@ export const festivalsDe = {
         label: "Alle drei Jahre",
         title: "Eidgenössisches Schwing- und Älplerfest · ESAF",
         body: [
-          "Das bedeutendste Fest und das einzige mit acht Gängen. Nach dem siebten Gang treten die beiden Punktbesten im Schlussgang gegeneinander an: Der Sieger wird Schwingerkönig, ein Titel auf Lebenszeit.",
+          "Das bedeutendste Fest und das einzige mit acht Gängen. Nach dem siebten Gang treten die beiden Punktbesten im Schlussgang gegeneinander an: Der Festsieger wird zum Schwingerkönig gekrönt, ein Titel auf Lebenszeit.",
           "Die besten Klassierten erhalten den Eidgenössischen Kranz, die höchste Auszeichnung nach dem Königstitel. 2025 massen sich 274 selektionierte Schwinger aus den fünf Teilverbänden vor 56’500 Zuschauern in der Arena und rund 350’000 Besuchern an den drei Tagen.",
         ],
         image: federal.esaf,
@@ -117,11 +136,12 @@ export const festivalsDe = {
         imageAlt: "Kilchberger Schwinget",
       },
     ],
-    recordTitle: "Ein einzigartiger Meilenstein",
-    recordBody: "Christian Stucki ist der einzige Schwinger, der alle drei Feste mit eidgenössischem Charakter gewonnen hat: ESAF, Unspunnen und Kilchberg.",
+    recordTitle: "Ein seltener Meilenstein",
+    recordBody: "Nur zwei Schwinger in der Geschichte haben alle drei Feste mit eidgenössischem Charakter gewonnen (ESAF, Unspunnen und Kilchberg): Jörg Abderhalden und Christian Stucki.",
     liveSeason: {
-      label: "Die Saison live verfolgen",
-      body: "Offizielle Schwingfest-Kalender und Neuigkeiten zu den Wettkämpfen der Tessiner Schwinger.",
+      label: "Die Saison live im Tessin und in der Innerschweiz",
+      body: "Die Freiluftsaison dauert von April bis September (ergänzt durch Hallenschwingfeste im Winter). Die TKSV-Schwinger starten vor allem an den Festen des ISV in der Innerschweiz — gut erreichbar über den Gotthard — und alle drei Jahre findet im Kanton das Tessiner Kantonalschwingfest statt.",
+      rhythm: "Die offiziellen Kalender zeigen alle aktuellen Feste der Saison:",
       esvCalendarLabel: "ESV-Kalender",
       isvFestivalsLabel: "ISV-Feste",
     },

@@ -12,7 +12,7 @@ export const homeIt = {
   hero: {
     label: clubInfo.fullName.it,
     title: "La lotta svizzera, anche in Ticino.",
-    lead: "Lo sport nazionale svizzero si pratica nella segatura: prese sui pantaloni di lino, nessuna categoria di peso e rispetto dopo ogni incontro. Scopri le regole o vieni a provarlo dal vivo.",
+    lead: "Lo sport nazionale svizzero vive anche a sud delle Alpi. Nel cerchio di segatura contano tecnica, equilibrio e rispetto: senza categorie di peso, l’abilità supera la forza e la stretta di mano chiude ogni incontro.",
     fact: `Allenamenti gratuiti ogni giovedì, ${training.time} alla ${training.venue.name} di Sigirino.`,
     primaryCta: "Scopri la lotta svizzera",
     secondaryCta: "Vieni a provare",
@@ -24,7 +24,7 @@ export const homeIt = {
   sport: {
     label: "Cos’è la lotta svizzera",
     title: "Uno sport di tecnica nel cerchio di segatura.",
-    lead: "Diffusa in tutta la Svizzera tedesca, la lotta svizzera unisce storia secolare e atletica moderna: si afferrano i pantaloni di lino (Schwinghosen) e si apre ogni incontro con una stretta di mano.",
+    lead: "Diffusa in tutta la Svizzera tedesca, la lotta svizzera unisce storia secolare e atletica moderna: si afferrano i pantaloni da lotta di tela robusta e si apre ogni incontro con una stretta di mano.",
     cta: "Scopri regole, prese e feste",
     images: [
       {
@@ -39,10 +39,10 @@ export const homeIt = {
     highlights: [
       {
         title: "Nel cerchio di segatura",
-        body: "Si vince portando le spalle dell’avversario a contatto con la segatura dentro il cerchio, mantenendo almeno una presa sugli Schwinghosen.",
+        body: "Si vince portando entrambe le scapole dell’avversario a contatto con la segatura dentro il cerchio, mantenendo almeno una presa sui pantaloni da lotta.",
       },
       {
-        title: "48 prese, zero categorie di peso",
+        title: "Oltre 120 tecniche, zero categorie di peso",
         body: "Non decide la stazza: tempismo ed equilibrio permettono di sbilanciare avversari più alti e pesanti.",
       },
       {

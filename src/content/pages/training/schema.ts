@@ -25,6 +25,12 @@ export interface TrainingPageContent {
     value: string;
   }>;
   freeNote: string;
+  sessionHeading: string;
+  sessionSteps: Array<{
+    title: string;
+    body: string;
+  }>;
+  sessionNote: string;
   emailCta: string;
   emailSubject: string;
   technicalContactLink: string;

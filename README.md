@@ -1,34 +1,38 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# lottasvizzera.ch — ATLS / TKSV
 
-## Getting Started
+Sito web ufficiale dell’**Associazione Ticinese di Lotta Svizzera (ATLS · Tessiner Kantonal-Schwingerverband, TKSV)**, bilingue italiano e tedesco (`it-CH` / `de-CH`).
 
-First, run the development server:
+## Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **UI & Stile:** Tailwind CSS v4 + shadcn/ui (Base UI), font self-hosted via `next/font/google` (`Newsreader` 400 + `Schibsted Grotesk` 400/500)
+- **Formulari & Email:** TanStack Form + Zod (`/api/forms`) + Nodemailer SMTP con fallback client-side (`FormFallbackAlert`)
+- **Test & Qualità:** Vitest, ESLint (`@antfu/eslint-config`), `tsc --noEmit`
+
+## Comandi principali
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+npm run dev        # Avvia il server di sviluppo (http://localhost:3000)
+npm run build      # Build di produzione e generazione pagine statiche
+npm run start      # Avvia il server di produzione
+npm run lint       # ESLint con autofix
+npm run typecheck  # Controllo tipi TypeScript
+npm run test       # Suite Vitest (routes, seo, forms-schema, content-integrity)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Struttura del progetto
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/[lang]/` — Pagine bilingui con slug localizzati (`src/lib/routes/definitions.ts`): Home, Guida alla lotta svizzera (6 capitoli + `#glossario`), Allenamenti (`#prova`), Eventi, Associazione, Storia, Partner, Documenti (per anno + Documenti vari), Iscrizione, Contatti, Privacy.
+- `src/app/api/forms/route.ts` — Endpoint server unico per i tre formulari:
+  - `trial` — prenotazione prima prova gratuita (`/training#prova`)
+  - `membership` — adesione membro passivo / sostenitore (`/membership`)
+  - `event` — richiesta evento dimostrativo con tappetone (`/events`)
+- `src/content/` — Contenuti tipizzati IT/DE (`pages/`, `shared/`, `data/`), allineati al **Regolamento Tecnico ufficiale ESV 2020** (`esv.ch`).
+- `src/features/` — Moduli UI per dominio (`home`, `schwingen`, `training`, `events`, `association`, `partners`, `documents`, `contacts`, `forms`).
+- `src/components/` — Layout (`SiteHeader`, `SiteFooter`, `SectionShell`), componenti condivisi (`InnerHero`, `PageBreadcrumb`, `PhotoFrame`, `LightboxImage`) e primitive shadcn/ui (`ui/`).
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Documentazione di riferimento
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- [DESIGN.md](./DESIGN.md) — Sistema visivo canonico ATLS (palette, tipografia, griglia, motion, direzione fotografica e guida stampa/volantini).
+- [GLOSSARY.md](./GLOSSARY.md) — Terminologia ufficiale ATLS/TKSV/ESV/EFSV e convenzioni linguistiche IT ↔ DE.
+- `docs/adr/` — Architecture Decision Records (runtime Next.js, routing localizzato, tema editoriale, nLPD svizzera).

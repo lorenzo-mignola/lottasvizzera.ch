@@ -12,7 +12,7 @@ export const membershipIt = {
     description: `Sostieni la lotta svizzera e gli allenamenti gratuiti in Ticino come membro passivo da ${passiveMinChf} CHF o sostenitore da ${supporterMinChf} CHF all’anno.`,
     ogImage: {
       url: membershipMedia.friendship,
-      alt: "Comunità e amicizia nell'Associazione Ticinese di Lotta Svizzera",
+      alt: "Comunità e amicizia nell’Associazione Ticinese di Lotta Svizzera",
     },
   },
   label: "Diventa membro",

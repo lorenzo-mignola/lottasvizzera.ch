@@ -73,7 +73,7 @@ Due sole famiglie variable font open-source (**SIL OFL 1.1**), self-hosted via `
 - **Sempre in `rem`:** tutte le utility tipografiche rispettano le preferenze di dimensione del browser.
 - **Mai testo sotto i `14px`** (neanche note legali, badge o footer) e **mai testo di lettura (paragrafi, liste, descrizioni card, lead) sotto i `16px`** o in grigio chiaro (`--muted-foreground` solo per `type-label`, date e metadati; tutto il testo di lettura in `--foreground` a contrasto `≥ 10:1`).
 - **Sentence case ovunque:** niente etichette `UPPERCASE` con `letter-spacing` largo (es. `La lotta svizzera`, non `LA LOTTA SVIZZERA`).
-- **Niente parole rosse o corsive ripetute in ogni titolo:** il corsivo si usa solo per citazioni, termini tecnici stranieri (*Schwinghosen*, *Kranz*, *Zweig*) e attribuzioni; il colore dentro un titolo al massimo una volta per pagina, o preferibilmente mai.
+- **Niente parole rosse o corsive ripetute in ogni titolo:** il corsivo si usa solo per citazioni, termini tecnici stranieri (*Zwilchhosen*, *Kranz*, *Zweig*) e attribuzioni; il colore dentro un titolo al massimo una volta per pagina, o preferibilmente mai. Nei testi italiani correnti usare «pantaloni da lotta» invece di *Schwinghosen*.
 
 ---
 
@@ -85,15 +85,15 @@ Due sole famiglie variable font open-source (**SIL OFL 1.1**), self-hosted via `
 - **Radius (scala unica):**
   - **`0px`** per fotografie, card, pannelli e dialog (`rounded-none`).
   - **`2px`** per bottoni, input, select, checkbox e controlli (`rounded-[2px]`).
-- **Elevazione:** zero ombre a riposo (`--shadow-xs: 0 0 #0000`). Separazione tramite cambio di superficie (`paper` ↔ `sand` ↔ `brand`), spazio bianco generoso e filetti singoli `1px` `--border` (mai doppi bordi né cornici bianche finte sulle foto). Massimo 2 livelli di contenitori annidati.
-- **Bottoni (una sola coppia, altezza `48px`, `16px/500`, `px-6`):**
-  - **Primario (`variant="default"`):** `bg-primary text-primary-foreground` (`#92382f` / `#ffffff`). Una sola CTA piena per schermata.
+- **Elevazione e superfici di sistema:** zero ombre a riposo (`--shadow-xs: 0 0 #0000`) e zero `backdrop-blur` (anche su overlay modal/sheet: usare `bg-foreground/20`, mai `bg-black`). Separazione tramite cambio di superficie (`paper` ↔ `sand` ↔ `brand`), spazio bianco generoso e filetti singoli `1px` `--border` (mai doppi bordi, barre laterali `border-l-4` su card o cornici bianche finte sulle foto). Massimo 2 livelli di contenitori annidati. Superfici browser tematizzate in `globals.css` (`::selection` rosso ATLS 18%, `caret-color: var(--primary)`, `text-underline-offset: 4px`, `data-scroll-behavior="smooth"` su `<html>`).
+- **Bottoni e target touch (una sola coppia, altezza `48px`, `16px/500`, `px-6`; link standalone `≥ 44px`):**
+  - **Primario (`variant="default"`):** `bg-primary text-primary-foreground` (`#92382f` / `#ffffff`). Una sola CTA piena per schermata (il bottone in header usa `variant="outline"` per non competere con l'Hero).
   - **Secondario (`variant="outline"`):** `border border-foreground/30 bg-transparent text-foreground`.
   - **Link testuale (`variant="link"`):** underline `1px` con animazione sinistra→destra.
   - Nessun bottone ghost decorativo, pill arrotondato o ombreggiato.
 - **Header & Footer:**
-  - Header fisso opaco `80px` (desktop) / `64px` (mobile) su `--background` con filetto `1px` inferiore. Nessun blur, trasparenza o cambio altezza allo scroll; nessun secondo elemento `sticky` sulla pagina.
-  - Footer unificato (`footer.closing`) fonde la chiusura/CTA finale sopra le colonne di navigazione e la riga legale (con `<details>` per i crediti fotografici).
+  - Header fisso opaco `80px` (desktop `lg:`) / `64px` (mobile) su `--background` con filetto `1px` inferiore: 5 voci principali (`La lotta svizzera`, `Allenamenti`, `Associazione ▾` che include `Documenti`, `Eventi`, `Contatti`), selettore lingua `IT/DE` sempre visibile da mobile a desktop e CTA `outline` verso `/training#prova`. Nessun blur, trasparenza o cambio altezza allo scroll; nessun secondo elemento `sticky` sulla pagina.
+  - Footer unificato (`SiteFooter` + `FooterClosingBand`) con chiusura/CTA nascosta automaticamente sulle pagine `/membership` e `/contacts`, colonne di navigazione con target `≥ 44px` e riga legale con `<details>` per i crediti fotografici.
 - **Preset shadcn/ui:** inizializzato con `npx shadcn@latest init --base base --preset sera --no-monorepo`, poi vincolato ai token CSS di questa specifica (`@theme inline` + `@utility type-*`, mai `--text-*` per evitare collisioni con `tailwind-merge`/`cn()`).
 
 ### Strato di Motion (solo 3 luoghi consentiti)

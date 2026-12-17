@@ -6,7 +6,7 @@ import { Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -27,30 +27,48 @@ interface MobileNavSheetProps {
 
 export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
   const [open, setOpen] = useState(false);
+  const navigatingRef = useRef(false);
   const pathname = usePathname() || `/${locale}`;
   const homeHref = routePath(locale, "home");
-  const close = () => setOpen(false);
+
+  function handleNavigate() {
+    navigatingRef.current = true;
+    setOpen(false);
+  }
+
+  function handleOpenChange(nextOpen: boolean) {
+    if (nextOpen) {
+      navigatingRef.current = false;
+    }
+    setOpen(nextOpen);
+  }
+
+  function handleOpenChangeComplete(isOpen: boolean) {
+    if (isOpen || !navigatingRef.current) {
+      return;
+    }
+    navigatingRef.current = false;
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      document.getElementById(hash)?.scrollIntoView({ behavior: "instant" });
+      return;
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={open} onOpenChange={handleOpenChange} onOpenChangeComplete={handleOpenChangeComplete}>
       <SheetTrigger
-        render={(
-          <Button
-            variant="outline"
-            size="icon"
-            aria-label={nav.menuButton}
-            className="lg:hidden"
-          />
-        )}
+        render={<Button variant="outline" size="icon" aria-label={nav.menuButton} className="lg:hidden" />}
       >
         <Menu />
       </SheetTrigger>
-      <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
+      <SheetContent side="right" finalFocus={() => !navigatingRef.current} className="w-full overflow-y-auto sm:max-w-md">
         <SheetHeader className="p-6 pb-4">
           <SheetTitle className="sr-only">{nav.menuTitle}</SheetTitle>
           <Link
             href={homeHref}
-            onClick={close}
+            onClick={handleNavigate}
             aria-label={nav.homeAriaLabel}
             className="inline-flex w-fit items-center focus-visible:outline-2 focus-visible:outline-primary"
           >
@@ -66,9 +84,9 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
         </SheetHeader>
 
         <nav aria-label={nav.mainNavLabel} className="flex flex-1 flex-col px-6 pb-8">
-          <MobileNavLinks locale={locale} nav={nav} pathname={pathname} onNavigate={close} />
+          <MobileNavLinks locale={locale} nav={nav} pathname={pathname} onNavigate={handleNavigate} />
           <Separator className="my-5" />
-          <MobileNavFooter locale={locale} nav={nav} pathname={pathname} onNavigate={close} />
+          <MobileNavFooter locale={locale} nav={nav} pathname={pathname} onNavigate={handleNavigate} />
         </nav>
       </SheetContent>
     </Sheet>

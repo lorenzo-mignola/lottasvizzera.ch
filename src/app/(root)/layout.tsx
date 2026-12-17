@@ -11,7 +11,7 @@ export default function RootGroupLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="it-CH" className={rootFontVariables}>
+    <html lang="it-CH" data-scroll-behavior="smooth" className={rootFontVariables}>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         {children}
       </body>

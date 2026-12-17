@@ -105,7 +105,7 @@ export default function DesignSystemPage() {
             </div>
             <div>
               <p className="type-label text-muted-foreground">type-h3 · Newsreader 400</p>
-              <p className="type-h3">Il cerchio di segatura e gli Schwinghosen</p>
+              <p className="type-h3">Il cerchio di segatura e i pantaloni da lotta</p>
             </div>
             <div>
               <p className="type-label text-muted-foreground">type-stat · Newsreader 400 · tabular-nums (28–38px)</p>
@@ -173,7 +173,7 @@ export default function DesignSystemPage() {
               <p className="type-label text-primary">Guida alla lotta svizzera</p>
               <CardTitle>Le regole e i punteggi</CardTitle>
               <CardDescription>
-                Due lottatori, robusti pantaloni di lino e un cerchio di segatura: ogni dettaglio rende il confronto tecnico e sicuro.
+                Due lottatori, pantaloni di tela robusta (Zwilchhosen) e un cerchio di segatura: ogni dettaglio rende il confronto tecnico e sicuro.
               </CardDescription>
             </CardHeader>
             <CardContent>

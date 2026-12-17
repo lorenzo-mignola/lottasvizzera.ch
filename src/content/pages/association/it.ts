@@ -10,12 +10,12 @@ export const associationIt = {
     description: `Chi siamo, squadra, Comitato, Membri d’onore e affiliazione ISV ed ESV dell’Associazione Ticinese di Lotta Svizzera fondata nel ${foundedYear}.`,
     ogImage: {
       url: associationMedia.team,
-      alt: "Squadra e monitori dell'Associazione Ticinese di Lotta Svizzera",
+      alt: "Squadra e monitori dell’Associazione Ticinese di Lotta Svizzera",
     },
   },
   label: "Chi siamo",
   title: `Dal ${foundedYear}, la casa della lotta svizzera in Ticino.`,
-  lead: "L’ATLS promuove la lotta svizzera nel cantone e accompagna giovani e attivi dagli allenamenti settimanali fino alle feste federali.",
+  lead: "L’ATLS promuove la lotta svizzera nel cantone e accompagna giovani e attivi dagli allenamenti settimanali fino alle feste regionali e federali.",
   bodyParagraphs: [
     `Fondata il 13 agosto ${foundedYear}, l’Associazione Ticinese di Lotta Svizzera cura la pratica sportiva e mantiene vivo il legame con il territorio. Siamo affiliati all’associazione regionale della Svizzera centrale (ISV) e alla federazione nazionale (ESV).`,
     `Oggi contiamo ${stats.activeWrestlers} lottatori attivi, ${stats.youthWrestlers} giovani lottatori, ${stats.committeeMembers} membri di Comitato, ${stats.honourMembers} membri d’onore e ${stats.passiveMembers} membri passivi che sostengono la nostra attività tutto l’anno.`,

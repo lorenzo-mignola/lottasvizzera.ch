@@ -44,6 +44,25 @@ export const festivalsIt = {
         imageAlt: "Corona di foglie di quercia (Kranz) della lotta svizzera",
       },
     ],
+    titlesHeading: "I titoli che si sentono alle feste",
+    titles: [
+      {
+        term: "Kranzschwinger",
+        description: "Chi ha conquistato almeno una corona in una festa cantonale, regionale, di montagna o federale.",
+      },
+      {
+        term: "Teilverbandskranzer · Bergkranzer",
+        description: "Coronato a una festa regionale (Teilverbandsfest) oppure a una delle sei classiche feste di montagna.",
+      },
+      {
+        term: "Eidgenosse",
+        description: "Chi ha vinto almeno una corona federale all’ESAF: il riconoscimento sportivo più ambito dopo il titolo di re.",
+      },
+      {
+        term: "«Die Bösen»",
+        description: "Espressione affettuosa e sportiva con cui si indica l’élite dei migliori lottatori della Svizzera.",
+      },
+    ],
   },
   levelsHeading: "Le feste, dal club alla montagna",
   levels: [
@@ -92,7 +111,7 @@ export const festivalsIt = {
         label: "Ogni tre anni",
         title: "Festa federale di lotta svizzera e dei giochi alpestri · ESAF",
         body: [
-          "È l’appuntamento più prestigioso e l’unico con otto incontri. Dopo il settimo, i due migliori si affrontano nella finalissima: il vincitore diventa re della lotta svizzera, un titolo che conserva per tutta la vita.",
+          "È l’appuntamento più prestigioso e l’unico con otto incontri. Dopo il settimo, i due migliori si affrontano nello Schlussgang: il vincitore della festa viene incoronato re della lotta svizzera (Schwingerkönig), un titolo che conserva per tutta la vita.",
           "I migliori classificati ricevono la corona federale, il riconoscimento più alto dopo il titolo di re. Nel 2025 si sono sfidati 274 lottatori selezionati dalle cinque associazioni regionali, davanti a 56’500 spettatori nell’arena e a circa 350’000 visitatori durante i tre giorni.",
         ],
         image: federal.esaf,
@@ -117,11 +136,12 @@ export const festivalsIt = {
         imageAlt: "Kilchberger Schwinget",
       },
     ],
-    recordTitle: "Un traguardo unico",
-    recordBody: "Christian Stucki è l’unico lottatore ad avere vinto tutte e tre le feste di carattere federale: ESAF, Unspunnen e Kilchberg.",
+    recordTitle: "Un traguardo rarissimo",
+    recordBody: "Solo due lottatori nella storia hanno vinto tutte e tre le feste di carattere federale (ESAF, Unspunnen e Kilchberg): Jörg Abderhalden e Christian Stucki.",
     liveSeason: {
-      label: "Segui la stagione dal vivo",
-      body: "Calendari ufficiali delle feste svizzere e aggiornamenti sulle gare dei lottatori ticinesi.",
+      label: "La stagione dal vivo, in Ticino e oltre il Gottardo",
+      body: "La stagione all’aperto va da aprile a settembre (con feste indoor in inverno). I lottatori dell’ATLS partecipano soprattutto alle feste dell’ISV nella Svizzera centrale — facilmente raggiungibili dal Ticino — e ogni tre anni il cantone ospita la Festa Cantonale Ticinese.",
+      rhythm: "Consulta i calendari ufficiali per trovare la prossima festa in programma:",
       esvCalendarLabel: "Calendario ESV",
       isvFestivalsLabel: "Feste ISV",
     },

@@ -56,6 +56,7 @@ export function FestivalsFederalSection({
             <div className="flex flex-col gap-2">
               <p className="type-label text-primary">{liveSeason.label}</p>
               <p className="type-body text-foreground/90">{liveSeason.body}</p>
+              <p className="type-body text-foreground">{liveSeason.rhythm}</p>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-base font-medium">
               <ExternalLink

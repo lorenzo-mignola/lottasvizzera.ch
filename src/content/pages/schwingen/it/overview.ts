@@ -5,7 +5,7 @@ import { schwingenMedia } from "../media";
 export const schwingenOverviewIt = {
   meta: {
     title: "Cos’è la lotta svizzera (Schwingen): regole e prese · ATLS",
-    description: "Origini, regole, 48 prese, federazione ESV/ISV, feste e valori: la guida completa e illustrata alla lotta svizzera (Schwingen) in italiano.",
+    description: "Origini, regole, oltre 120 tecniche, federazione ESV/ISV, feste e valori: la guida completa e illustrata alla lotta svizzera (Schwingen) in italiano.",
     ogImage: {
       url: schwingenMedia.overview.ogImage,
       alt: "Mani nella segatura prima di un incontro di lotta svizzera",

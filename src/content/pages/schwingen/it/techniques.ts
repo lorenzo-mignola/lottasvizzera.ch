@@ -4,8 +4,8 @@ import { schwingenMedia } from "../media";
 const { bridge, gripChange, sequences } = schwingenMedia.techniques;
 
 export const techniquesIt = {
-  intro: "Servono tecnica, esplosività, equilibrio, tattica e astuzia. Il repertorio ufficiale comprende 48 mosse; il manuale ESV illustra 124 esecuzioni.",
-  overviewHeading: "48 mosse, 124 esecuzioni illustrate",
+  intro: "Servono tecnica, esplosività, equilibrio, tattica e astuzia. Il manuale ufficiale ESV documenta oltre 120 tecniche e varianti con 124 esecuzioni illustrate.",
+  overviewHeading: "Oltre 120 tecniche, 124 esecuzioni illustrate",
   overviewParagraphs: [
     "Le sequenze del manuale federale raccolgono attacchi diretti, contromosse, combinazioni e varianti nate dalla pratica nel cerchio di segatura.",
     "Un lottatore non deve padroneggiarle tutte: solitamente si specializza in quattro o cinque tecniche principali, che perfeziona in diverse varianti. Il suo repertorio deve permettergli di attaccare a destra, a sinistra, in avanti e all’indietro, adattandosi alla posizione e ai movimenti dell’avversario.",
@@ -22,7 +22,7 @@ export const techniquesIt = {
     },
     {
       label: "Regola chiave",
-      value: "Almeno una presa ai pantaloni deve rimanere fino al risultato.",
+      value: "Almeno una presa sui pantaloni da lotta deve rimanere fino al risultato.",
     },
   ],
   sequences: [
@@ -33,7 +33,7 @@ export const techniquesIt = {
       steps: [
         {
           step: 1,
-          text: "Presa iniziale; la sinistra afferra molto indietro sul fondo dei pantaloni. Una finta a sinistra fa rialzare l’avversario.",
+          text: "Presa iniziale; la sinistra afferra molto indietro sul risvolto posteriore dei pantaloni da lotta. Una finta a sinistra fa rialzare l’avversario.",
           image: sequences.kurz.images[0],
           imageAlt: "Kurz, fase 1: finta a sinistra",
         },
@@ -194,7 +194,7 @@ export const techniquesIt = {
         },
         {
           step: 3,
-          text: "Posare dinamicamente l’avversario, ritirare la sinistra, ruotare il busto e portare il piede destro dietro il suo.",
+          text: "Riappoggiare dinamicamente l’avversario, ritirare la sinistra, ruotare il busto e portare il piede destro dietro il suo.",
           image: sequences.combinazione.images[2],
           imageAlt: "Combinazione Kurz-Übersprung, fase 3",
         },
@@ -216,7 +216,7 @@ export const techniquesIt = {
   gripChange: {
     title: "La presa può cambiare",
     paragraphs: [
-      "Si parte con la destra dietro la cintura e la sinistra al risvolto. Durante l’azione si può lasciare e riprendere una mano per controllare il braccio, la parte superiore del braccio, la gamba o il ginocchio. Per una conclusione valida deve restare almeno una presa ai pantaloni.",
+      "Si parte con la destra dietro la cintura e la sinistra al risvolto. Durante l’azione si può lasciare e riprendere una mano per controllare il braccio, la parte superiore del braccio, la gamba o il ginocchio. Per una conclusione valida deve restare almeno una presa sui pantaloni da lotta.",
       "Le sequenze mostrano come una stessa posizione può trasformarsi in un attacco, una difesa o una combinazione.",
     ],
     image: gripChange,
@@ -225,7 +225,7 @@ export const techniquesIt = {
   bridge: {
     label: "Difesa estrema",
     title: "Il ponte libero",
-    body: "Testa e piedi sostengono il corpo per evitare il contatto valido delle scapole. Per sicurezza l’arbitro può interrompere la posizione e assegnare la sconfitta.",
+    body: "Testa e piedi sostengono il corpo per evitare il contatto valido delle scapole. Se il lottatore vi permane, il giudice di campo deve contarne la sconfitta dicendo «21, 22, 23, gut».",
     images: [
       {
         src: bridge[0],

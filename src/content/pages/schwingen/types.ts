@@ -128,6 +128,8 @@ export interface RulesContent {
     rows: ScoreRow[];
     penaltyTitle: string;
     penaltyBody: string;
+    notenblattTitle: string;
+    notenblattBody: string;
   };
   backContact: {
     label: string;
@@ -213,6 +215,10 @@ export interface FederationContent {
   structureCards: StructureCard[];
   statsHeading: string;
   stats: FederationStat[];
+  womenNote: {
+    title: string;
+    body: string;
+  };
 }
 
 export interface FestivalItem {
@@ -250,6 +256,11 @@ export interface FestivalsContent {
     label: string;
     title: string;
     items: FestivalAwardItem[];
+    titlesHeading: string;
+    titles: Array<{
+      term: string;
+      description: string;
+    }>;
   };
   levelsHeading: string;
   levels: FestivalItem[];
@@ -262,6 +273,7 @@ export interface FestivalsContent {
     liveSeason: {
       label: string;
       body: string;
+      rhythm: string;
       esvCalendarLabel: string;
       isvFestivalsLabel: string;
     };
@@ -307,4 +319,21 @@ export interface ValuesContent {
     image: string;
     imageAlt: string;
   };
+}
+
+export interface GlossaryTerm {
+  term: string;
+  translation?: string;
+  definition: string;
+}
+
+export interface GlossaryGroup {
+  heading: string;
+  items: GlossaryTerm[];
+}
+
+export interface GlossaryContent {
+  title: string;
+  intro: string;
+  groups: GlossaryGroup[];
 }

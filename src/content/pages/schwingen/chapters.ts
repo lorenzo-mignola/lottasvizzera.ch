@@ -51,7 +51,7 @@ export const schwingenChapters: ChapterMeta[] = [
       de: "Schwingen Regeln, Noten und Bekleidung · TKSV",
     },
     seoDescription: {
-      it: "Come si vince nella lotta svizzera: Schwinghosen, cerchio di segatura da 12 m, presa iniziale, punteggi da 8.50 a 10.00 e contatto valido delle scapole.",
+      it: "Come si vince nella lotta svizzera: pantaloni da lotta, cerchio di segatura da 12 m, presa iniziale, punteggi da 8.50 a 10.00 e contatto valido delle scapole.",
       de: "Wie man im Schwingen gewinnt: Schwinghosen, 12-Meter-Sägemehlring, Anfangsgriff, Notentabelle von 8.50 bis 10.00 und gültiger Rückenkontakt.",
     },
     subtitle: {
@@ -59,7 +59,7 @@ export const schwingenChapters: ChapterMeta[] = [
       de: "Regeln, Noten und Bekleidung.",
     },
     summary: {
-      it: "Schwinghosen, cerchio di segatura, presa iniziale, note da 8.50 a 10.00 e contatto valido delle scapole.",
+      it: "Pantaloni da lotta, cerchio di segatura, presa iniziale, note da 8.50 a 10.00 e contatto valido delle scapole.",
       de: "Schwinghosen, Sägemehlring, Anfangsgriff, Noten von 8.50 bis 10.00 und gültiger Rückenkontakt.",
     },
     coverImage: "/images/schwingen/p02-cerchio-segatura.webp",
@@ -80,8 +80,8 @@ export const schwingenChapters: ChapterMeta[] = [
       de: "Griffe",
     },
     seoTitle: {
-      it: "Le 48 prese della lotta svizzera: tecniche illustrate · ATLS",
-      de: "Die 48 Schwünge im Schwingen: Technik & Griffe · TKSV",
+      it: "Le tecniche della lotta svizzera: prese illustrate · ATLS",
+      de: "Die Schwünge im Schwingen: Technik & Griffe · TKSV",
     },
     seoDescription: {
       it: "Scopri le principali prese della lotta svizzera passo dopo passo: Kurz, Übersprung, Hüfter, Brienzer, Bur, combinazioni e cambio presa.",
@@ -92,8 +92,8 @@ export const schwingenChapters: ChapterMeta[] = [
       de: "Mit Kraft allein gewinnt man nicht.",
     },
     summary: {
-      it: "48 mosse ufficiali e 124 esecuzioni illustrate: Kurz, Übersprung, Hüfter, Brienzer, Bur e combinazioni.",
-      de: "48 offizielle Schwünge und 124 illustrierte Ausführungen: Kurz, Übersprung, Hüfter, Brienzer, Bur und Kombinationen.",
+      it: "Oltre 120 tecniche e 124 esecuzioni illustrate: Kurz, Übersprung, Hüfter, Brienzer, Bur e combinazioni.",
+      de: "Über 120 Schwünge und 124 illustrierte Ausführungen: Kurz, Übersprung, Hüfter, Brienzer, Bur und Kombinationen.",
     },
     coverImage: "/images/schwingen/p03-kurz-3.webp",
     coverAlt: {

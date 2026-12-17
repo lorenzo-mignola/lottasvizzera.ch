@@ -24,17 +24,17 @@ export const federationIt = {
     },
     {
       ...regions.nosv,
-      name: "Nord-orientale",
+      name: "Svizzera nord-orientale",
       cantons: "Appenzello · Glarona · Grigioni · Sciaffusa · San Gallo · Turgovia · Zurigo",
     },
     {
       ...regions.nwsv,
-      name: "Nord-occidentale",
+      name: "Svizzera nord-occidentale",
       cantons: "Argovia · Basilea Campagna · Basilea Città · Soletta",
     },
     {
       ...regions.swsv,
-      name: "Sud-occidentale",
+      name: "Svizzera sud-occidentale",
       cantons: "Neuchâtel · Ginevra · Vallese · Vaud · Friburgo · Giura",
     },
   ],
@@ -49,7 +49,7 @@ export const federationIt = {
     },
     {
       title: "Territorio e inviti",
-      body: "Di norma si gareggia nel territorio della propria associazione regionale. Gli ospiti di altre regioni partecipano attraverso contingenti e inviti autorizzati. Il BKSV è suddiviso in Gau, sottoregioni sullo stesso piano associativo delle associazioni cantonali delle altre quattro regioni.",
+      body: "Di norma si gareggia nel territorio della propria associazione regionale. Gli ospiti di altre regioni partecipano attraverso contingenti e inviti autorizzati. Il BKSV è suddiviso in sei Gau (Gauverbände), sottoregioni sullo stesso piano associativo delle associazioni cantonali delle altre quattro regioni.",
     },
     {
       title: "Una rappresentanza comune",
@@ -71,4 +71,8 @@ export const federationIt = {
       value: stats.clubs,
     },
   ],
+  womenNote: {
+    title: "La lotta svizzera femminile (EFSV)",
+    body: "A livello nazionale la lotta svizzera femminile è organizzata in modo autonomo dall’Eidgenössischer Frauenschwingerverband (EFSV), che gestisce le proprie feste, le corone e incorona ogni anno la Schwingerkönigin. In ATLS le ragazze sono benvenute agli allenamenti giovanili (8–15 anni).",
+  },
 } satisfies FederationContent;

@@ -33,7 +33,7 @@ export default async function LocaleLayout({
     : "it-CH";
 
   return (
-    <html lang={htmlLang} className={rootFontVariables}>
+    <html lang={htmlLang} data-scroll-behavior="smooth" className={rootFontVariables}>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <JsonLd data={buildOrganizationJsonLd(lang)} />
         <SiteHeader locale={lang} nav={nav} />

@@ -8,6 +8,7 @@ import { getSchwingenPageContent } from "@/content/pages/schwingen/get";
 import { getNavigationContent } from "@/content/shared/navigation/get";
 import { ChapterCardGrid } from "@/features/schwingen/chapter-card-grid";
 import { ChapterNav } from "@/features/schwingen/chapter-nav";
+import { SchwingenGlossarySection } from "@/features/schwingen/schwingen-glossary-section";
 import { buildSchwingenCollectionJsonLd } from "@/features/schwingen/seo";
 import {
   buildHomeBreadcrumbs,
@@ -80,6 +81,8 @@ export default async function SchwingenOverviewPage({
       />
 
       <ChapterCardGrid locale={lang} openChapterLabel={content.openChapter} />
+
+      <SchwingenGlossarySection locale={lang} />
     </>
   );
 }

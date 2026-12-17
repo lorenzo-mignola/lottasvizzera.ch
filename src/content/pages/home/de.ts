@@ -12,10 +12,10 @@ export const homeDe = {
   hero: {
     label: clubInfo.fullName.de,
     title: "Schwingen – auch im Tessin.",
-    lead: "Der Schweizer Nationalsport wird im Sägemehl ausgetragen: Griffe an den Zwilchhosen, keine Gewichtsklassen und Respekt nach jedem Gang. Entdecke die Regeln oder probiere es selbst aus.",
+    lead: "Der Schweizer Nationalsport lebt auch südlich der Alpen. Im Sägemehlring zählen Technik, Gleichgewicht und Respekt: ohne Gewichtsklassen schlägt Geschick die Kraft, und ein Handschlag beschliesst jeden Gang.",
     fact: `Kostenloses Training jeden Donnerstag, ${training.time} in der ${training.venue.name} Sigirino.`,
     primaryCta: "Schwingen entdecken",
-    secondaryCta: "Zum Probetraining",
+    secondaryCta: "Zum Schnuppertraining",
     image: {
       src: homeMedia.hero,
       alt: "Zwei Schwinger im Zweikampf im Sägemehlring an einem Schwingfest",
@@ -42,7 +42,7 @@ export const homeDe = {
         body: "Gewonnen hat, wer beide Schulterblätter des Gegners innerhalb des Rings ins Sägemehl bringt und dabei mindestens einen Griff an den Schwinghosen hält.",
       },
       {
-        title: "48 Schwünge, keine Gewichtsklassen",
+        title: "Über 120 Schwünge, keine Gewichtsklassen",
         body: "Nicht die reine Statur entscheidet: Timing und Gleichgewicht erlauben es, auch grössere Gegner aus dem Stand zu bringen.",
       },
       {

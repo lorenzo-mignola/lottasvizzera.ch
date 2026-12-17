@@ -16,7 +16,7 @@ export const formsIt = {
   successTitle: "Richiesta inviata",
   membershipSuccess: "La tua richiesta di adesione è stata inviata all’ATLS. La segreteria ti ricontatterà ai recapiti indicati.",
   eventSuccess: "La tua richiesta per l’evento è stata inviata all’ATLS. Ti risponderemo al più presto ai recapiti indicati.",
-  trialSuccess: "La tua richiesta di prova gratuita è stata inviata all’ATLS. Il responsabile tecnico ti ricontatterà per confermare il giovedì e preparare la misura giusta di Schwinghosen.",
+  trialSuccess: "La tua richiesta di prova gratuita è stata inviata all’ATLS. Il responsabile tecnico ti ricontatterà per confermare il giovedì e preparare la misura giusta dei pantaloni da lotta.",
   errorTitle: "Invio temporaneamente non disponibile",
   errorFallbackIntro: "Non è stato possibile inviare automaticamente la richiesta. I tuoi dati sono ancora nel formulario: puoi aprire l’email già compilata oppure copiare il testo.",
   openMailtoLabel: "Apri email precompilata",

@@ -12,7 +12,7 @@ export const privacyIt = {
     {
       heading: "Le informazioni che ci invii",
       paragraphs: [
-        "L’Associazione Ticinese di Lotta Svizzera (ATLS) utilizza i dati inseriti nei formulari di iscrizione e di richiesta evento esclusivamente per rispondere alle richieste, gestire le adesioni e organizzare le attività richieste.",
+        "L’Associazione Ticinese di Lotta Svizzera (ATLS) utilizza i dati inseriti nei formulari di prova gratuita, adesione e richiesta evento esclusivamente per rispondere alle richieste, gestire le adesioni e organizzare le attività richieste.",
         `I dati vengono trasmessi tramite il servizio email del sito a ${clubInfo.email} e non vengono venduti né condivisi con terzi. Nessun pagamento viene effettuato sul sito. Per domande sui tuoi dati o per chiederne la rettifica o la cancellazione scrivi a ${clubInfo.email}.`,
       ],
     },

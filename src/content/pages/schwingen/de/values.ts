@@ -66,7 +66,7 @@ export const valuesDe = {
   },
   neutrality: {
     title: "Erst der Sport, dann die Marken",
-    body: "Auf dem Schwingplatz und auf der Wettkampfkleidung ist Werbung während des Gangs untersagt, einschliesslich sichtbarer Kleidermarken. Auch offizielle Verbandsbekleidung unterliegt strengen Werbeflächen-Grenzen. Sponsoren und Gönner sind unverzichtbar, aber das unverfälschte Bild des Sports steht an erster Stelle.",
+    body: "Auf dem Schwingplatz und auf der Wettkampfkleidung ist Werbung während des Gangs untersagt, einschliesslich sichtbarer Kleidermarken. Auch offizielle Verbandsbekleidung unterliegt strengen Werbeflächen-Grenzen; Verstösse können sanktioniert werden. Sponsoren und Gönner sind unverzichtbar, aber das unverfälschte Bild des Sports steht an erster Stelle.",
     image: neutrality,
     imageAlt: "Schwinggang im Sägemehlring ohne Werbung auf der Kleidung",
   },

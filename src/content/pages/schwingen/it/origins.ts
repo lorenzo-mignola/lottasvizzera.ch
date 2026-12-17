@@ -23,7 +23,7 @@ export const originsIt = {
         "Dopo una fase di declino, il 17 agosto 1805 Niklaus Friedrich von Mülinen organizza una festa alpestre ai piedi della rovina di Unspunnen. Riunisce lotta svizzera, lancio della pietra e giochi alpestri per far rivivere le tradizioni e rafforzare un’identità svizzera condivisa.",
       ],
       image: milestones.unspunnen1805,
-      imageAlt: "Festa alpestre di Unspunnen del 1805",
+      imageAlt: "Festa alpestre di Unspunnen del 1805, stampa storica di Niklaus König",
     },
     {
       year: "XIX secolo",
