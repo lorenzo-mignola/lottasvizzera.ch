@@ -25,7 +25,7 @@ export function ExternalFrame({
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <div className="space-y-3">
+    <div className="flex flex-col gap-3">
       <div
         className={cn(
           "relative w-full overflow-hidden border border-border bg-card",

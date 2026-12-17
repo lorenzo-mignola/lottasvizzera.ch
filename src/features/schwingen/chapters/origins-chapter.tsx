@@ -24,7 +24,7 @@ export function OriginsChapter({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell surface="sand">
-        <div className="space-y-10">
+        <div className="flex flex-col gap-12">
           <SectionHeader
             label={content.otherSports.label}
             title={content.otherSports.title}
@@ -38,7 +38,7 @@ export function OriginsChapter({ locale }: { locale: Locale }) {
                   ratio="3/2"
                   sizes="(min-width: 768px) 48vw, 100vw"
                 />
-                <div className="space-y-2 p-6">
+                <div className="flex flex-col gap-2 p-6">
                   <h3 className="type-h3 text-foreground">{item.title}</h3>
                   <p className="type-body text-foreground/90">{item.body}</p>
                 </div>

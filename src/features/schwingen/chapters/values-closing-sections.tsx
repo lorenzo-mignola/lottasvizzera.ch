@@ -17,9 +17,9 @@ export function ValuesClosingSections({
   return (
     <>
       <SectionShell surface="paper">
-        <div className="space-y-12">
+        <div className="flex flex-col gap-12">
           <div className="grid gap-8 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-7">
+            <div className="flex flex-col gap-4 lg:col-span-7">
               <h2 className="type-h2 text-foreground">
                 {gabentempel.title}
               </h2>
@@ -58,7 +58,7 @@ export function ValuesClosingSections({
               alt={neutrality.imageAlt}
               ratio="3/2"
             />
-            <div className="space-y-3 p-6">
+            <div className="flex flex-col gap-3 p-6">
               <h2 className="type-h3 text-foreground">
                 {neutrality.title}
               </h2>
@@ -74,7 +74,7 @@ export function ValuesClosingSections({
               alt={crown.imageAlt}
               ratio="3/2"
             />
-            <div className="space-y-3 p-6">
+            <div className="flex flex-col gap-3 p-6">
               <h2 className="type-h3 text-foreground">{crown.title}</h2>
               <p className="type-body text-foreground/90">
                 {crown.body}

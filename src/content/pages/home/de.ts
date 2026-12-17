@@ -12,7 +12,7 @@ export const homeDe = {
   hero: {
     label: clubInfo.fullName.de,
     title: "Schwingen – auch im Tessin.",
-    lead: "Sägemehl unter den Füssen, Technik in jedem Griff und Respekt in jedem Handschlag. Entdecke den Schweizer Nationalsport und probiere ihn selbst aus.",
+    lead: "Der Schweizer Nationalsport wird im Sägemehl ausgetragen: Griffe an den Zwilchhosen, keine Gewichtsklassen und Respekt nach jedem Gang. Entdecke die Regeln oder probiere es selbst aus.",
     fact: `Kostenloses Training jeden Donnerstag, ${training.time} in der ${training.venue.name} Sigirino.`,
     primaryCta: "Schwingen entdecken",
     secondaryCta: "Zum Probetraining",
@@ -23,8 +23,8 @@ export const homeDe = {
   },
   sport: {
     label: "Was ist Schwingen",
-    title: "Technik, Gleichgewicht und Respekt im Sägemehlring.",
-    lead: "In der Deutschschweiz tief verwurzelt, verbindet Schwingen Tradition und modernen Leistungssport: keine Gewichtsklassen, feste Griffe an den Schwinghosen und ein Handschlag vor und nach jedem Gang.",
+    title: "Ein Techniksport im Sägemehlring.",
+    lead: "In der Deutschschweiz tief verwurzelt, verbindet Schwingen lange Tradition mit modernem Leistungssport: Gekämpft wird an den Schwinghosen, und jeder Gang beginnt mit einem Handschlag.",
     cta: "Regeln, Griffe und Feste entdecken",
     images: [
       {
@@ -43,7 +43,7 @@ export const homeDe = {
       },
       {
         title: "48 Schwünge, keine Gewichtsklassen",
-        body: "Nicht die reine Kraft entscheidet: Gleichgewicht, Timing und Technik ermöglichen es, auch grössere Gegner zu bezwingen.",
+        body: "Nicht die reine Statur entscheidet: Timing und Gleichgewicht erlauben es, auch grössere Gegner aus dem Stand zu bringen.",
       },
       {
         title: "Geste des Respekts",
@@ -73,8 +73,8 @@ export const homeDe = {
         value: `${training.venue.name}, ${training.venue.street}, Sigirino`,
       },
     ],
-    cta: "Zeiten, Halle und Anreise",
-    emailCta: "Per E-Mail schreiben",
+    cta: "Zeiten und Anreise ansehen",
+    emailCta: "Schnuppertraining anmelden",
     image: {
       src: homeMedia.trainingThrow,
       alt: "Wurf im Training in der TKSV-Schwinghalle Sigirino",
@@ -93,8 +93,8 @@ export const homeDe = {
   },
   events: {
     label: "In der Region",
-    title: "Wir bringen das Schwingen an deinen Anlass oder in die Schule.",
-    lead: "Mit unserer 7-Meter-Schwingmatte zeigen wir Vorführungen und begleiten Schnupperangebote an Schulen, Dorffesten, Messen und Sporttagen.",
+    title: "Unsere Schwingmatte für Dorffeste und Schulen.",
+    lead: "Mit unserer 7-Meter-Schwingmatte organisieren wir Vorführungen und Schnupperangebote an Schulen, Dorffesten, Messen und Sporttagen.",
     cta: "Anlässe ansehen und anfragen",
     image: {
       src: homeMedia.mat,
@@ -103,6 +103,6 @@ export const homeDe = {
   },
   partners: {
     heading: "Unterstützt von regionalen Unternehmen.",
-    link: "Alle Partner und Kooperationen",
+    link: "Alle Partner ansehen",
   },
 } satisfies HomePageContent;

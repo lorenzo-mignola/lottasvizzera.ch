@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SectionShell } from "@/components/layout/section-shell";
 import { InnerHero } from "@/components/shared/inner-hero";
 import { JsonLd } from "@/components/shared/json-ld";
+import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { clubInfo } from "@/content/data/club";
 import { getMembershipPageContent } from "@/content/pages/membership/get";
 import { getFormsContent } from "@/content/shared/forms/get";
@@ -54,12 +55,22 @@ export default async function MembershipPage({
     <>
       <JsonLd data={breadcrumbLd} />
       <InnerHero
-        label={content.label}
+        breadcrumb={(
+          <PageBreadcrumb
+            items={[
+              {
+                label: nav.association,
+                href: routePath(lang, "association"),
+              },
+              { label: nav.joinCta },
+            ]}
+          />
+        )}
         title={content.title}
         lead={content.lead}
       />
 
-      <SectionShell surface="paper">
+      <SectionShell surface="sand">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <MembershipInfoColumn content={content} />
 

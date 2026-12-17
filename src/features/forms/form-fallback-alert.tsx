@@ -44,7 +44,7 @@ export function FormFallbackAlert({
   return (
     <Alert variant="destructive" role="alert">
       <AlertTitle>{title}</AlertTitle>
-      <AlertDescription className="space-y-4">
+      <AlertDescription className="flex flex-col gap-4">
         <p>{intro}</p>
         <div className="flex flex-wrap gap-3">
           <Button

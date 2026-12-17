@@ -30,11 +30,6 @@ export function getNavGroups(locale: Locale, nav: NavigationContent) {
   return {
     primary: [
       {
-        label: nav.home,
-        href: routePath(locale, "home"),
-        exact: true,
-      },
-      {
         label: nav.schwingen,
         href: routePath(locale, "schwingen"),
         exact: false,
@@ -59,6 +54,10 @@ export function getNavGroups(locale: Locale, nav: NavigationContent) {
         href: routePath(locale, "partners"),
       },
       {
+        label: nav.documents,
+        href: routePath(locale, "documents"),
+      },
+      {
         label: nav.joinCta,
         href: routePath(locale, "membership"),
       },
@@ -67,10 +66,6 @@ export function getNavGroups(locale: Locale, nav: NavigationContent) {
       {
         label: nav.events,
         href: routePath(locale, "events"),
-      },
-      {
-        label: nav.documents,
-        href: routePath(locale, "documents"),
       },
       {
         label: nav.contacts,

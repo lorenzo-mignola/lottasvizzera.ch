@@ -51,7 +51,7 @@ export const trainingIt = {
     },
   ],
   freeNote: "Per chi lotta la pratica è gratuita. Chiediamo, se possibile, che un familiare o un amico sostenga l’associazione diventando membro passivo.",
-  emailCta: "Scrivici per una prova",
+  emailCta: "Prenota la prova gratuita",
   emailSubject: "Vorrei provare la lotta svizzera",
   technicalContactLink: "Contatta il responsabile tecnico",
   gallery: {
@@ -92,6 +92,10 @@ export const trainingIt = {
   faqLabel: "Domande frequenti",
   faqHeading: "Tutto quello che serve sapere prima della prima prova.",
   faqLead: "Le risposte pratiche più richieste da genitori, giovani e adulti curiosi di entrare nel cerchio di segatura.",
+  trialFormHeading: "Annunciati per una prova gratuita.",
+  trialFormLead: "Compila pochi dati così possiamo accoglierti in palestra giovedì e preparare la misura giusta di Schwinghosen.",
+  trialDirectHeading: "Preferisci scrivere o chiamare?",
+  trialDirectBody: `Puoi anche contattare direttamente l’ATLS via email o sentire il responsabile tecnico ${technicalLead.name}.`,
   technicalLeadPhone,
   faqs: [
     {

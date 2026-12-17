@@ -39,7 +39,7 @@ export function MobileNavSheet({ locale, nav }: MobileNavSheetProps) {
             variant="outline"
             size="icon"
             aria-label={nav.menuButton}
-            className="xl:hidden"
+            className="lg:hidden"
           />
         )}
       >

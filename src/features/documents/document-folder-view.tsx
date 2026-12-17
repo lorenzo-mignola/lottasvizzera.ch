@@ -31,7 +31,7 @@ export function DocumentFolderView({
 }: DocumentFolderViewProps) {
   return (
     <SectionShell surface="paper" spacing="compact">
-      <div className="space-y-8">
+      <div className="flex flex-col gap-8">
         <PageBreadcrumb items={breadcrumbItems} />
 
         <ExternalFrame

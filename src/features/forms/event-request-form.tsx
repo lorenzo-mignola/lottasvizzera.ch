@@ -26,6 +26,7 @@ export function EventRequestForm({ locale, copy, clubEmail }: EventRequestFormPr
   const form = useAppForm({
     defaultValues: EVENT_DEFAULT_VALUES,
     validators: {
+      onBlur: eventFormSchema,
       onSubmit: eventFormSchema,
     },
     onSubmitInvalid: ({ formApi }) => {
@@ -50,6 +51,10 @@ export function EventRequestForm({ locale, copy, clubEmail }: EventRequestFormPr
       onSubmit={(event) => {
         event.preventDefault();
         void form.handleSubmit();
+      }}
+      onReset={() => {
+        form.reset();
+        transport.reset();
       }}
       honeypotId="event-website"
       copy={copy}

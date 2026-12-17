@@ -52,6 +52,6 @@ export const supporterStyles: Record<PartnerVariant, {
     logo: "max-h-10 w-auto object-contain",
     body: "flex min-w-0 flex-1 flex-col gap-0.5",
     title: "font-serif text-lg leading-snug text-foreground group-hover:text-primary",
-    desc: "type-small text-muted-foreground",
+    desc: "type-body text-foreground",
   },
 };

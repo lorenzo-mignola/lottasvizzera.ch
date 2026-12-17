@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { BrandCtaBand } from "@/components/shared/brand-cta-band";
 import { InnerHero } from "@/components/shared/inner-hero";
+import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { Button } from "@/components/ui/button";
 import { routePath } from "@/lib/routes/helpers";
 import { ChapterNav } from "./chapter-nav";
@@ -22,7 +23,17 @@ export function ChapterPageView({ locale, meta, content }: ChapterPageViewProps)
   return (
     <>
       <InnerHero
-        label={content.coverLabel}
+        breadcrumb={(
+          <PageBreadcrumb
+            items={[
+              {
+                label: content.coverLabel,
+                href: routePath(locale, "schwingen"),
+              },
+              { label: meta.title[locale] },
+            ]}
+          />
+        )}
         title={meta.title[locale]}
         subtitle={meta.subtitle[locale]}
         lead={getChapterIntro(meta.key, locale)}

@@ -13,7 +13,7 @@ export function RulesBackContactSection({
 }: RulesBackContactSectionProps) {
   return (
     <SectionShell surface="sand">
-      <div className="space-y-10">
+      <div className="flex flex-col gap-12">
         <SectionHeader
           label={backContact.label}
           title={backContact.title}

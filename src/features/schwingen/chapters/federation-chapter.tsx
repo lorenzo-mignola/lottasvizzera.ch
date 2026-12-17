@@ -25,17 +25,17 @@ export function FederationChapter({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell surface="sand">
-        <div className="space-y-12">
+        <div className="flex flex-col gap-12">
           <div className="grid gap-6 md:grid-cols-2">
             {content.structureCards.map(card => (
-              <Card key={card.title} className="space-y-3 p-6">
+              <Card key={card.title} className="gap-3 p-6">
                 <h2 className="type-h3 text-foreground">{card.title}</h2>
                 <p className="type-body text-foreground/90">{card.body}</p>
               </Card>
             ))}
           </div>
 
-          <div className="space-y-5 border-t border-border pt-10">
+          <div className="flex flex-col gap-6 border-t border-border pt-10">
             <p className="type-label text-muted-foreground">
               {content.statsHeading}
             </p>

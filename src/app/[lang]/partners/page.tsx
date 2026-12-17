@@ -4,6 +4,7 @@ import { SectionShell } from "@/components/layout/section-shell";
 import { BrandCtaBand } from "@/components/shared/brand-cta-band";
 import { InnerHero } from "@/components/shared/inner-hero";
 import { JsonLd } from "@/components/shared/json-ld";
+import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { Button } from "@/components/ui/button";
 import { clubInfo } from "@/content/data/club";
 import { getCommitteeMember } from "@/content/data/committee";
@@ -53,8 +54,22 @@ export default async function PartnersPage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={breadcrumbLd} />
-      <InnerHero label={content.label} title={content.title} lead={content.lead} />
-      <SectionShell surface="paper">
+      <InnerHero
+        breadcrumb={(
+          <PageBreadcrumb
+            items={[
+              {
+                label: nav.association,
+                href: routePath(lang, "association"),
+              },
+              { label: nav.partners },
+            ]}
+          />
+        )}
+        title={content.title}
+        lead={content.lead}
+      />
+      <SectionShell surface="sand">
         <PartnerGrid
           partners={partners}
           locale={lang}
@@ -64,7 +79,6 @@ export default async function PartnersPage({ params }: PageProps) {
         />
       </SectionShell>
       <BrandCtaBand
-        label={content.becomePartnerLabel}
         title={content.becomePartnerHeading}
         lead={content.becomePartnerBody}
         actions={(
@@ -74,7 +88,7 @@ export default async function PartnersPage({ params }: PageProps) {
           </Button>
         )}
         side={(
-          <div className="space-y-3">
+          <div className="flex flex-col gap-3">
             <p className="type-label text-primary-foreground/80">{content.contactLabel}</p>
             <CommitteeMemberCard member={partnerContact} locale={lang} writeViaClubLabel={writeViaClub} />
           </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SectionShell } from "@/components/layout/section-shell";
 import { InnerHero } from "@/components/shared/inner-hero";
 import { JsonLd } from "@/components/shared/json-ld";
+import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { TimelineList } from "@/components/shared/timeline-list";
 import { Button } from "@/components/ui/button";
 import { historyMilestones } from "@/content/data/history";
@@ -66,7 +67,17 @@ export default async function HistoryPage({
     <>
       <JsonLd data={breadcrumbLd} />
       <InnerHero
-        label={content.label}
+        breadcrumb={(
+          <PageBreadcrumb
+            items={[
+              {
+                label: nav.association,
+                href: routePath(lang, "association"),
+              },
+              { label: nav.history },
+            ]}
+          />
+        )}
         title={content.title}
         lead={content.lead}
         actions={(
@@ -81,7 +92,7 @@ export default async function HistoryPage({
         )}
       />
 
-      <SectionShell surface="paper">
+      <SectionShell surface="sand">
         <TimelineList items={rows} />
       </SectionShell>
     </>

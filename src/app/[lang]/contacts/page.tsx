@@ -53,7 +53,7 @@ export default async function ContactsPage({ params }: PageProps) {
       <JsonLd data={breadcrumbLd} />
       <JsonLd data={contactPageLd} />
       <InnerHero label={content.label} title={content.title} lead={content.lead} />
-      <SectionShell surface="paper">
+      <SectionShell surface="sand">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <ContactsReferentsColumn
             directEmailLabel={content.directEmailLabel}

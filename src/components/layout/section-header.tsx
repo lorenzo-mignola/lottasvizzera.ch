@@ -28,7 +28,7 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const Heading = as;
   const content = (
-    <div className={cn("max-w-3xl space-y-4", !action && className)}>
+    <div className={cn("max-w-3xl flex flex-col gap-4", !action && className)}>
       {label && (
         <p
           className={cn(

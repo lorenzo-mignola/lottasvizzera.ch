@@ -10,7 +10,7 @@ import { resolveFieldError } from "./use-form-transport";
 
 type InputPassthrough = Pick<
   ComponentPropsWithoutRef<typeof Input>,
-  "type" | "inputMode" | "autoComplete" | "placeholder" | "min" | "max"
+  "type" | "inputMode" | "autoComplete" | "placeholder" | "min" | "max" | "list"
 >;
 
 interface FormTextFieldProps extends InputPassthrough {
@@ -32,7 +32,9 @@ export function FormTextField({
   ...inputProps
 }: FormTextFieldProps) {
   const field = useFieldContext<string>();
-  const error = resolveFieldError(field.state.meta.errors, copy);
+  const error = field.state.meta.isTouched
+    ? resolveFieldError(field.state.meta.errors, copy)
+    : undefined;
   const hasError = Boolean(error);
   const describedBy = hasError
     ? `${id}-err`
@@ -78,7 +80,9 @@ export function FormTextareaField({
   className,
 }: FormTextareaFieldProps) {
   const field = useFieldContext<string>();
-  const error = resolveFieldError(field.state.meta.errors, copy);
+  const error = field.state.meta.isTouched
+    ? resolveFieldError(field.state.meta.errors, copy)
+    : undefined;
   const hasError = Boolean(error);
 
   return (

@@ -189,6 +189,16 @@
     font-size: 1rem;
     line-height: 1.62;
     overflow-x: clip;
+    caret-color: var(--primary);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--primary) 18%, transparent);
+    color: var(--foreground);
+  }
+
+  a {
+    text-underline-offset: 4px;
   }
 
   img {

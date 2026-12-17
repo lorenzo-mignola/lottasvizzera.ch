@@ -19,7 +19,7 @@ export function FestivalsFederalSection({
 
   return (
     <SectionShell surface="sand">
-      <div className="space-y-12">
+      <div className="flex flex-col gap-12">
         <SectionHeader label={federal.label} title={federal.title} />
 
         <div className="divide-y divide-border border-t border-b border-border">
@@ -28,7 +28,7 @@ export function FestivalsFederalSection({
               key={item.image}
               className="grid gap-8 py-10 lg:grid-cols-12 lg:items-center"
             >
-              <div className="space-y-3 lg:col-span-6">
+              <div className="flex flex-col gap-3 lg:col-span-6">
                 <p className="type-label text-primary">{item.label}</p>
                 <h3 className="type-h2 text-foreground">{item.title}</h3>
                 {item.body.map(paragraph => (
@@ -53,7 +53,7 @@ export function FestivalsFederalSection({
           </div>
 
           <div className="flex flex-col justify-between gap-4 border border-border bg-card p-6">
-            <div className="space-y-1.5">
+            <div className="flex flex-col gap-2">
               <p className="type-label text-primary">{liveSeason.label}</p>
               <p className="type-body text-foreground/90">{liveSeason.body}</p>
             </div>

@@ -1,5 +1,5 @@
 import type { HomePageContent } from "@/content/pages/home/schema";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
@@ -10,20 +10,17 @@ import { Button } from "@/components/ui/button";
 interface HomeTrainingSectionProps {
   training: HomePageContent["training"];
   trainingHref: string;
-  trialMailto: string;
 }
 
 export function HomeTrainingSection({
   training,
   trainingHref,
-  trialMailto,
 }: HomeTrainingSectionProps) {
   return (
     <SectionShell surface="paper">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
         <div className="flex flex-col gap-7 lg:order-2 lg:col-span-5">
           <SectionHeader
-            label={training.label}
             title={training.title}
             lead={training.lead}
           />
@@ -31,17 +28,17 @@ export function HomeTrainingSection({
           <FactList items={training.facts} />
 
           <div className="flex flex-wrap gap-3">
-            <Button nativeButton={false} render={<Link href={trainingHref} />}>
-              <span>{training.cta}</span>
+            <Button nativeButton={false} render={<Link href={`${trainingHref}#prova`} />}>
+              <span>{training.emailCta}</span>
               <ArrowRight className="m-arrow" data-icon="inline-end" />
             </Button>
             <Button
               variant="outline"
               nativeButton={false}
-              render={<a href={trialMailto} />}
+              render={<Link href={trainingHref} />}
             >
-              <Mail data-icon="inline-start" />
-              <span>{training.emailCta}</span>
+              <span>{training.cta}</span>
+              <ArrowRight className="m-arrow" data-icon="inline-end" />
             </Button>
           </div>
         </div>

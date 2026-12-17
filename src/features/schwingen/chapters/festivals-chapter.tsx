@@ -15,7 +15,7 @@ export function FestivalsChapter({ locale }: { locale: Locale }) {
       <FestivalsDayFlow dayFlow={content.dayFlow} />
 
       <SectionShell surface="sand">
-        <div className="space-y-10">
+        <div className="flex flex-col gap-12">
           <SectionHeader
             label={content.awards.label}
             title={content.awards.title}
@@ -28,7 +28,7 @@ export function FestivalsChapter({ locale }: { locale: Locale }) {
                   alt={item.imageAlt}
                   ratio="3/2"
                 />
-                <div className="space-y-2 p-6">
+                <div className="flex flex-col gap-2 p-6">
                   <h3 className="type-h3 text-foreground">{item.title}</h3>
                   <p className="type-body text-foreground/90">{item.body}</p>
                 </div>
@@ -39,7 +39,7 @@ export function FestivalsChapter({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell surface="paper">
-        <div className="space-y-10">
+        <div className="flex flex-col gap-12">
           <SectionHeader title={content.levelsHeading} />
           <div className="grid gap-8 md:grid-cols-2">
             {content.levels.map(level => (
@@ -49,7 +49,7 @@ export function FestivalsChapter({ locale }: { locale: Locale }) {
                   alt={level.imageAlt}
                   ratio="3/2"
                 />
-                <div className="space-y-2 p-6">
+                <div className="flex flex-col gap-2 p-6">
                   <p className="type-label text-primary">{level.label}</p>
                   <h3 className="type-h3 text-foreground">{level.title}</h3>
                   {level.body.map(paragraph => (

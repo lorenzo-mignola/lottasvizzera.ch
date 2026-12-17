@@ -21,7 +21,7 @@ export const contactsIt = {
     alt: "Stretta di mano fra due lottatori prima dell’incontro",
   },
   venueHeading: "Sede di allenamento",
-  venueCta: "Orari, mappa e accesso",
+  venueCta: "Vedi orari e accesso",
   socialHeading: "Seguici",
   instagramCta: "ATLS su Instagram",
   referents: buildContactReferents("it", {

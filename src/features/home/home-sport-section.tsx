@@ -20,7 +20,6 @@ export function HomeSportSection({
     <SectionShell surface="sand">
       <div className="flex flex-col gap-10">
         <SectionHeader
-          label={sport.label}
           title={sport.title}
           lead={sport.lead}
           action={(

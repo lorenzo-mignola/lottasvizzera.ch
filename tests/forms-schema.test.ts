@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   formatEventText,
   formatMembershipText,
+  formatTrialText,
 } from "@/features/forms/formatters";
 import {
   eventPayloadSchema,
   formSubmissionSchema,
   membershipPayloadSchema,
+  trialPayloadSchema,
 } from "@/features/forms/schema";
 
 const validMembership = {
@@ -129,5 +131,24 @@ describe("forms schema & formatters", () => {
     expect(eventMail.subject).toContain("Anlass-Anfrage TKSV");
     expect(eventMail.body).toContain("Dorffest");
     expect(eventMail.body).toContain("Anna Meier");
+
+    const parsedTrial = trialPayloadSchema.parse({
+      kind: "trial",
+      locale: "it",
+      participantName: "Luca Rossi",
+      ageGroup: "youth",
+      preferredDate: "Giovedì prossimo",
+      email: "luca@example.ch",
+      phone: "+41 79 222 33 44",
+      notes: "9 anni",
+      consent: true,
+      website: "",
+      startedAt: 1700000000000,
+    });
+    expect(formSubmissionSchema.safeParse(parsedTrial).success).toBe(true);
+    const trialMail = formatTrialText(parsedTrial);
+    expect(trialMail.subject).toContain("Richiesta prova allenamento ATLS");
+    expect(trialMail.body).toContain("Luca Rossi");
+    expect(trialMail.body).toContain("Giovani (8-15 anni)");
   });
 });

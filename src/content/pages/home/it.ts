@@ -12,7 +12,7 @@ export const homeIt = {
   hero: {
     label: clubInfo.fullName.it,
     title: "La lotta svizzera, anche in Ticino.",
-    lead: "La segatura sotto i piedi, la tecnica nelle prese e il rispetto in ogni stretta di mano. Scopri lo sport nazionale svizzero e vieni a provarlo dal vivo.",
+    lead: "Lo sport nazionale svizzero si pratica nella segatura: prese sui pantaloni di lino, nessuna categoria di peso e rispetto dopo ogni incontro. Scopri le regole o vieni a provarlo dal vivo.",
     fact: `Allenamenti gratuiti ogni giovedì, ${training.time} alla ${training.venue.name} di Sigirino.`,
     primaryCta: "Scopri la lotta svizzera",
     secondaryCta: "Vieni a provare",
@@ -23,8 +23,8 @@ export const homeIt = {
   },
   sport: {
     label: "Cos’è la lotta svizzera",
-    title: "Tecnica, equilibrio e rispetto nel cerchio di segatura.",
-    lead: "Molto seguita nella Svizzera tedesca, la lotta svizzera è uno sport antico ma moderno: nessuna categoria di peso, prese sui pantaloni di lino e una stretta di mano che apre e chiude ogni incontro.",
+    title: "Uno sport di tecnica nel cerchio di segatura.",
+    lead: "Diffusa in tutta la Svizzera tedesca, la lotta svizzera unisce storia secolare e atletica moderna: si afferrano i pantaloni di lino (Schwinghosen) e si apre ogni incontro con una stretta di mano.",
     cta: "Scopri regole, prese e feste",
     images: [
       {
@@ -43,7 +43,7 @@ export const homeIt = {
       },
       {
         title: "48 prese, zero categorie di peso",
-        body: "Non vince il più pesante: equilibrio, lettura del movimento e tecnica permettono di battere avversari più grandi e forti.",
+        body: "Non decide la stazza: tempismo ed equilibrio permettono di sbilanciare avversari più alti e pesanti.",
       },
       {
         title: "Il gesto del rispetto",
@@ -73,8 +73,8 @@ export const homeIt = {
         value: `${training.venue.name}, ${training.venue.street}, Sigirino`,
       },
     ],
-    cta: "Orari, palestra e come arrivare",
-    emailCta: "Scrivici per una prova",
+    cta: "Vedi orari e come arrivare",
+    emailCta: "Prenota una prova gratuita",
     image: {
       src: homeMedia.trainingThrow,
       alt: "Proiezione in allenamento nella palestra ATLS di Sigirino",
@@ -93,8 +93,8 @@ export const homeIt = {
   },
   events: {
     label: "Sul territorio",
-    title: "Portiamo la lotta alla tua festa o a scuola.",
-    lead: "Con il nostro tappetone gonfiabile da 7 metri portiamo dimostrazioni e prove aperte al pubblico a scuole, feste di paese, fiere e giornate sportive.",
+    title: "Il tappetone gonfiabile per feste di paese e scuole.",
+    lead: "Con il nostro tappetone gonfiabile da 7 metri organizziamo dimostrazioni e prove aperte al pubblico per scuole, feste di paese, fiere e giornate sportive.",
     cta: "Scopri gli eventi e richiedi informazioni",
     image: {
       src: homeMedia.mat,
@@ -103,6 +103,6 @@ export const homeIt = {
   },
   partners: {
     heading: "Sostenuta da aziende del territorio.",
-    link: "Tutti i partner e collaborazioni",
+    link: "Scopri tutti i partner",
   },
 } satisfies HomePageContent;

@@ -19,7 +19,7 @@ export function DocumentArchiveNav({
   othersLink,
 }: DocumentArchiveNavProps) {
   return (
-    <nav aria-label={heading} className="space-y-3 border-t border-border pt-8">
+    <nav aria-label={heading} className="flex flex-col gap-3 border-t border-border pt-8">
       <p className="type-label text-muted-foreground">{heading}</p>
       <div className="flex flex-wrap gap-2">
         {documentYears.map((y) => {

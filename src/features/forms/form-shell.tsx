@@ -12,6 +12,7 @@ import { FormFallbackAlert } from "./form-fallback-alert";
 interface FormShellProps {
   transport: FormTransport;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  onReset?: () => void;
   honeypotId: string;
   copy: FormsContent;
   clubEmail: string;
@@ -23,6 +24,7 @@ interface FormShellProps {
 export function FormShell({
   transport,
   onSubmit,
+  onReset,
   honeypotId,
   copy,
   clubEmail,
@@ -34,38 +36,28 @@ export function FormShell({
 
   if (status === "success") {
     return (
-      <Alert role="status" className="border-primary/40 bg-card p-6">
-        <AlertTitle className="font-serif text-2xl font-normal text-foreground">
-          {copy.successTitle}
-        </AlertTitle>
-        <AlertDescription className="mt-2 text-base text-foreground/90">
-          {successMessage}
-        </AlertDescription>
+      <Alert role="status" className="flex flex-col gap-4 border-primary/40 bg-card p-6">
+        <div className="flex flex-col gap-2">
+          <AlertTitle className="font-serif text-2xl font-normal text-foreground">{copy.successTitle}</AlertTitle>
+          <AlertDescription className="text-base text-foreground/90">{successMessage}</AlertDescription>
+        </div>
+        {onReset && (
+          <div>
+            <Button type="button" variant="outline" onClick={onReset}>{copy.sendAnother}</Button>
+          </div>
+        )}
       </Alert>
     );
   }
 
   return (
-    <form
-      ref={formRef}
-      onSubmit={onSubmit}
-      noValidate
-      className="space-y-8 border border-border bg-card p-6 sm:p-8"
-    >
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-8 border border-border bg-card p-6 sm:p-8">
       <p className="type-small text-foreground/85">{copy.requiredNote}</p>
 
       {/* Honeypot invisibile anti-spam */}
       <div className="hidden" aria-hidden="true">
         <label htmlFor={honeypotId}>Website</label>
-        <input
-          id={honeypotId}
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={website}
-          onChange={e => setWebsite(e.target.value)}
-        />
+        <input id={honeypotId} name="website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} />
       </div>
 
       <FieldGroup>{children}</FieldGroup>

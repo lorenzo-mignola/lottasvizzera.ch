@@ -30,7 +30,7 @@ export function ChapterCardGrid({ locale, openChapterLabel }: ChapterCardGridPro
               sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
             />
             <div className="flex flex-1 flex-col justify-between gap-4 p-6">
-              <div className="space-y-2">
+              <div className="flex flex-col gap-2">
                 <h2 className="type-h3 text-foreground group-hover:text-primary">
                   {chapter.title[locale]}
                 </h2>

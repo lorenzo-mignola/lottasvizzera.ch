@@ -1,4 +1,13 @@
 import { z } from "zod";
+import { trialPayloadSchema } from "./trial-schema";
+
+export {
+  TRIAL_DEFAULT_VALUES,
+  trialFormSchema,
+  type TrialFormValues,
+  type TrialPayload,
+  trialPayloadSchema,
+} from "./trial-schema";
 
 const localeSchema = z.enum(["it", "de"]);
 
@@ -135,6 +144,7 @@ export const eventPayloadSchema = z.object({
 export const formSubmissionSchema = z.discriminatedUnion("kind", [
   membershipPayloadSchema,
   eventPayloadSchema,
+  trialPayloadSchema,
 ]);
 
 export interface MembershipFormValues {

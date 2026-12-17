@@ -4,13 +4,16 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
-import { documentYearPath } from "@/lib/routes/helpers";
+import { documentYearPath, routePath } from "@/lib/routes/helpers";
 
 interface DocumentsArchiveGridProps {
   locale: Locale;
   heading: string;
   yearPrefix: string;
   years: readonly DocumentYear[];
+  othersTitle: string;
+  othersDescription: string;
+  openCta: string;
 }
 
 export function DocumentsArchiveGrid({
@@ -18,10 +21,13 @@ export function DocumentsArchiveGrid({
   heading,
   yearPrefix,
   years,
+  othersTitle,
+  othersDescription,
+  openCta,
 }: DocumentsArchiveGridProps) {
   return (
-    <SectionShell surface="sand" spacing="compact">
-      <div className="space-y-8">
+    <SectionShell surface="paper" spacing="compact">
+      <div className="flex flex-col gap-8">
         <SectionHeader title={heading} />
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
@@ -45,6 +51,24 @@ export function DocumentsArchiveGrid({
             </Link>
           ))}
         </div>
+
+        <Link
+          href={routePath(locale, "documentsOthers")}
+          className="m-card-link group flex flex-col gap-2 border border-border bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+        >
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+            <h3 className="font-serif text-xl leading-snug text-foreground transition-colors group-hover:text-primary">
+              {othersTitle}
+            </h3>
+            <p className="type-body text-foreground/85">
+              {othersDescription}
+            </p>
+          </div>
+          <span className="inline-flex min-h-11 shrink-0 items-center gap-2 text-base font-medium text-foreground transition-colors group-hover:text-primary">
+            <span>{openCta}</span>
+            <ArrowRight className="m-arrow size-4" aria-hidden="true" />
+          </span>
+        </Link>
       </div>
     </SectionShell>
   );

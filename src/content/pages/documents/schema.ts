@@ -12,6 +12,7 @@ export interface DocumentsPageContent {
   label: string;
   title: string;
   lead: string;
+  latestYearDescription: string;
   yearPrefix: string;
   openCta: string;
   archiveHeading: string;

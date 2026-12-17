@@ -14,8 +14,8 @@ export const associationDe = {
     },
   },
   label: "Über uns",
-  title: "Ein Verband, viele Menschen, eine Leidenschaft.",
-  lead: "Der TKSV fördert und verbreitet das Schwingen im Tessin und begleitet Jung- und Aktivschwinger in einem Sport voller Technik, Mut und Respekt.",
+  title: `Seit ${foundedYear} das Zuhause des Schwingens im Tessin.`,
+  lead: "Der TKSV fördert das Schwingen im Kanton und begleitet Jung- und Aktivschwinger vom wöchentlichen Training bis an regionale und eidgenössische Feste.",
   bodyParagraphs: [
     `Am 13. August ${foundedYear} gegründet, pflegt der Tessiner Kantonal-Schwingerverband den Sportbetrieb und die Verbundenheit mit der Region. Wir gehören dem Innerschweizer Schwingerverband (ISV) und dem Eidgenössischen Schwingerverband (ESV) an.`,
     `Heute zählen wir ${stats.activeWrestlers} Aktivschwinger, ${stats.youthWrestlers} Jungschwinger, ${stats.committeeMembers} Vorstandsmitglieder, ${stats.honourMembers} Ehrenmitglieder und ${stats.passiveMembers} Passivmitglieder.`,
@@ -40,7 +40,7 @@ export const associationDe = {
     },
   ],
   teamHeading: "Unser Team",
-  teamBody: "Jung- und Aktivschwinger trainieren jeden Donnerstag gemeinsam in der Schwinghalle Sigirino, vereint durch Technik, Einsatz und Kameradschaft.",
+  teamBody: "Jung- und Aktivschwinger trainieren jeden Donnerstag gemeinsam in der Schwinghalle Sigirino, Seite an Seite im Sägemehlring.",
   images: {
     flag: {
       src: associationMedia.flag,

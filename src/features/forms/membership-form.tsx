@@ -26,6 +26,7 @@ export function MembershipForm({ locale, copy, clubEmail }: MembershipFormProps)
   const form = useAppForm({
     defaultValues: MEMBERSHIP_DEFAULT_VALUES,
     validators: {
+      onBlur: membershipFormSchema,
       onSubmit: membershipFormSchema,
     },
     onSubmitInvalid: ({ formApi }) => {
@@ -50,6 +51,10 @@ export function MembershipForm({ locale, copy, clubEmail }: MembershipFormProps)
       onSubmit={(event) => {
         event.preventDefault();
         void form.handleSubmit();
+      }}
+      onReset={() => {
+        form.reset();
+        transport.reset();
       }}
       honeypotId="membership-website"
       copy={copy}

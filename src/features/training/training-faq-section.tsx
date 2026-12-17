@@ -1,5 +1,5 @@
 import type { TrainingPageContent } from "@/content/pages/training/schema";
-import { Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
 import { Button } from "@/components/ui/button";
@@ -45,13 +45,11 @@ function renderFaqAnswer(answer: string, email: string, phone: string) {
 
 interface TrainingFaqSectionProps {
   content: TrainingPageContent;
-  trialMailto: string;
   email: string;
 }
 
 export function TrainingFaqSection({
   content,
-  trialMailto,
   email,
 }: TrainingFaqSectionProps) {
   return (
@@ -59,14 +57,13 @@ export function TrainingFaqSection({
       <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
         <div className="flex flex-col gap-6 lg:col-span-4">
           <SectionHeader
-            label={content.faqLabel}
             title={content.faqHeading}
             lead={content.faqLead}
           />
           <div>
-            <Button nativeButton={false} render={<a href={trialMailto} />}>
-              <Mail data-icon="inline-start" />
+            <Button nativeButton={false} render={<a href="#prova" />}>
               <span>{content.emailCta}</span>
+              <ArrowRight className="m-arrow" data-icon="inline-end" />
             </Button>
           </div>
         </div>

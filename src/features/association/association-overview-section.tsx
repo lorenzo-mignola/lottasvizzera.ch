@@ -10,7 +10,7 @@ export function AssociationOverviewSection({
   content,
 }: AssociationOverviewSectionProps) {
   return (
-    <SectionShell surface="paper">
+    <SectionShell surface="sand">
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
         <div className="flex flex-col gap-6 lg:col-span-6">
           {content.bodyParagraphs.map(paragraph => (
@@ -26,18 +26,7 @@ export function AssociationOverviewSection({
             {content.milestonesSummary}
           </p>
 
-          <dl className="grid grid-cols-2 gap-x-8 gap-y-6 border-t border-b border-border py-6 sm:grid-cols-4">
-            {content.clubNumbers.map(item => (
-              <div key={item.label} className="flex flex-col gap-1">
-                <dd className="type-stat text-primary">{item.value}</dd>
-                <dt className="type-label text-muted-foreground">
-                  {item.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-
-          <div>
+          <div className="border-t border-border pt-6">
             <h2 className="type-h3 text-foreground">{content.teamHeading}</h2>
             <p className="mt-2 type-body max-w-[62ch] text-foreground/90">
               {content.teamBody}
@@ -45,7 +34,7 @@ export function AssociationOverviewSection({
           </div>
         </div>
 
-        <div className="space-y-5 lg:col-span-6">
+        <div className="flex flex-col gap-6 lg:col-span-6">
           <PhotoFrame
             src={content.images.flag.src}
             alt={content.images.flag.alt}

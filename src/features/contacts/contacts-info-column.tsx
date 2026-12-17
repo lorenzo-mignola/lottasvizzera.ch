@@ -26,7 +26,7 @@ export function ContactsInfoColumn({
   const { venue } = clubInfo.training;
 
   return (
-    <div className="space-y-6 lg:col-span-6">
+    <div className="flex flex-col gap-6 lg:col-span-6">
       <PhotoFrame
         src={image.src}
         alt={image.alt}
@@ -37,7 +37,7 @@ export function ContactsInfoColumn({
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Card className="flex flex-col justify-between gap-4 p-6">
-          <div className="space-y-1.5">
+          <div className="flex flex-col gap-2">
             <p className="type-label text-muted-foreground">{venueHeading}</p>
             <p className="font-serif text-xl text-foreground">{venue.name}</p>
             <p className="text-base text-foreground/90">
@@ -48,7 +48,7 @@ export function ContactsInfoColumn({
           </div>
           <Link
             href={trainingHref}
-            className="inline-flex items-center gap-1.5 text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+            className="inline-flex min-h-11 w-fit items-center gap-1.5 text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
           >
             <span>{venueCta}</span>
             <ArrowRight className="size-4" aria-hidden="true" />
@@ -56,7 +56,7 @@ export function ContactsInfoColumn({
         </Card>
 
         <Card className="flex flex-col justify-between gap-4 p-6">
-          <div className="space-y-1.5">
+          <div className="flex flex-col gap-2">
             <p className="type-label text-muted-foreground">{socialHeading}</p>
             <p className="font-serif text-xl text-foreground">
               {clubInfo.instagramHandle}
@@ -64,7 +64,7 @@ export function ContactsInfoColumn({
           </div>
           <ExternalLink
             href={clubInfo.instagramUrl}
-            className="text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+            className="inline-flex min-h-11 w-fit items-center text-base font-medium text-primary underline underline-offset-4 hover:text-primary/80"
           >
             <span>{instagramCta}</span>
           </ExternalLink>

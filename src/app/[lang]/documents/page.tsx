@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { InnerHero } from "@/components/shared/inner-hero";
 import { JsonLd } from "@/components/shared/json-ld";
+import { PageBreadcrumb } from "@/components/shared/page-breadcrumb";
 import { documentYears } from "@/content/data/documents";
 import { getDocumentsPageContent } from "@/content/pages/documents/get";
+import { getNavigationContent } from "@/content/shared/navigation/get";
 import { DocumentsArchiveGrid } from "@/features/documents/documents-archive-grid";
 import { DocumentsFeaturedCards } from "@/features/documents/documents-featured-cards";
 import {
@@ -39,6 +41,7 @@ export default async function DocumentsIndexPage({
 }) {
   const lang = await requireLocale(params);
   const content = getDocumentsPageContent(lang);
+  const nav = getNavigationContent(lang);
   const [currentYear, ...archiveYears] = documentYears;
   const docsPath = routePath(lang, "documents");
   const breadcrumbLd = buildHomeBreadcrumbs(lang, [
@@ -48,7 +51,21 @@ export default async function DocumentsIndexPage({
   return (
     <>
       <JsonLd data={breadcrumbLd} />
-      <InnerHero title={content.title} lead={content.lead} />
+      <InnerHero
+        breadcrumb={(
+          <PageBreadcrumb
+            items={[
+              {
+                label: nav.association,
+                href: routePath(lang, "association"),
+              },
+              { label: content.breadcrumbSection },
+            ]}
+          />
+        )}
+        title={content.title}
+        lead={content.lead}
+      />
       <DocumentsFeaturedCards
         locale={lang}
         currentYear={currentYear}
@@ -59,6 +76,9 @@ export default async function DocumentsIndexPage({
         heading={content.archiveHeading}
         yearPrefix={content.yearPrefix}
         years={archiveYears}
+        othersTitle={content.othersTitle}
+        othersDescription={content.othersDescription}
+        openCta={content.openCta}
       />
     </>
   );

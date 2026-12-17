@@ -9,6 +9,7 @@ export const documentsDe = {
   label: "Dokumente",
   title: "Offizielle Dokumente des TKSV.",
   lead: "Protokolle, Jahresberichte, Statuten und Formulare des Verbands.",
+  latestYearDescription: "Protokolle, Einladungen, Jahresberichte und aktuelle Mitteilungen.",
   yearPrefix: "Dokumente",
   openCta: "Öffnen",
   archiveHeading: "Archiv",
@@ -19,7 +20,7 @@ export const documentsDe = {
 } satisfies DocumentsPageContent;
 
 export function getDocumentYearCtaDe(year: string): string {
-  return `${year} öffnen`;
+  return `Dokumente ${year} öffnen`;
 }
 
 export function getDocumentYearMetaDe(year: string): DocumentYearMeta {

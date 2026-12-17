@@ -14,8 +14,8 @@ export const associationIt = {
     },
   },
   label: "Chi siamo",
-  title: "Un’associazione, tante persone, una passione.",
-  lead: "L’ATLS promuove e diffonde la lotta svizzera in Ticino, accompagnando giovani e attivi in uno sport di tecnica, coraggio e rispetto.",
+  title: `Dal ${foundedYear}, la casa della lotta svizzera in Ticino.`,
+  lead: "L’ATLS promuove la lotta svizzera nel cantone e accompagna giovani e attivi dagli allenamenti settimanali fino alle feste federali.",
   bodyParagraphs: [
     `Fondata il 13 agosto ${foundedYear}, l’Associazione Ticinese di Lotta Svizzera cura la pratica sportiva e mantiene vivo il legame con il territorio. Siamo affiliati all’associazione regionale della Svizzera centrale (ISV) e alla federazione nazionale (ESV).`,
     `Oggi contiamo ${stats.activeWrestlers} lottatori attivi, ${stats.youthWrestlers} giovani lottatori, ${stats.committeeMembers} membri di Comitato, ${stats.honourMembers} membri d’onore e ${stats.passiveMembers} membri passivi che sostengono la nostra attività tutto l’anno.`,
@@ -40,7 +40,7 @@ export const associationIt = {
     },
   ],
   teamHeading: "La nostra squadra",
-  teamBody: "Giovani e attivi si allenano insieme ogni giovedì nella palestra di Sigirino, condividendo fatica, tecnica e amicizia.",
+  teamBody: "Giovani e attivi si allenano insieme ogni giovedì nella palestra di Sigirino, fianco a fianco nel cerchio di segatura.",
   images: {
     flag: {
       src: associationMedia.flag,

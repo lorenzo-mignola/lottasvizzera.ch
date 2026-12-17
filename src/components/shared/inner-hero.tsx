@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 interface InnerHeroProps {
+  breadcrumb?: ReactNode;
   label?: string;
   title: string;
   subtitle?: string;
@@ -12,6 +13,7 @@ interface InnerHeroProps {
 }
 
 export function InnerHero({
+  breadcrumb,
   label,
   title,
   subtitle,
@@ -32,7 +34,8 @@ export function InnerHero({
       )}
     >
       <div className="wrap">
-        <div className="max-w-3xl space-y-4">
+        <div className="flex max-w-3xl flex-col gap-4">
+          {breadcrumb}
           {label && (
             <p data-enter-item="1" className="type-label text-primary tabular-nums">
               {label}

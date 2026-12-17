@@ -32,8 +32,8 @@ export function TimelineList({ items, headingAs = "h2" }: TimelineListProps) {
           <div
             className={
               item.image
-                ? "space-y-3 lg:col-span-6"
-                : "space-y-3 lg:col-span-10"
+                ? "flex flex-col gap-3 lg:col-span-6"
+                : "flex flex-col gap-3 lg:col-span-10"
             }
           >
             <Heading className="type-h3 text-foreground">{item.title}</Heading>

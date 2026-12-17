@@ -23,7 +23,7 @@ export function RulesChapter({ locale }: { locale: Locale }) {
                 priority={idx < 2}
                 sizes="(min-width: 768px) 48vw, 100vw"
               />
-              <div className="space-y-2 p-6">
+              <div className="flex flex-col gap-2 p-6">
                 <p className="type-label text-primary">{item.label}</p>
                 <h2 className="type-h3 text-foreground">{item.title}</h2>
                 <p className="type-body text-foreground/90">{item.body}</p>
@@ -34,21 +34,21 @@ export function RulesChapter({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell surface="sand">
-        <div className="space-y-10">
+        <div className="flex flex-col gap-12">
           <SectionHeader
             label={content.startingGrip.label}
             title={content.startingGrip.title}
           />
           <ol className="grid gap-8 md:grid-cols-3">
             {content.startingGrip.steps.map(step => (
-              <li key={step.step} className="space-y-4">
+              <li key={step.step} className="flex flex-col gap-4">
                 <PhotoFrame
                   src={step.image}
                   alt={step.imageAlt}
                   ratio="4/3"
                   sizes="(min-width: 768px) 32vw, 100vw"
                 />
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-2">
                   <p className="type-label text-primary tabular-nums">
                     {step.step}
                     {" · "}

@@ -11,7 +11,7 @@ export const partnersDe = {
   mainSponsorsHeading: "Hauptsponsor",
   visitWebsite: "Website besuchen",
   supportersHeading: "Unterstützende Unternehmen",
-  becomePartnerLabel: "Gemeinsam etwas aufbauen",
+  becomePartnerLabel: "Unterstützung für den TKSV",
   becomePartnerHeading: "Werde unser Partner",
   becomePartnerBody: "Hilf uns, den Nachwuchs zu fördern und dem Schwingen im Tessin eine Zukunft zu geben. Vom Training über Schwingfeste bis zu Anlässen finden wir eine passende Partnerschaft.",
   dossierCta: "Partner-Dossier herunterladen (PDF, IT)",

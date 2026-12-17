@@ -21,7 +21,7 @@ export const contactsDe = {
     alt: "Handschlag zweier Schwinger vor dem Gang",
   },
   venueHeading: "Trainingshalle",
-  venueCta: "Zeiten, Karte und Anreise",
+  venueCta: "Zeiten und Anreise ansehen",
   socialHeading: "Folge uns",
   instagramCta: "TKSV auf Instagram",
   referents: buildContactReferents("de", {

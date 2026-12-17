@@ -10,7 +10,7 @@ interface FestivalsDayFlowProps {
 export function FestivalsDayFlow({ dayFlow }: FestivalsDayFlowProps) {
   return (
     <SectionShell surface="paper">
-      <div className="space-y-10">
+      <div className="flex flex-col gap-12">
         <SectionHeader
           label={dayFlow.label}
           title={dayFlow.title}
@@ -19,7 +19,7 @@ export function FestivalsDayFlow({ dayFlow }: FestivalsDayFlowProps) {
 
         <div className="grid gap-6 md:grid-cols-3">
           {dayFlow.phases.map(phase => (
-            <Card key={phase.title} className="space-y-2 p-6">
+            <Card key={phase.title} className="gap-2 p-6">
               <h3 className="font-serif text-xl text-foreground">
                 {phase.title}
               </h3>

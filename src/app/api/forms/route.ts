@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import {
   formatEventText,
   formatMembershipText,
+  formatTrialText,
 } from "@/features/forms/formatters";
 import { formSubmissionSchema } from "@/features/forms/schema";
 import { sendNotificationEmail } from "@/lib/mailer";
@@ -14,9 +15,13 @@ const MAX_BODY_BYTES = 20 * 1024;
 const MIN_FILL_MS = 3000;
 
 function formatSubmission(payload: FormSubmissionPayload) {
-  return payload.kind === "membership"
-    ? formatMembershipText(payload)
-    : formatEventText(payload);
+  if (payload.kind === "membership") {
+    return formatMembershipText(payload);
+  }
+  if (payload.kind === "trial") {
+    return formatTrialText(payload);
+  }
+  return formatEventText(payload);
 }
 
 function isSameOrigin(request: Request): boolean {

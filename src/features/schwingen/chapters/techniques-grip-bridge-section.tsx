@@ -17,9 +17,9 @@ export function TechniquesGripBridgeSection({
 }: TechniquesGripBridgeSectionProps) {
   return (
     <SectionShell surface="paper">
-      <div className="space-y-14">
+      <div className="flex flex-col gap-16">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-4 lg:col-span-6">
+          <div className="flex flex-col gap-4 lg:col-span-6">
             <h2 className="type-h2 text-foreground">
               {gripChange.title}
             </h2>
@@ -38,7 +38,7 @@ export function TechniquesGripBridgeSection({
           </div>
         </div>
 
-        <div className="space-y-6 border-t border-border pt-12">
+        <div className="flex flex-col gap-6 border-t border-border pt-12">
           <SectionHeader
             label={bridge.label}
             title={bridge.title}

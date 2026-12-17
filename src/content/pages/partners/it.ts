@@ -11,7 +11,7 @@ export const partnersIt = {
   mainSponsorsHeading: "Sponsor principale",
   visitWebsite: "Visita il sito",
   supportersHeading: "Aziende sostenitrici",
-  becomePartnerLabel: "Costruiamo qualcosa insieme",
+  becomePartnerLabel: "Sostegno all’ATLS",
   becomePartnerHeading: "Diventa nostro partner",
   becomePartnerBody: "Aiutaci a far crescere i giovani e a dare un futuro alla lotta svizzera in Ticino. Dalle attività in palestra alle gare e agli eventi, costruiamo una collaborazione vicina alla tua realtà e ai valori del nostro sport.",
   dossierCta: "Scarica il dossier partner (PDF)",

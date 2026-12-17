@@ -19,7 +19,6 @@ export function HomeClubSection({
   return (
     <BrandCtaBand
       spacing="compact"
-      label={club.label}
       title={club.title}
       lead={club.lead}
       actions={(

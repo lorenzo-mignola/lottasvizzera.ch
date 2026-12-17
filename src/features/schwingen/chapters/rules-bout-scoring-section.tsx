@@ -15,13 +15,13 @@ export function RulesBoutScoringSection({
   return (
     <SectionShell surface="paper">
       <div className="grid gap-12 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-5">
+        <div className="flex flex-col gap-6 lg:col-span-5">
           <SectionHeader
             label={bout.label}
             title={bout.title}
             lead={bout.intro}
           />
-          <ul className="space-y-3 type-body text-foreground/90">
+          <ul className="flex flex-col gap-3 type-body text-foreground/90">
             {bout.stopReasons.map(reason => (
               <li key={reason} className="flex gap-3">
                 <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 bg-primary" />
@@ -34,8 +34,8 @@ export function RulesBoutScoringSection({
           </p>
         </div>
 
-        <div className="min-w-0 space-y-6 lg:col-span-7">
-          <div className="space-y-2">
+        <div className="min-w-0 flex flex-col gap-6 lg:col-span-7">
+          <div className="flex flex-col gap-2">
             <p className="type-label text-muted-foreground">
               {scoring.label}
             </p>

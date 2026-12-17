@@ -14,8 +14,8 @@ export function TechniqueSequence({
       : "sm:grid-cols-2 lg:grid-cols-4";
 
   return (
-    <article className="space-y-6 border-t border-border pt-10 first:border-t-0 first:pt-0">
-      <div className="max-w-2xl space-y-2">
+    <article className="flex flex-col gap-6 border-t border-border pt-10 first:border-t-0 first:pt-0">
+      <div className="max-w-2xl flex flex-col gap-2">
         <h3 className="type-h3 text-foreground">{sequence.title}</h3>
         <p className="type-body max-w-[62ch] text-foreground/90">{sequence.lead}</p>
       </div>

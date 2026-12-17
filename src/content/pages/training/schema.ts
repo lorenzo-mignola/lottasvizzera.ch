@@ -56,6 +56,10 @@ export interface TrainingPageContent {
   faqLabel: string;
   faqHeading: string;
   faqLead: string;
+  trialFormHeading: string;
+  trialFormLead: string;
+  trialDirectHeading: string;
+  trialDirectBody: string;
   technicalLeadPhone: string;
   faqs: Array<{
     question: string;

@@ -2,19 +2,23 @@ export interface FormsContent {
   requiredNote: string;
   submitMembership: string;
   submitEvent: string;
+  submitTrial: string;
   submitting: string;
+  sendAnother: string;
   consentPrefix: string;
   privacyLinkLabel: string;
   consentSuffix: string;
   successTitle: string;
   membershipSuccess: string;
   eventSuccess: string;
+  trialSuccess: string;
   errorTitle: string;
   errorFallbackIntro: string;
   openMailtoLabel: string;
   copyTextLabel: string;
   copiedLabel: string;
   validationSummary: string;
+  eventDurationPresets: string[];
   fields: {
     memberTypeLegend: string;
     memberTypePassive: string;
@@ -42,6 +46,15 @@ export interface FormsContent {
     eventAudiencePlaceholder: string;
     eventNotes: string;
     eventNotesPlaceholder: string;
+    trialParticipantName: string;
+    trialParticipantNamePlaceholder: string;
+    trialAgeGroupLegend: string;
+    trialAgeYouth: string;
+    trialAgeAdult: string;
+    trialPreferredDate: string;
+    trialPreferredDatePlaceholder: string;
+    trialNotes: string;
+    trialNotesPlaceholder: string;
   };
   errors: {
     required: string;

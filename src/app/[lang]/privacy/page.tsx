@@ -52,9 +52,9 @@ export default async function PrivacyPage({
       <InnerHero title={content.title} lead={content.lead} />
 
       <SectionShell surface="paper">
-        <div className="max-w-[62ch] space-y-12">
+        <div className="max-w-[62ch] flex flex-col gap-12">
           {content.sections.map(section => (
-            <section key={section.heading} className="space-y-4">
+            <section key={section.heading} className="flex flex-col gap-4">
               <h2 className="type-h2 text-foreground">{section.heading}</h2>
               {section.paragraphs.map(paragraph => (
                 <p key={paragraph} className="type-body text-foreground/90">

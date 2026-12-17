@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { SectionHeader } from "@/components/layout/section-header";
 import { SectionShell } from "@/components/layout/section-shell";
-import { clubInfo } from "@/content/data/club";
 import { partners } from "@/content/data/partners";
 import { getHomePageContent } from "@/content/pages/home/get";
 import { getCommonContent } from "@/content/shared/common/get";
@@ -42,31 +41,28 @@ export default async function HomePage({ params }: PageProps) {
   const common = getCommonContent(lang);
   const trainingHref = routePath(lang, "training");
   const schwingenHref = routePath(lang, "schwingen");
-  const trialMailto = `mailto:${clubInfo.email}?subject=${encodeURIComponent(common.trialEmailSubject)}`;
 
   return (
     <>
       <HomeHero
         label={content.hero.label}
-        motto={clubInfo.motto[lang]}
         title={content.hero.title}
         lead={content.hero.lead}
         fact={{ text: content.hero.fact, href: trainingHref }}
         primaryCta={{ label: content.hero.primaryCta, href: schwingenHref }}
-        secondaryCta={{ label: content.hero.secondaryCta, href: trainingHref }}
+        secondaryCta={{ label: content.hero.secondaryCta, href: `${trainingHref}#prova` }}
         image={content.hero.image}
       />
       <HomeSportSection sport={content.sport} schwingenHref={schwingenHref} />
-      <HomeTrainingSection training={content.training} trainingHref={trainingHref} trialMailto={trialMailto} />
+      <HomeTrainingSection training={content.training} trainingHref={trainingHref} />
       <HomeClubSection club={content.club} associationHref={routePath(lang, "association")} historyHref={routePath(lang, "history")} />
       <HomeEventsSection events={content.events} eventsHref={routePath(lang, "events")} />
       <SectionShell surface="paper" spacing="compact">
         <div className="flex flex-col gap-8">
           <SectionHeader
-            label={common.partners.label}
             title={content.partners.heading}
             action={(
-              <Link href={routePath(lang, "partners")} className="m-link text-base font-medium text-primary">
+              <Link href={routePath(lang, "partners")} className="m-link inline-flex min-h-11 items-center text-base font-medium text-primary">
                 <span>{content.partners.link}</span>
                 <ArrowRight className="m-arrow size-4" aria-hidden="true" />
               </Link>

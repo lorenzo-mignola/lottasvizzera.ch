@@ -41,12 +41,20 @@ export function resolveFieldError(
 }
 
 export function useFormTransport() {
-  const [startedAt] = useState<number>(() => Date.now());
+  const [startedAt, setStartedAt] = useState<number>(() => Date.now());
   const formRef = useRef<HTMLFormElement>(null);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<FormStatus>("idle");
   const [fallbackMail, setFallbackMail] = useState<FormattedMail | null>(null);
   const [validationErrorCount, setValidationErrorCount] = useState(0);
+
+  function reset() {
+    setStatus("idle");
+    setFallbackMail(null);
+    setValidationErrorCount(0);
+    setWebsite("");
+    setStartedAt(Date.now());
+  }
 
   function focusFirstInvalid(fieldKeys: string[], idPrefix: string) {
     setValidationErrorCount(fieldKeys.length);
@@ -102,6 +110,7 @@ export function useFormTransport() {
     hasValidationErrors: validationErrorCount > 0,
     focusFirstInvalid,
     submitPayload,
+    reset,
   };
 }
 

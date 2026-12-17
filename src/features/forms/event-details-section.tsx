@@ -1,6 +1,7 @@
 "use client";
 
 import type { FormsContent } from "@/content/shared/forms/get";
+import { useState } from "react";
 import { withForm } from "./form-context";
 import { EVENT_DEFAULT_VALUES } from "./schema";
 
@@ -8,6 +9,8 @@ export const EventDetailsSection = withForm({
   defaultValues: EVENT_DEFAULT_VALUES,
   props: {} as { copy: FormsContent },
   render: function Render({ form, copy }) {
+    const [todayIso] = useState(() => new Date().toISOString().slice(0, 10));
+
     return (
       <>
         <form.AppField name="eventName">
@@ -28,6 +31,7 @@ export const EventDetailsSection = withForm({
                 id="event-eventDate"
                 label={copy.fields.eventDate}
                 type="date"
+                min={todayIso}
                 copy={copy}
               />
             )}
@@ -56,12 +60,20 @@ export const EventDetailsSection = withForm({
           </form.AppField>
           <form.AppField name="eventDuration">
             {field => (
-              <field.FormTextField
-                id="event-eventDuration"
-                label={copy.fields.eventDuration}
-                placeholder={copy.fields.eventDurationPlaceholder}
-                copy={copy}
-              />
+              <>
+                <field.FormTextField
+                  id="event-eventDuration"
+                  label={copy.fields.eventDuration}
+                  placeholder={copy.fields.eventDurationPlaceholder}
+                  list="event-duration-presets"
+                  copy={copy}
+                />
+                <datalist id="event-duration-presets">
+                  {copy.eventDurationPresets.map(preset => (
+                    <option key={preset} value={preset} />
+                  ))}
+                </datalist>
+              </>
             )}
           </form.AppField>
         </div>

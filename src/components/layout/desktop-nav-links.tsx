@@ -39,7 +39,7 @@ export function DesktopNavLinks({ locale, nav }: DesktopNavLinksProps) {
   return (
     <nav
       aria-label={nav.mainNavLabel}
-      className="hidden items-center gap-0.5 xl:flex 2xl:gap-1"
+      className="hidden items-center gap-0.5 lg:flex xl:gap-1"
     >
       {primary.map(item => (
         <DesktopNavLink key={item.href} item={item} pathname={pathname} />
@@ -51,6 +51,7 @@ export function DesktopNavLinks({ locale, nav }: DesktopNavLinksProps) {
           overview: nav.associationOverview,
           history: nav.history,
           partners: nav.partners,
+          documents: nav.documents,
           membership: nav.joinCta,
         }}
       />

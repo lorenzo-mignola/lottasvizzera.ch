@@ -44,15 +44,15 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
         <DesktopNavLinks locale={locale} nav={nav} />
 
         <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-2 xl:flex">
-            <LanguageSwitcher locale={locale} ariaLabel={nav.languageLabel} />
-            <Button
-              nativeButton={false}
-              render={<Link href={routePath(locale, "training")} />}
-            >
-              {nav.tryCta}
-            </Button>
-          </div>
+          <LanguageSwitcher locale={locale} ariaLabel={nav.languageLabel} />
+          <Button
+            variant="outline"
+            className="hidden lg:inline-flex"
+            nativeButton={false}
+            render={<Link href={`${routePath(locale, "training")}#prova`} />}
+          >
+            {nav.tryCta}
+          </Button>
           <MobileNavSheet locale={locale} nav={nav} />
         </div>
       </div>

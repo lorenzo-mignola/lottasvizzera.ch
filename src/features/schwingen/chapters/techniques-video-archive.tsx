@@ -14,7 +14,7 @@ export function TechniquesVideoArchive({
   return (
     <SectionShell surface="sand" spacing="compact">
       <div className="flex flex-col gap-6 border border-border bg-card p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-        <div className="space-y-2">
+        <div className="flex flex-col gap-2">
           <p className="type-label text-primary">
             {videoArchive.label}
           </p>

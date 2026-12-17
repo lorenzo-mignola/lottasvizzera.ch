@@ -19,7 +19,6 @@ export function HomeEventsSection({
     <SectionShell surface="sand">
       <div className="flex flex-col gap-8">
         <SectionHeader
-          label={events.label}
           title={events.title}
           lead={events.lead}
           action={(

@@ -34,10 +34,13 @@ function NavList({
           <li key={item.href}>
             <Link
               href={item.href}
+              aria-current={active ? "page" : undefined}
               onClick={onNavigate}
               className={cn(
                 itemClassName,
-                active ? "text-primary" : "text-foreground",
+                active
+                  ? "border-l-2 border-primary pl-3 text-primary"
+                  : "text-foreground",
               )}
             >
               {item.label}

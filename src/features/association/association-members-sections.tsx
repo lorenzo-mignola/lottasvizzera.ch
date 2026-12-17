@@ -17,15 +17,14 @@ export function AssociationMembersSections({
 }: AssociationMembersSectionsProps) {
   return (
     <>
-      <SectionShell surface="sand">
-        <div className="space-y-10">
+      <SectionShell surface="paper">
+        <div className="flex flex-col gap-12">
           <SectionHeader
-            label={content.committeeLabel}
             title={content.committeeHeading}
             lead={content.committeeLead}
           />
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {committeeMembers.map(member => (
               <CommitteeMemberCard
                 key={member.id}
@@ -38,8 +37,8 @@ export function AssociationMembersSections({
         </div>
       </SectionShell>
 
-      <SectionShell surface="paper">
-        <div className="space-y-8">
+      <SectionShell surface="sand">
+        <div className="flex flex-col gap-8">
           <SectionHeader title={content.honourHeading} />
           <div className="grid gap-6 lg:grid-cols-2">
             {honourMembers.map(member => (

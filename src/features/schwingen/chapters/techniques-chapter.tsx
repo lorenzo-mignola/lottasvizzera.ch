@@ -17,7 +17,7 @@ export function TechniquesChapter({ locale }: { locale: Locale }) {
     <>
       <SectionShell surface="paper">
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
+          <div className="flex flex-col gap-4 lg:col-span-7">
             <h2 className="type-h2 text-foreground">
               {content.overviewHeading}
             </h2>
@@ -30,7 +30,7 @@ export function TechniquesChapter({ locale }: { locale: Locale }) {
 
           <dl className="divide-y divide-border border-t border-b border-border lg:col-span-5">
             {content.pillars.map(pillar => (
-              <div key={pillar.label} className="space-y-1 py-5">
+              <div key={pillar.label} className="flex flex-col gap-1 py-5">
                 <dt className="type-label text-primary">{pillar.label}</dt>
                 <dd className="font-serif text-xl text-foreground">
                   {pillar.value}
@@ -42,7 +42,7 @@ export function TechniquesChapter({ locale }: { locale: Locale }) {
       </SectionShell>
 
       <SectionShell surface="sand">
-        <div className="space-y-12">
+        <div className="flex flex-col gap-12">
           <SectionHeader title={techniquesHeading} />
           {content.sequences.map(sequence => (
             <TechniqueSequence

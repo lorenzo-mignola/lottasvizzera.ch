@@ -9,6 +9,7 @@ export const documentsIt = {
   label: "Documenti",
   title: "Documenti ufficiali dell’ATLS.",
   lead: "Verbali, rapporti annuali, statuti e formulari dell’associazione.",
+  latestYearDescription: "Verbali, convocazioni, rapporti annuali e comunicazioni più recenti.",
   yearPrefix: "Documenti",
   openCta: "Apri",
   archiveHeading: "Archivio",
@@ -19,7 +20,7 @@ export const documentsIt = {
 } satisfies DocumentsPageContent;
 
 export function getDocumentYearCtaIt(year: string): string {
-  return `Apri ${year}`;
+  return `Apri documenti ${year}`;
 }
 
 export function getDocumentYearMetaIt(year: string): DocumentYearMeta {

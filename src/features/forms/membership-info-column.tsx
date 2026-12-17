@@ -10,7 +10,7 @@ interface MembershipInfoColumnProps {
 
 export function MembershipInfoColumn({ content }: MembershipInfoColumnProps) {
   return (
-    <div className="space-y-6 lg:col-span-5">
+    <div className="flex flex-col gap-6 lg:col-span-5">
       <PhotoFrame
         src={content.image.src}
         alt={content.image.alt}
@@ -20,7 +20,7 @@ export function MembershipInfoColumn({ content }: MembershipInfoColumnProps) {
         sizes="(min-width: 1024px) 40vw, 100vw"
       />
 
-      <Card className="space-y-4 p-6">
+      <Card className="gap-4 p-6">
         <h2 className="type-h3 text-foreground">{content.valueHeading}</h2>
         <p className="type-body text-foreground/90">{content.valueBody1}</p>
         <p className="type-body text-foreground/90">{content.valueBody2}</p>

@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 
 interface HomeHeroProps {
   label: string;
-  motto?: string;
   title: string;
   lead: string;
   fact: { text: string; href?: string };
@@ -16,7 +15,6 @@ interface HomeHeroProps {
 
 export function HomeHero({
   label,
-  motto,
   title,
   lead,
   fact,
@@ -32,14 +30,7 @@ export function HomeHero({
       <div className="wrap">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-5 lg:col-span-5 lg:gap-6">
-            <div data-enter-item="1" className="flex flex-col gap-1">
-              <p className="type-label text-primary">{label}</p>
-              {motto && (
-                <p className="font-serif text-lg text-muted-foreground italic">
-                  {motto}
-                </p>
-              )}
-            </div>
+            <p data-enter-item="1" className="type-label text-primary">{label}</p>
             <h1 data-enter-item="1" className="type-hero text-foreground">
               {title}
             </h1>

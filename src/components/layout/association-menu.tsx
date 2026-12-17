@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { routePath } from "@/lib/routes/helpers";
 import { cn } from "@/lib/utils";
+import { isRouteActive } from "./nav-utils";
 
 interface AssociationMenuProps {
   locale: Locale;
@@ -21,6 +22,7 @@ interface AssociationMenuProps {
     overview: string;
     history: string;
     partners: string;
+    documents: string;
     membership: string;
   };
 }
@@ -30,13 +32,15 @@ export function AssociationMenu({ locale, label, items }: AssociationMenuProps) 
   const associationHref = routePath(locale, "association");
   const historyHref = routePath(locale, "history");
   const partnersHref = routePath(locale, "partners");
+  const documentsHref = routePath(locale, "documents");
   const membershipHref = routePath(locale, "membership");
 
   const isActive
-    = pathname === associationHref
-      || pathname === historyHref
-      || pathname === partnersHref
-      || pathname === membershipHref;
+    = isRouteActive(pathname, associationHref)
+      || isRouteActive(pathname, historyHref)
+      || isRouteActive(pathname, partnersHref)
+      || isRouteActive(pathname, documentsHref)
+      || isRouteActive(pathname, membershipHref);
 
   return (
     <DropdownMenu>
@@ -61,6 +65,9 @@ export function AssociationMenu({ locale, label, items }: AssociationMenuProps) 
           </DropdownMenuItem>
           <DropdownMenuItem render={<Link href={partnersHref} />}>
             {items.partners}
+          </DropdownMenuItem>
+          <DropdownMenuItem render={<Link href={documentsHref} />}>
+            {items.documents}
           </DropdownMenuItem>
           <DropdownMenuItem render={<Link href={membershipHref} />}>
             {items.membership}

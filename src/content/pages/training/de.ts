@@ -51,7 +51,7 @@ export const trainingDe = {
     },
   ],
   freeNote: "Für Schwinger ist das Training kostenlos. Wenn möglich, bitten wir eine verwandte oder befreundete Person, den Verband als Passivmitglied zu unterstützen.",
-  emailCta: "Für ein Schnuppertraining schreiben",
+  emailCta: "Schnuppertraining anmelden",
   emailSubject: "Ich möchte Schwingen ausprobieren",
   technicalContactLink: "Technischen Leiter kontaktieren",
   gallery: {
@@ -92,6 +92,10 @@ export const trainingDe = {
   faqLabel: "Häufige Fragen",
   faqHeading: "Alles Wichtige vor deinem ersten Schnuppertraining.",
   faqLead: "Praktische Antworten für Eltern, Jugendliche und Erwachsene, die den ersten Schritt ins Sägemehl wagen möchten.",
+  trialFormHeading: "Für ein kostenloses Schnuppertraining anmelden.",
+  trialFormLead: "Mit wenigen Angaben können wir dich am Donnerstag gut empfangen und passende Schwinghosen bereitlegen.",
+  trialDirectHeading: "Lieber direkt schreiben oder anrufen?",
+  trialDirectBody: `Du kannst dich auch per E-Mail beim TKSV oder direkt beim Technischen Leiter ${technicalLead.name} melden.`,
   technicalLeadPhone,
   faqs: [
     {

@@ -17,7 +17,9 @@ interface ConsentFieldProps {
 
 export function ConsentField({ id, locale, copy }: ConsentFieldProps) {
   const field = useFieldContext<boolean>();
-  const error = resolveFieldError(field.state.meta.errors, copy);
+  const error = field.state.meta.isTouched
+    ? resolveFieldError(field.state.meta.errors, copy)
+    : undefined;
   const hasError = Boolean(error);
 
   return (

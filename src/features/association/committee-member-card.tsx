@@ -33,13 +33,13 @@ export function CommitteeMemberCard({
         <h3 className="font-serif text-xl leading-snug text-foreground sm:text-2xl">
           {member.name}
         </h3>
-        <div className="flex flex-col gap-1 pt-1.5 text-base">
+        <div className="flex flex-col pt-1 text-base">
           {member.email
             ? (
                 <a
                   href={`mailto:${member.email}`}
                   title={member.email}
-                  className="w-fit max-w-full truncate text-primary underline underline-offset-4 hover:text-primary-hover"
+                  className="inline-flex min-h-11 w-fit max-w-full items-center truncate text-primary underline underline-offset-4 hover:text-primary-hover"
                 >
                   {member.email}
                 </a>
@@ -47,7 +47,7 @@ export function CommitteeMemberCard({
             : (
                 <a
                   href={clubMailto}
-                  className="w-fit text-primary underline underline-offset-4 hover:text-primary-hover"
+                  className="inline-flex min-h-11 w-fit items-center text-primary underline underline-offset-4 hover:text-primary-hover"
                 >
                   {writeViaClubLabel}
                 </a>
@@ -55,7 +55,7 @@ export function CommitteeMemberCard({
           {member.phone && (
             <a
               href={`tel:${member.phone.replace(/\s+/g, "")}`}
-              className="w-fit text-foreground tabular-nums hover:text-primary"
+              className="inline-flex min-h-11 w-fit items-center text-foreground tabular-nums hover:text-primary"
             >
               {member.phone}
             </a>

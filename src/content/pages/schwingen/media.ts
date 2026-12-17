@@ -18,7 +18,7 @@ export const schwingenMedia = {
   },
   rules: {
     basics: {
-      goal: "/images/schwingen/p06-gara.webp",
+      goal: "/images/site/palestra-proiezione.webp",
       schwinghosen: "/images/schwingen/p02-schwinghosen.webp",
       ring: "/images/schwingen/p02-cerchio-segatura.webp",
       clothing: "/images/schwingen/p02-abbigliamento.webp",
@@ -157,7 +157,7 @@ export const schwingenMedia = {
       "/images/schwingen/p06-rispetto.webp",
       "/images/site/rispetto-giovani.webp",
     ],
-    community: "/images/site/squadra.webp",
+    community: "/images/site/amicizia.webp",
     gabentempel: [
       "/images/schwingen/p06-premi-sangallo.webp",
       "/images/schwingen/p06-siegermuni.webp",
