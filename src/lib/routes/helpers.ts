@@ -12,7 +12,7 @@ import { defaultLocale, isLocale, locales } from "@/types/locale";
 const YEAR_SEGMENT_RE = /^\d{4}$/;
 
 const topLevelRouteKeys = (Object.keys(internalPaths) as RouteKey[]).filter(
-  key => key !== "home" && key !== "documentsOthers",
+  key => key !== "home" && key !== "documentsOthers" && key !== "schwingenGlossary",
 );
 
 export function routePath(locale: Locale, key: RouteKey): string {
@@ -60,6 +60,9 @@ function findCanonicalTarget(locale: Locale, rest: string[]): string | null {
   if (joined === internalPaths.documentsOthers) {
     return routePath(locale, "documentsOthers");
   }
+  if (joined === internalPaths.schwingenGlossary) {
+    return routePath(locale, "schwingenGlossary");
+  }
   if (isDocumentYear(rest, internalPaths.documents)) {
     return documentYearPath(locale, rest[1]);
   }
@@ -101,6 +104,9 @@ export function resolveInternalRewrite(
   if (joined === localizedSlugs.documentsOthers[locale]) {
     return `/${locale}/documents/others`;
   }
+  if (joined === localizedSlugs.schwingenGlossary[locale]) {
+    return `/${locale}/schwingen/glossary`;
+  }
 
   if (isDocumentYear(restSegments, localizedSlugs.documents[locale])) {
     return `/${locale}/documents/${restSegments[1]}`;
@@ -133,6 +139,12 @@ function translateRestPath(
     || joined === "documents/others"
   ) {
     return routePath(targetLocale, "documentsOthers");
+  }
+  if (
+    joined === localizedSlugs.schwingenGlossary[currentLocale]
+    || joined === internalPaths.schwingenGlossary
+  ) {
+    return routePath(targetLocale, "schwingenGlossary");
   }
 
   if (isDocumentYear(rest, localizedSlugs.documents[currentLocale], "documents")) {

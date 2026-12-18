@@ -69,7 +69,7 @@ L'attrezzatura mobile dell'**ATLS** impiegata negli **Eventi dimostrativi** per 
 _Avoid_: Materasso, ring gonfiabile
 
 **Guida alla lotta svizzera**:
-La sezione editoriale dedicata ai sei capitoli fondamentali (Origini, Regole, Prese, Federazione, Feste, Valori) più il **Glossario dello Schwingen** (`#glossario`) integrato nella panoramica, che presenta storia, tecnica, competizioni, valori e lessico ufficiale della lotta svizzera (*Schwingen*) in italiano e tedesco.
+La sezione editoriale dedicata ai sei capitoli fondamentali (Origini, Regole, Prese, Federazione, Feste, Valori) più la pagina dedicata del **Glossario dello Schwingen** (`/it/lotta-svizzera/glossario` · `/de/schwingen/glossar`), che presenta storia, tecnica, competizioni, valori e lessico ufficiale della lotta svizzera (*Schwingen*) in italiano e tedesco.
 _Avoid_: Cultura, Percorso culturale, Blog, Enciclopedia, Wiki
 
 ## Partner e documenti

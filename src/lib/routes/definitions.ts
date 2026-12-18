@@ -5,6 +5,7 @@ export const SITE_URL = "https://www.lottasvizzera.ch";
 export type RouteKey
   = | "home"
     | "schwingen"
+    | "schwingenGlossary"
     | "training"
     | "events"
     | "association"
@@ -30,6 +31,7 @@ export type ChapterKey = (typeof chapterKeys)[number];
 export const localizedSlugs: Record<RouteKey, Record<Locale, string>> = {
   home: { it: "", de: "" },
   schwingen: { it: "lotta-svizzera", de: "schwingen" },
+  schwingenGlossary: { it: "lotta-svizzera/glossario", de: "schwingen/glossar" },
   training: { it: "allenamenti", de: "training" },
   events: { it: "eventi", de: "anlaesse" },
   association: { it: "associazione", de: "verein" },
@@ -45,6 +47,7 @@ export const localizedSlugs: Record<RouteKey, Record<Locale, string>> = {
 export const internalPaths: Record<RouteKey, string> = {
   home: "",
   schwingen: "schwingen",
+  schwingenGlossary: "schwingen/glossary",
   training: "training",
   events: "events",
   association: "association",

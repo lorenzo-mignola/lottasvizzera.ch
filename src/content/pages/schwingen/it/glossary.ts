@@ -2,7 +2,18 @@ import type { GlossaryContent } from "../types";
 
 export const glossaryIt = {
   title: "Glossario dello Schwingen",
+  shortTitle: "Glossario",
   intro: "I termini ufficiali in tedesco della lotta svizzera spiegati in italiano: utili per seguire una festa dal vivo, in televisione o in palestra.",
+  seoTitle: "Glossario dello Schwingen · ATLS",
+  seoDescription: "I termini ufficiali in tedesco della lotta svizzera spiegati in italiano: abbigliamento, campo di gara, incontri, punteggi, feste e titoli.",
+  calloutAction: "Apri il glossario",
+  calloutPreview: [
+    "Zwilchhosen",
+    "Sägemehlring",
+    "Plattwurf",
+    "Kranz",
+    "Schwingerkönig",
+  ],
   groups: [
     {
       heading: "Abbigliamento e campo di gara",

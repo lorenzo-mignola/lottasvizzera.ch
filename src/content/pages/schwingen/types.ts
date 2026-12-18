@@ -334,6 +334,11 @@ export interface GlossaryGroup {
 
 export interface GlossaryContent {
   title: string;
+  shortTitle: string;
   intro: string;
+  seoTitle: string;
+  seoDescription: string;
+  calloutAction: string;
+  calloutPreview: string[];
   groups: GlossaryGroup[];
 }

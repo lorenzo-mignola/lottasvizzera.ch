@@ -2,7 +2,18 @@ import type { GlossaryContent } from "../types";
 
 export const glossaryDe = {
   title: "Glossar des Schwingens",
+  shortTitle: "Glossar",
   intro: "Die wichtigsten Fachbegriffe des Schwingens nach dem Technischen Regulativ des ESV — kompakt erklärt für Zuschauer am Ring, vor dem Bildschirm und im Training.",
+  seoTitle: "Glossar des Schwingens · TKSV",
+  seoDescription: "Die wichtigsten Fachbegriffe des Schwingens nach dem Technischen Regulativ des ESV: Bekleidung, Schwingplatz, Gang, Kampfgericht, Feste und Titel.",
+  calloutAction: "Glossar öffnen",
+  calloutPreview: [
+    "Zwilchhosen",
+    "Sägemehlring",
+    "Plattwurf",
+    "Kranz",
+    "Schwingerkönig",
+  ],
   groups: [
     {
       heading: "Bekleidung und Schwingplatz",

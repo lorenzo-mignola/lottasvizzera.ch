@@ -16,6 +16,8 @@ describe("localized routing helpers", () => {
     expect(routePath("de", "home")).toBe("/de");
     expect(routePath("it", "training")).toBe("/it/allenamenti");
     expect(routePath("de", "training")).toBe("/de/training");
+    expect(routePath("it", "schwingenGlossary")).toBe("/it/lotta-svizzera/glossario");
+    expect(routePath("de", "schwingenGlossary")).toBe("/de/schwingen/glossar");
     expect(chapterPath("it", "techniques")).toBe("/it/lotta-svizzera/prese");
     expect(chapterPath("de", "techniques")).toBe("/de/schwingen/griffe");
     expect(documentYearPath("it", "2026")).toBe("/it/documenti/2026");
@@ -36,6 +38,8 @@ describe("localized routing helpers", () => {
     expect(resolveCanonicalRedirect("de", ["schwingen", "origins"])).toBe("/de/schwingen/ursprung");
     expect(resolveCanonicalRedirect("it", ["documents", "2025"])).toBe("/it/documenti/2025");
     expect(resolveCanonicalRedirect("de", ["documents", "others"])).toBe("/de/dokumente/weitere");
+    expect(resolveCanonicalRedirect("it", ["schwingen", "glossary"])).toBe("/it/lotta-svizzera/glossario");
+    expect(resolveCanonicalRedirect("de", ["schwingen", "glossary"])).toBe("/de/schwingen/glossar");
     expect(resolveCanonicalRedirect("it", ["lotta-svizzera", "origini"])).toBeNull();
   });
 
@@ -45,6 +49,8 @@ describe("localized routing helpers", () => {
     expect(resolveInternalRewrite("it", ["lotta-svizzera", "regole"])).toBe("/it/schwingen/rules");
     expect(resolveInternalRewrite("de", ["schwingen", "griffe"])).toBe("/de/schwingen/techniques");
     expect(resolveInternalRewrite("it", ["documenti", "altri"])).toBe("/it/documents/others");
+    expect(resolveInternalRewrite("it", ["lotta-svizzera", "glossario"])).toBe("/it/schwingen/glossary");
+    expect(resolveInternalRewrite("de", ["schwingen", "glossar"])).toBe("/de/schwingen/glossary");
     expect(resolveInternalRewrite("de", ["dokumente", "2024"])).toBe("/de/documents/2024");
   });
 
@@ -55,6 +61,8 @@ describe("localized routing helpers", () => {
     expect(switchLocalePath("/it/lotta-svizzera/prese", "de")).toBe("/de/schwingen/griffe");
     expect(switchLocalePath("/de/dokumente/2025", "it")).toBe("/it/documenti/2025");
     expect(switchLocalePath("/it/documenti/altri", "de")).toBe("/de/dokumente/weitere");
+    expect(switchLocalePath("/it/lotta-svizzera/glossario", "de")).toBe("/de/schwingen/glossar");
+    expect(switchLocalePath("/de/schwingen/glossar", "it")).toBe("/it/lotta-svizzera/glossario");
     expect(switchLocalePath("/it/non-existent", "de")).toBe("/de");
   });
 

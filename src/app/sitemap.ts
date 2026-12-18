@@ -9,6 +9,7 @@ const SITE_LAST_MODIFIED = new Date(CONTENT_LAST_MODIFIED_ISO);
 const topLevelRoutes: RouteKey[] = [
   "home",
   "schwingen",
+  "schwingenGlossary",
   "training",
   "events",
   "association",
@@ -61,6 +62,7 @@ type ChangeFrequency = NonNullable<MetadataRoute.Sitemap[number]["changeFrequenc
 const ROUTE_PRIORITY: Partial<Record<RouteKey, number>> = {
   home: 1,
   schwingen: 0.9,
+  schwingenGlossary: 0.75,
   training: 0.9,
   privacy: 0.3,
 };

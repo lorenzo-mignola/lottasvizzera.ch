@@ -1,6 +1,7 @@
-import type { ChapterMeta, SchwingenPageContent } from "@/content/pages/schwingen/types";
+import type { ChapterMeta, GlossaryContent, SchwingenPageContent } from "@/content/pages/schwingen/types";
 import type { Locale } from "@/types/locale";
 import { getChapterMeta, schwingenChapters } from "@/content/pages/schwingen/chapters";
+import { SITE_URL } from "@/lib/routes/definitions";
 import { chapterPath, getChapterKeyFromSlug, routePath } from "@/lib/routes/helpers";
 import { buildArticleJsonLd, buildCollectionJsonLd } from "@/lib/seo/page-json-ld";
 import { isLocale } from "@/types/locale";
@@ -53,4 +54,30 @@ export function buildSchwingenChapterArticleJsonLd(
     image: meta.coverImage,
     section: sectionLabel,
   });
+}
+
+export function buildSchwingenGlossaryJsonLd(
+  locale: Locale,
+  glossary: GlossaryContent,
+) {
+  const path = routePath(locale, "schwingenGlossary");
+  return {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "name": glossary.title,
+    "description": glossary.seoDescription,
+    "url": `${SITE_URL}${path}`,
+    "inLanguage": locale === "de"
+      ? "de-CH"
+      : "it-CH",
+    "hasDefinedTerm": glossary.groups.flatMap(group =>
+      group.items.map(item => ({
+        "@type": "DefinedTerm",
+        "name": item.translation
+          ? `${item.term} (${item.translation})`
+          : item.term,
+        "description": item.definition,
+      })),
+    ),
+  };
 }
