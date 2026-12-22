@@ -13,7 +13,7 @@ export function TrainingAccessSection({
   closeLabel,
 }: TrainingAccessSectionProps) {
   return (
-    <SectionShell surface="sand">
+    <SectionShell surface="paper">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
         <div className="flex flex-col gap-4 lg:col-span-5">
           <SectionHeader

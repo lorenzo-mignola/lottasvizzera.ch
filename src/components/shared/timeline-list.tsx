@@ -51,6 +51,7 @@ export function TimelineList({ items, headingAs = "h2" }: TimelineListProps) {
                   src={item.image}
                   alt={item.imageAlt || item.title}
                   fill
+                  loading="eager"
                   sizes="(min-width: 1024px) 30vw, 100vw"
                   className="object-cover"
                 />

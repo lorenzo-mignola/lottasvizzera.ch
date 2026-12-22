@@ -53,7 +53,7 @@ export function TrainingFaqSection({
   email,
 }: TrainingFaqSectionProps) {
   return (
-    <SectionShell surface="paper">
+    <SectionShell surface="sand">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
         <div className="flex flex-col gap-6 lg:col-span-4">
           <SectionHeader

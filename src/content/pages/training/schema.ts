@@ -33,7 +33,7 @@ export interface TrainingPageContent {
   sessionNote: string;
   emailCta: string;
   emailSubject: string;
-  technicalContactLink: string;
+  callDirectCta: string;
   gallery: {
     featured: {
       src: string;
@@ -64,8 +64,15 @@ export interface TrainingPageContent {
   faqLead: string;
   trialFormHeading: string;
   trialFormLead: string;
-  trialDirectHeading: string;
-  trialDirectBody: string;
+  trialPhoneEyebrow: string;
+  trialPhoneHeading: string;
+  trialPhoneBody: string;
+  trialEmailEyebrow: string;
+  trialEmailHeading: string;
+  trialEmailBody: string;
+  trialScheduleFoot: string;
+  trialFormCardEyebrow: string;
+  trialFormCardHeading: string;
   technicalLeadPhone: string;
   faqs: Array<{
     question: string;

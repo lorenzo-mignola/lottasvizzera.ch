@@ -49,8 +49,8 @@ export default async function HomePage({ params }: PageProps) {
         title={content.hero.title}
         lead={content.hero.lead}
         fact={{ text: content.hero.fact, href: trainingHref }}
-        primaryCta={{ label: content.hero.primaryCta, href: schwingenHref }}
-        secondaryCta={{ label: content.hero.secondaryCta, href: `${trainingHref}#prova` }}
+        primaryCta={{ label: content.hero.primaryCta, href: trainingHref }}
+        secondaryCta={{ label: content.hero.secondaryCta, href: schwingenHref }}
         image={content.hero.image}
       />
       <HomeSportSection sport={content.sport} schwingenHref={schwingenHref} />

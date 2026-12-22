@@ -13,9 +13,9 @@ export const homeDe = {
     label: clubInfo.fullName.de,
     title: "Schwingen – auch im Tessin.",
     lead: "Der Schweizer Nationalsport lebt auch südlich der Alpen. Im Sägemehlring zählen Technik, Gleichgewicht und Respekt: ohne Gewichtsklassen schlägt Geschick die Kraft, und ein Handschlag beschliesst jeden Gang.",
-    fact: `Kostenloses Training jeden Donnerstag, ${training.time} in der ${training.venue.name} Sigirino.`,
-    primaryCta: "Schwingen entdecken",
-    secondaryCta: "Zum Schnuppertraining",
+    fact: `Training jeden Donnerstag, ${training.time} in der ${training.venue.name} Sigirino · ab 8 Jahren und Aktive.`,
+    primaryCta: "Zum Schnuppertraining",
+    secondaryCta: "Schwingen entdecken",
     image: {
       src: homeMedia.hero,
       alt: "Zwei Schwinger im Zweikampf im Sägemehlring an einem Schwingfest",
@@ -74,7 +74,7 @@ export const homeDe = {
       },
     ],
     cta: "Zeiten und Anreise ansehen",
-    emailCta: "Schnuppertraining anmelden",
+    emailCta: "Zum Schnuppertraining anmelden",
     image: {
       src: homeMedia.trainingThrow,
       alt: "Wurf im Training in der TKSV-Schwinghalle Sigirino",

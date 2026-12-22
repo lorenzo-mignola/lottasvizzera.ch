@@ -13,9 +13,9 @@ export const homeIt = {
     label: clubInfo.fullName.it,
     title: "La lotta svizzera, anche in Ticino.",
     lead: "Lo sport nazionale svizzero vive anche a sud delle Alpi. Nel cerchio di segatura contano tecnica, equilibrio e rispetto: senza categorie di peso, l’abilità supera la forza e la stretta di mano chiude ogni incontro.",
-    fact: `Allenamenti gratuiti ogni giovedì, ${training.time} alla ${training.venue.name} di Sigirino.`,
-    primaryCta: "Scopri la lotta svizzera",
-    secondaryCta: "Vieni a provare",
+    fact: `Allenamenti ogni giovedì, ${training.time} alla ${training.venue.name} di Sigirino · giovani dagli 8 anni e attivi.`,
+    primaryCta: "Vieni a provare",
+    secondaryCta: "Scopri la lotta svizzera",
     image: {
       src: homeMedia.hero,
       alt: "Due lottatori in azione nel cerchio di segatura durante una giornata di lotta",
@@ -74,7 +74,7 @@ export const homeIt = {
       },
     ],
     cta: "Vedi orari e come arrivare",
-    emailCta: "Prenota una prova gratuita",
+    emailCta: "Annunciati per una prova",
     image: {
       src: homeMedia.trainingThrow,
       alt: "Proiezione in allenamento nella palestra ATLS di Sigirino",

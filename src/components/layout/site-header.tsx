@@ -49,7 +49,7 @@ export function SiteHeader({ locale, nav }: SiteHeaderProps) {
             variant="outline"
             className="hidden lg:inline-flex"
             nativeButton={false}
-            render={<Link href={`${routePath(locale, "training")}#prova`} />}
+            render={<Link href={routePath(locale, "training")} />}
           >
             {nav.tryCta}
           </Button>

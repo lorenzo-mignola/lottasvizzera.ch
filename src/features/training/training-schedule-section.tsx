@@ -11,7 +11,7 @@ export function TrainingScheduleSection({
   content,
 }: TrainingScheduleSectionProps) {
   return (
-    <SectionShell surface="sand">
+    <SectionShell surface="paper">
       <div className="flex flex-col gap-12">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="flex flex-col gap-8 lg:col-span-5">

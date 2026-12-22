@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import { InnerHero } from "@/components/shared/inner-hero";
 import { JsonLd } from "@/components/shared/json-ld";
-import { Button } from "@/components/ui/button";
 import { clubInfo } from "@/content/data/club";
 import { getTrainingPageContent } from "@/content/pages/training/get";
 import { getEmbedsContent } from "@/content/shared/embeds/get";
@@ -13,6 +10,7 @@ import { getSystemContent } from "@/content/shared/system/get";
 import { TrialRequestForm } from "@/features/forms/trial-request-form";
 import { TrainingAccessSection } from "@/features/training/training-access-section";
 import { TrainingFaqSection } from "@/features/training/training-faq-section";
+import { TrainingHeroActions } from "@/features/training/training-hero-actions";
 import { TrainingScheduleSection } from "@/features/training/training-schedule-section";
 import { TrainingTrialSection } from "@/features/training/training-trial-section";
 import { TrainingVenueSection } from "@/features/training/training-venue-section";
@@ -48,9 +46,11 @@ export default async function TrainingPage({ params }: PageProps) {
   const embeds = getEmbedsContent(lang);
   const formsCopy = getFormsContent(lang);
   const { closeLabel } = getSystemContent(lang);
-  const trainingPath = routePath(lang, "training");
   const breadcrumbLd = buildHomeBreadcrumbs(lang, [
-    { name: nav.training, path: trainingPath },
+    {
+      name: nav.training,
+      path: routePath(lang, "training"),
+    },
   ]);
 
   return (
@@ -62,31 +62,30 @@ export default async function TrainingPage({ params }: PageProps) {
         title={content.title}
         lead={content.lead}
         actions={(
-          <>
-            <Button nativeButton={false} render={<a href="#prova" />}>
-              <span>{content.emailCta}</span>
-              <ArrowRight className="m-arrow" data-icon="inline-end" />
-            </Button>
-            <Button
-              variant="outline"
-              nativeButton={false}
-              render={<Link href={routePath(lang, "contacts")} />}
-            >
-              <span>{content.technicalContactLink}</span>
-              <ArrowRight className="m-arrow" data-icon="inline-end" />
-            </Button>
-          </>
+          <TrainingHeroActions
+            primaryLabel={content.emailCta}
+            callLabel={content.callDirectCta}
+            phone={content.technicalLeadPhone}
+          />
+        )}
+      />
+      <TrainingTrialSection
+        content={content}
+        clubEmail={clubInfo.email}
+        form={(
+          <TrialRequestForm
+            locale={lang}
+            copy={formsCopy}
+            clubEmail={clubInfo.email}
+            eyebrow={content.trialFormCardEyebrow}
+            heading={content.trialFormCardHeading}
+          />
         )}
       />
       <TrainingScheduleSection content={content} />
       <TrainingVenueSection content={content} embeds={embeds} />
       <TrainingAccessSection content={content} closeLabel={closeLabel} />
       <TrainingFaqSection content={content} email={clubInfo.email} />
-      <TrainingTrialSection
-        content={content}
-        clubEmail={clubInfo.email}
-        form={<TrialRequestForm locale={lang} copy={formsCopy} clubEmail={clubInfo.email} />}
-      />
     </>
   );
 }

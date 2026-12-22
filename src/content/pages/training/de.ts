@@ -9,8 +9,8 @@ const technicalLeadPhone = technicalLead.phone ?? "";
 
 export const trainingDe = {
   meta: {
-    title: "Schwingtraining in Sigirino (Tessin) · Kostenlos · TKSV",
-    description: `Kostenloses Schwingtraining jeden Donnerstag (${training.time}) in der TKSV-Schwinghalle in der ${training.venue.name} Sigirino. Ab 8 Jahren, Schwinghosen werden gestellt.`,
+    title: "Schwingtraining in Sigirino (Tessin) · TKSV",
+    description: `Komm zum Schnuppertraining jeden Donnerstag (${training.time}) in der TKSV-Schwinghalle in der ${training.venue.name} Sigirino. Ab 8 Jahren, Jugend+Sport-Leiter und Schwinghosen gestellt.`,
     ogImage: {
       url: trainingMedia.featured,
       alt: "Schwingtraining in der TKSV-Schwinghalle in Sigirino",
@@ -18,7 +18,7 @@ export const trainingDe = {
   },
   label: "Training · Sigirino",
   title: "Komm zum Schnuppertraining.",
-  lead: `In unserer eigenen Schwinghalle in der ${training.venue.name} Sigirino lernen wir Griffe, trainieren Gleichgewicht, Kraft und Koordination und wachsen gemeinsam im Sägemehlring.`,
+  lead: `Jeden Donnerstagabend (${training.time}) begrüssen wir in der ${training.venue.name} Sigirino Jugendliche ab 8 Jahren und Aktive in unserer eigenen Schwinghalle, begleitet von Jugend+Sport-Leitern. Vorkenntnisse braucht es keine: Die Schwinghosen stellen wir.`,
   scheduleHeading: "Praktische Angaben",
   detailsRows: [
     {
@@ -71,9 +71,9 @@ export const trainingDe = {
     },
   ],
   sessionNote: "Die Teilnahme an Buebeschwingfesten und Wettkämpfen ist freiwillig: Man kann auch einfach aus Freude am Sport mittrainieren.",
-  emailCta: "Schnuppertraining anmelden",
+  emailCta: "Zum Schnuppertraining anmelden",
   emailSubject: "Ich möchte Schwingen ausprobieren",
-  technicalContactLink: "Technischen Leiter kontaktieren",
+  callDirectCta: "Ruf uns an",
   gallery: {
     featured: {
       src: trainingMedia.featured,
@@ -112,10 +112,17 @@ export const trainingDe = {
   faqLabel: "Häufige Fragen",
   faqHeading: "Alles Wichtige vor deinem ersten Schnuppertraining.",
   faqLead: "Praktische Antworten für Eltern, Jugendliche und Erwachsene, die den ersten Schritt ins Sägemehl wagen möchten.",
-  trialFormHeading: "Für ein kostenloses Schnuppertraining anmelden.",
-  trialFormLead: "Mit wenigen Angaben können wir dich am Donnerstag gut empfangen und passende Schwinghosen bereitlegen.",
-  trialDirectHeading: "Lieber direkt schreiben oder anrufen?",
-  trialDirectBody: `Du kannst dich auch per E-Mail beim TKSV oder direkt beim Technischen Leiter ${technicalLead.name} melden.`,
+  trialFormHeading: "So meldest du dich an.",
+  trialFormLead: "Wähle den bequemsten Weg: Ruf uns an, schreib uns eine E-Mail oder hinterlasse deine Kontaktdaten. Eine kurze Voranmeldung hilft uns, den Donnerstag zu bestätigen und passende Schwinghosen bereitzulegen.",
+  trialPhoneEyebrow: technicalLead.role.de,
+  trialPhoneHeading: "Ruf uns direkt an",
+  trialPhoneBody: "Für die Bestätigung des Donnerstags oder Fragen vor dem ersten Training erreichst du direkt unseren Technischen Leiter.",
+  trialEmailEyebrow: "Sekretariat TKSV",
+  trialEmailHeading: "Schreib uns per E-Mail",
+  trialEmailBody: "Nenne uns kurz Alter und bevorzugten Donnerstag — wir melden uns rasch und empfangen dich in der Schwinghalle.",
+  trialScheduleFoot: `${training.day.de}, ${training.time} in der ${training.venue.name} Sigirino. Trainiert wird das ganze Jahr, auch im Sommer.`,
+  trialFormCardEyebrow: "Online-Anmeldung",
+  trialFormCardHeading: "Oder hinterlasse deine Kontaktdaten",
   technicalLeadPhone,
   faqs: [
     {
@@ -132,7 +139,7 @@ export const trainingDe = {
     },
     {
       question: "Muss ich mich vor dem Schnuppertraining anmelden?",
-      answer: `Eine kurze Nachricht an ${clubInfo.email} oder an den Technischen Leiter ${technicalLead.name} (${technicalLeadPhone}) hilft uns, dich optimal zu empfangen und passende Schwinghosen bereitzulegen.`,
+      answer: `Ein kurzer Anruf beim Technischen Leiter (${technicalLeadPhone}), eine E-Mail an ${clubInfo.email} oder eine Nachricht über das Formular oben hilft uns, dich optimal zu empfangen und passende Schwinghosen bereitzulegen.`,
     },
     {
       question: "Wer kann mitmachen? Ist Schwingen für Kinder sicher?",

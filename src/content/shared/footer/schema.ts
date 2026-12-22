@@ -4,6 +4,10 @@ export interface FooterContent {
   closingBody: string;
   closingCta: string;
   closingSecondary: string;
+  trialClosingTitle: string;
+  trialClosingBody: string;
+  trialClosingCta: string;
+  trialClosingSecondary: string;
   exploreHeading: string;
   associationHeading: string;
   federationsHeading: string;

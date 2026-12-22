@@ -10,7 +10,7 @@ const technicalLeadPhone = technicalLead.phone ?? "";
 export const trainingIt = {
   meta: {
     title: "Allenamenti di lotta svizzera a Sigirino (Ticino) · ATLS",
-    description: `Prova gratis la lotta svizzera ogni giovedì (${training.time}) nella palestra ATLS alla ${training.venue.name} di Sigirino. Dagli 8 anni, pantaloni da lotta forniti.`,
+    description: `Vieni a provare la lotta svizzera ogni giovedì (${training.time}) nella palestra ATLS alla ${training.venue.name} di Sigirino. Dagli 8 anni, monitori Gioventù+Sport e pantaloni da lotta forniti.`,
     ogImage: {
       url: trainingMedia.featured,
       alt: "Allenamento di lotta svizzera nella palestra ATLS di Sigirino",
@@ -18,7 +18,7 @@ export const trainingIt = {
   },
   label: "Allenamenti · Sigirino",
   title: "Vieni a provare la lotta svizzera.",
-  lead: `Nella nostra palestra dedicata alla ${training.venue.name} di Sigirino impariamo le prese, alleniamo equilibrio, forza e coordinazione e cresciamo insieme nella segatura.`,
+  lead: `Ogni giovedì sera (${training.time}) alla ${training.venue.name} di Sigirino accogliamo giovani dagli 8 anni e attivi in una palestra dedicata, seguiti da monitori Gioventù+Sport. Non serve esperienza: i pantaloni da lotta li mettiamo noi.`,
   scheduleHeading: "Informazioni pratiche",
   detailsRows: [
     {
@@ -71,9 +71,9 @@ export const trainingIt = {
     },
   ],
   sessionNote: "Partecipare alle feste e alle gare giovanili è del tutto facoltativo: si può anche frequentare la palestra solo per il piacere di allenarsi.",
-  emailCta: "Prenota la prova gratuita",
+  emailCta: "Annunciati per una prova",
   emailSubject: "Vorrei provare la lotta svizzera",
-  technicalContactLink: "Contatta il responsabile tecnico",
+  callDirectCta: "Chiamaci",
   gallery: {
     featured: {
       src: trainingMedia.featured,
@@ -112,10 +112,17 @@ export const trainingIt = {
   faqLabel: "Domande frequenti",
   faqHeading: "Tutto quello che serve sapere prima della prima prova.",
   faqLead: "Le risposte pratiche più richieste da genitori, giovani e adulti curiosi di entrare nel cerchio di segatura.",
-  trialFormHeading: "Annunciati per una prova gratuita.",
-  trialFormLead: "Compila pochi dati così possiamo accoglierti in palestra giovedì e preparare la misura giusta dei pantaloni da lotta.",
-  trialDirectHeading: "Preferisci scrivere o chiamare?",
-  trialDirectBody: `Puoi anche contattare direttamente l’ATLS via email o sentire il responsabile tecnico ${technicalLead.name}.`,
+  trialFormHeading: "Come annunciarti per una prova.",
+  trialFormLead: "Scegli il modo più comodo: chiamaci, scrivici un’email oppure lascia i tuoi recapiti qui accanto. Avvisarci prima ci aiuta a confermare il giovedì e preparare la misura giusta dei pantaloni da lotta.",
+  trialPhoneEyebrow: technicalLead.role.it,
+  trialPhoneHeading: "Chiamaci direttamente",
+  trialPhoneBody: "Per confermare la serata o fare una domanda prima del primo allenamento puoi parlare direttamente con il nostro responsabile tecnico.",
+  trialEmailEyebrow: "Segreteria ATLS",
+  trialEmailHeading: "Scrivici un’email",
+  trialEmailBody: "Indicaci l’età del partecipante e il giovedì preferito: ti rispondiamo al più presto per accoglierti in palestra.",
+  trialScheduleFoot: `${training.day.it}, ${training.time} alla ${training.venue.name} di Sigirino. Gli allenamenti si tengono tutto l’anno, anche durante l’estate.`,
+  trialFormCardEyebrow: "Richiesta online",
+  trialFormCardHeading: "Oppure lascia i tuoi recapiti",
   technicalLeadPhone,
   faqs: [
     {
@@ -132,7 +139,7 @@ export const trainingIt = {
     },
     {
       question: "Devo annunciarmi prima di venire a provare?",
-      answer: `Una breve email a ${clubInfo.email} o un messaggio al responsabile tecnico ${technicalLead.name} (${technicalLeadPhone}) ci aiuta ad accoglierti al meglio e preparare la misura giusta dei pantaloni da lotta.`,
+      answer: `Una breve chiamata al responsabile tecnico (${technicalLeadPhone}), un’email a ${clubInfo.email} o una richiesta dal modulo qui sopra ci aiuta ad accoglierti al meglio e preparare la misura giusta dei pantaloni da lotta.`,
     },
     {
       question: "Chi può partecipare? È uno sport sicuro per i giovani?",

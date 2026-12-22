@@ -89,7 +89,7 @@ export async function POST(request: Request) {
   try {
     const formatted = formatSubmission(data);
     await sendNotificationEmail({
-      replyTo: data.email,
+      replyTo: data.email || undefined,
       subject: formatted.subject,
       text: formatted.body,
     });

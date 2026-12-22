@@ -18,6 +18,7 @@ interface FormShellProps {
   clubEmail: string;
   successMessage: string;
   submitLabel: string;
+  header?: ReactNode;
   children: ReactNode;
 }
 
@@ -30,6 +31,7 @@ export function FormShell({
   clubEmail,
   successMessage,
   submitLabel,
+  header,
   children,
 }: FormShellProps) {
   const { formRef, website, setWebsite, status, hasValidationErrors, fallbackMail } = transport;
@@ -51,7 +53,8 @@ export function FormShell({
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-8 border border-border bg-card p-6 sm:p-8">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="flex h-full flex-col gap-8 border border-border bg-card p-6 sm:p-8">
+      {header}
       <p className="type-small text-foreground/85">{copy.requiredNote}</p>
 
       {/* Honeypot invisibile anti-spam */}

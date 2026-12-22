@@ -7,7 +7,7 @@
 
 ## 1. Identità, voce e principio guida
 
-- **Missione comunicativa:** prima **far scoprire e promuovere la lotta svizzera (*Schwingen*) in Ticino** — sport di tecnica, coraggio, equilibrio e rispetto — poi presentare l'**ATLS** e invitare a provare, partecipare o sostenere.
+- **Missione comunicativa:** far scoprire la lotta svizzera (*Schwingen*) in Ticino — sport di tecnica, coraggio, equilibrio e rispetto — e **convogliare nuovi giovani lottatori e famiglie in palestra** (*Vieni a provare* come azione primaria su Home e contenuti informativi; *Diventa membro* sulle pagine istituzionali dell'ATLS).
 - **Tono visivo:** *Editoriale svizzero contemporaneo* (riferimenti di sensibilità: stampa svizzera di qualità, riviste culturali, sobrietà alpina). Caldo, concreto, autorevole, autentico.
 - **Mai:** estetica "template SaaS" (gradienti, ombre morbide, pill colorati, stat-strip giganti, font generici), mai folklore kitsch o artificioso, mai look "dark tech".
 - **Principio "One System":** una sola palette, una sola coppia tipografica, una sola scala di bordi e spaziature, una sola coppia di bottoni — su web come su carta.
@@ -92,8 +92,8 @@ Due sole famiglie variable font open-source (**SIL OFL 1.1**), self-hosted via `
   - **Link testuale (`variant="link"`):** underline `1px` con animazione sinistra→destra.
   - Nessun bottone ghost decorativo, pill arrotondato o ombreggiato.
 - **Header & Footer:**
-  - Header fisso opaco `80px` (desktop `lg:`) / `64px` (mobile) su `--background` con filetto `1px` inferiore: 5 voci principali (`La lotta svizzera`, `Allenamenti`, `Associazione ▾` che include `Documenti`, `Eventi`, `Contatti`), selettore lingua `IT/DE` sempre visibile da mobile a desktop e CTA `outline` verso `/training#prova`. Nessun blur, trasparenza o cambio altezza allo scroll; nessun secondo elemento `sticky` sulla pagina.
-  - Footer unificato (`SiteFooter` + `FooterClosingBand`) con chiusura/CTA nascosta automaticamente sulle pagine `/membership` e `/contacts`, colonne di navigazione con target `≥ 44px` e riga legale con `<details>` per i crediti fotografici.
+  - Header fisso opaco `80px` (desktop `lg:`) / `64px` (mobile) su `--background` con filetto `1px` inferiore: 5 voci principali (`La lotta svizzera`, `Allenamenti`, `Associazione ▾` che include `Documenti`, `Eventi`, `Contatti`), selettore lingua `IT/DE` sempre visibile da mobile a desktop e CTA `outline` verso `/training` (su desktop in barra, su mobile nel menu). Nessun blur, trasparenza o cambio altezza allo scroll; nessun secondo elemento `sticky` sulla pagina.
+  - Footer unificato (`SiteFooter` + `FooterClosingBand`) con chiusura contestuale (invito alla prova su Home, `/schwingen` ed `/events`; adesione membro passivo su Associazione, Storia, Partner e Documenti; nascosta automaticamente su `/training`, `/membership` e `/contacts`), colonne di navigazione con target `≥ 44px` e riga legale con `<details>` per i crediti fotografici.
 - **Preset shadcn/ui:** inizializzato con `npx shadcn@latest init --base base --preset sera --no-monorepo`, poi vincolato ai token CSS di questa specifica (`@theme inline` + `@utility type-*`, mai `--text-*` per evitare collisioni con `tailwind-merge`/`cn()`).
 
 ### Strato di Motion (solo 3 luoghi consentiti)

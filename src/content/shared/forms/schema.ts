@@ -51,14 +51,22 @@ export interface FormsContent {
     trialAgeGroupLegend: string;
     trialAgeYouth: string;
     trialAgeAdult: string;
+    trialContactMethodLegend: string;
+    trialContactPhone: string;
+    trialContactEmail: string;
+    trialPhoneRequired: string;
+    trialPhonePlaceholder: string;
+    trialEmailRequired: string;
+    trialEmailPlaceholder: string;
     trialPreferredDate: string;
-    trialPreferredDatePlaceholder: string;
+    trialNotesToggle: string;
     trialNotes: string;
     trialNotesPlaceholder: string;
   };
   errors: {
     required: string;
     invalidEmail: string;
+    invalidPhone: string;
     invalidQuotaPassive: string;
     invalidQuotaSupporter: string;
     consentRequired: string;

@@ -17,7 +17,7 @@ export function TrainingVenueSection({
   const { venue } = clubInfo.training;
 
   return (
-    <SectionShell surface="paper">
+    <SectionShell surface="sand">
       <div className="flex flex-col gap-12">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="flex flex-col gap-4 lg:col-span-7">

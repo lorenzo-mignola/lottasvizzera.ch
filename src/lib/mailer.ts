@@ -28,16 +28,21 @@ function sanitizeHeader(value: string): string {
 }
 
 export async function sendNotificationEmail(options: {
-  replyTo: string;
+  replyTo?: string;
   subject: string;
   text: string;
 }): Promise<void> {
   const env = getServerEnv();
   const mailer = getTransporter();
+  const replyTo = options.replyTo
+    ? sanitizeHeader(options.replyTo)
+    : "";
   await mailer.sendMail({
     from: env.FORMS_FROM_EMAIL,
     to: env.FORMS_RECIPIENT_EMAIL,
-    replyTo: sanitizeHeader(options.replyTo),
+    ...(replyTo
+      ? { replyTo }
+      : {}),
     subject: sanitizeHeader(options.subject),
     text: options.text,
   });
